@@ -6,4 +6,5 @@
 //   roast      the commanders tease this player by name (locales: roasts.<id>)
 //   badge      small icon next to the name: crown | anchor | star
 export const PROFILES = {
+  'f6bf38ab32da8eaddf22c0f3a2d9464cec918b0941d6107e8ec603e5756003a4': { spyglass: true },
 };

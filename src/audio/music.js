@@ -8,6 +8,12 @@
 //   Hicaz:   0, 114, 384, 498, 702, 792, 996, 1200
 // Habsburg pieces lean on the Andalusian cadence (Am – G – F – E) on a
 // plucked guitar, and a small brass fanfare for the win.
+//
+// Each moment has more than one tune and one is picked at random. Besides the
+// pieces written for the game there are a few traditional ones, all long out
+// of copyright: the Plevne March (Ottoman, 1877; anachronistic, but nobody
+// minds), and two 16th-century Spanish grounds, the romanesca of "Guárdame
+// las vacas" and La Folía.
 
 const cents = (base, c) => base * 2 ** (c / 1200);
 const midi = (n) => 440 * 2 ** ((n - 69) / 12);
@@ -143,9 +149,9 @@ function makamTune(a, out, start, { tonic, beat, phrase, rhythm }) {
   return t - start;
 }
 
-const TUNES = {
+const PIECES = {
   // Hüseyni run that tumbles down to the tonic: a quick "there she goes".
-  ottomanSink(a, out, at) {
+  huseyniRun(a, out, at) {
     return makamTune(a, out, at, {
       tonic: 294,
       beat: 0.16,
@@ -163,7 +169,7 @@ const TUNES = {
   },
 
   // A proud Hicaz phrase, rising and coming home, with the drum underneath.
-  ottomanWin(a, out, at) {
+  hicazPiece(a, out, at) {
     return makamTune(a, out, at, {
       tonic: 294,
       beat: 0.24,
@@ -194,7 +200,7 @@ const TUNES = {
   },
 
   // Andalusian cadence, strummed: Am – G – F – E.
-  habsburgSink(a, out, at) {
+  andalusianCadence(a, out, at) {
     const chords = [
       [57, 64, 69, 72, 76],
       [55, 62, 67, 71, 74],
@@ -206,7 +212,7 @@ const TUNES = {
   },
 
   // A short fanfare, answered by the guitar landing on E.
-  habsburgWin(a, out, at) {
+  fanfare(a, out, at) {
     const fanfare = [
       [67, 0, 0.18],
       [67, 0.2, 0.12],
@@ -230,11 +236,92 @@ const TUNES = {
     chords.forEach((chord, i) => strum(a, out, chord, at + 2.5 + i * 0.36, { dur: i === 3 ? 2 : 0.6 }));
     return 5;
   },
+
+  // Plevne March, the opening line and a quick fall to the tonic.
+  plevneShort(a, out, at) {
+    return march(a, out, at, { beat: 0.13, notes: [...PLEVNE_OPENING, [69, 1], [67, 1], [65, 1], [64, 4]] });
+  },
+
+  // Plevne March, both lines of the opening tune.
+  plevneMarch(a, out, at) {
+    return march(a, out, at, { beat: 0.15, notes: [...PLEVNE_OPENING, ...PLEVNE_ANSWER] });
+  },
+
+  // "Guárdame las vacas": F – C – Dm – A – Dm, the top voice stepping down.
+  romanesca(a, out, at) {
+    const chords = [
+      [53, 60, 65, 69],
+      [48, 55, 60, 64, 67],
+      [50, 57, 62, 65],
+      [45, 52, 57, 61, 64],
+      [50, 57, 62],
+    ];
+    chords.forEach((chord, i) => strum(a, out, chord, at + i * 0.34, { dur: i === 4 ? 1.6 : 0.55 }));
+    [69, 67, 65, 64, 62].forEach((n, i) => pluck(a, out, { freq: midi(n + 12), at: at + i * 0.34 + 0.08, vol: 0.05, dur: 0.5 }));
+    return 2.8;
+  },
+
+  // La Folía: Dm – A – Dm – C – F – C – Dm – A – Dm, guitar with soft brass on top.
+  folia(a, out, at) {
+    const chords = [
+      [50, 57, 62, 65],
+      [45, 52, 57, 61, 64],
+      [50, 57, 62, 65],
+      [48, 55, 60, 64, 67],
+      [53, 60, 65, 69],
+      [48, 55, 60, 64, 67],
+      [50, 57, 62, 65],
+      [45, 52, 57, 61, 64],
+      [50, 57, 62, 65, 69, 74],
+    ];
+    const top = [77, 76, 77, 76, 77, 76, 74, 73, 74];
+    const step = 0.42;
+    chords.forEach((chord, i) => {
+      strum(a, out, chord, at + i * step, { dur: i === 8 ? 2 : 0.7 });
+      brass(a, out, { freq: midi(top[i]), at: at + i * step, dur: i === 8 ? 1.4 : step * 0.9, vol: 0.03 });
+      if (i % 2 === 0) drum(a, out, { at: at + i * step, low: true, vol: 0.05 });
+    });
+    return 9 * step + 1.5;
+  },
+};
+
+// Plevne March, as MIDI notes and eighths, in Kürdi on E (E F G A B C D E).
+const PLEVNE_OPENING = [
+  [69, 1], [71, 1], [72, 1], [71, 1], [69, 2], [76, 2],
+  [74, 1], [72, 1], [71, 1], [69, 1], [67, 2],
+];
+const PLEVNE_ANSWER = [
+  [69, 1], [71, 1], [72, 1], [71, 1], [71, 1], [69, 1],
+  [67, 1], [69, 1], [67, 1], [65, 1], [64, 1], [64, 4],
+];
+
+/** A march: the ney on the tune, soft brass an octave down, the drum on every beat. */
+function march(a, out, start, { beat, notes }) {
+  let t = start;
+  for (const [n, len] of notes) {
+    const dur = len * beat * 0.92;
+    ney(a, out, { freq: midi(n), at: t, dur, vol: 0.06 });
+    brass(a, out, { freq: midi(n - 12), at: t, dur, vol: 0.022 });
+    t += len * beat;
+  }
+  for (let i = 0, at = start; at < t - 0.01; i++, at += beat * 2) drum(a, out, { at, low: i % 2 === 0, vol: 0.07 });
+  return t - start;
+}
+
+// Which pieces can play for which moment.
+const TUNES = {
+  ottomanSink: ['plevneShort', 'huseyniRun'],
+  ottomanWin: ['plevneMarch', 'hicazPiece'],
+  habsburgSink: ['romanesca', 'andalusianCadence'],
+  habsburgWin: ['folia', 'fanfare'],
 };
 
 export const TUNE_NAMES = Object.freeze(Object.keys(TUNES));
+export const PIECE_NAMES = Object.freeze(Object.keys(PIECES));
 
-/** Schedules a tune on `out`; returns its length in seconds. */
-export function playTune(a, out, name, delay = 0) {
-  return TUNES[name](a, out, a.currentTime + delay);
+/** Schedules one of the tunes for a moment (or a piece by name); returns its length in seconds. */
+export function playTune(a, out, name, { random = Math.random, delay = 0 } = {}) {
+  const options = TUNES[name] || [name];
+  const piece = options[Math.floor(random() * options.length)];
+  return PIECES[piece](a, out, a.currentTime + delay);
 }

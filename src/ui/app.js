@@ -52,6 +52,7 @@ export function createApp({ root, topbar, toasts }) {
       root.replaceChildren();
       current = { name, params };
       document.body.dataset.screen = name;
+      document.documentElement.dataset.screen = name;
       cleanup = SCREENS[name](root, app, params);
       renderTopbar();
       window.scrollTo(0, 0);

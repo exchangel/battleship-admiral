@@ -198,11 +198,49 @@
 
 /* ---- battle ------------------------------------------------------------- */
 
+/* The battle fills the screen exactly. Nothing scrolls or drifts under a
+   thumb; the charts shrink to whatever height is left. */
+html[data-screen='battle'],
+html[data-screen='battle'] body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html[data-screen='battle'] body {
+  touch-action: manipulation;
+}
+
+html[data-screen='battle'] .app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+.battle-screen {
+  flex: 1;
+  min-height: 0;
+  gap: 8px;
+}
+
+.battle-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.battle-top .turn-banner {
+  flex: 1;
+  min-width: 0;
+}
+
+.battle-top .leave {
+  flex: none;
+}
+
 .turn-banner {
-  position: sticky;
-  top: 52px;
-  z-index: 10;
-  padding: 10px 14px;
+  padding: 8px 14px;
   font-size: clamp(1.1rem, 4vw, 1.5rem);
   text-align: center;
   color: #fff;
@@ -228,16 +266,63 @@
 }
 
 .battle-layout {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
   gap: 20px;
 }
 
 .battle-panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
+  min-height: 0;
+}
+
+/* the chart is as big as the space allows (always square), with the fleet
+   chips right under it; the pair sits in the middle of whatever is left */
+.board-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  container-type: size;
+}
+
+.board-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100cqw, 100cqh - 64px);
+  max-width: 560px;
+}
+
+.board-stack .board {
+  max-width: none;
+}
+
+/* in battle the fleet is a row of five chips: sprite and damage pips */
+.battle-panel .fleet-list.compact {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.battle-panel .fleet-list.compact .ship-item {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 3px;
+  padding: 4px 2px;
+}
+
+.battle-panel .fleet-list.compact .ship-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
 .panel-head {
@@ -346,8 +431,8 @@
   font-family: var(--font-pixel);
 }
 
-.leave {
-  align-self: center;
+.ability-bar {
+  padding: 8px 10px;
 }
 
 @media (max-width: 860px) {
@@ -365,18 +450,26 @@
     display: none;
   }
 
-  .battle-panel .board {
-    margin: 0 auto;
+  /* the tabs already say which waters these are */
+  .panel-head {
+    display: none;
   }
 
-  .ability-buttons {
-    grid-template-columns: 1fr;
-  }
-
+  .ability-bar > .field-label,
   .btn-ability small {
     display: none;
   }
 
+  .btn-ability {
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 4px;
+    font-size: 0.9rem;
+  }
+
+  .tab {
+    min-height: 40px;
+  }
 }
 
 /* ---- outro -------------------------------------------------------------- */

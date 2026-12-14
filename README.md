@@ -81,6 +81,8 @@ and put the teasing lines under `roasts.some-id` in the locale files.
 
 - Font: [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), SIL Open Font License (`fonts/OFL.txt`)
 - [PeerJS](https://github.com/peers/peerjs), MIT (`vendor/peerjs.LICENSE`)
+- Traditional tunes, arranged in code: the Plevne March (1877), and the
+  16th-century Spanish grounds *Guárdame las vacas* and *La Folía*
 
 ## License
 

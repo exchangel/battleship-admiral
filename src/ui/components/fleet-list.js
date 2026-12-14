@@ -30,7 +30,7 @@ export function createFleetList({ side, selectable = false, compact = false, onS
       ];
       const item = selectable
         ? h('button', { type: 'button', class: 'ship-item', 'aria-pressed': 'false', onClick: () => onSelect?.(slot.id) }, body)
-        : h('div', { class: 'ship-item' }, body);
+        : h('div', { class: 'ship-item', title: compact ? shipName(side, slot.id) : null }, body);
       items.set(slot.id, item);
       return h('li', null, item);
     }),

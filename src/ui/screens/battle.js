@@ -54,6 +54,15 @@ export default function battleScreen(root, app) {
   const rivals = createRivals({ left: me, size: 'small', names: false, sfx: app.sfx });
   rivals.el.classList.add('rivals-floating');
   const banner = h('div', { class: 'turn-banner pixel', role: 'status', 'aria-live': 'polite' });
+  const leaveButton = h(
+    'button',
+    {
+      class: 'btn btn-ghost btn-small leave',
+      type: 'button',
+      onClick: () => ask(t('battle.leaveConfirm'), { yes: t('common.yes'), no: t('common.no') }).then((sure) => sure && leaveMatch(app)),
+    },
+    t('battle.leave'),
+  );
   const abilityHint = h('p', { class: 'ability-hint', 'aria-live': 'polite' });
   const abilityButtons = new Map();
   const dirButton = h('button', { class: 'btn btn-small', type: 'button', hidden: true, onClick: turnAbility }, t('battle.turnDir'));
@@ -77,8 +86,7 @@ export default function battleScreen(root, app) {
           h('p', { class: 'panel-sub' }, `${t(`sides.${side}.fleet`)} · ${match.nameOf(side)}`, badgeFor(match.players[side])),
         ),
       ),
-      board.el,
-      fleet.el,
+      h('div', { class: 'board-wrap' }, h('div', { class: 'board-stack' }, board.el, fleet.el)),
     );
 
   const tabs = ['enemy', 'own'].map((which) =>
@@ -262,22 +270,11 @@ export default function battleScreen(root, app) {
       'section',
       { class: 'screen battle-screen' },
       h('h1', { class: 'visually-hidden' }, t('app.title')),
-      banner,
+      h('div', { class: 'battle-top' }, banner, leaveButton),
       h('div', { class: 'tabs', role: 'tablist' }, tabs),
       layout,
       abilityBar,
       rivals.el,
-      h(
-        'button',
-        {
-          class: 'btn btn-ghost btn-small leave',
-          type: 'button',
-          onClick: () => {
-            ask(t('battle.leaveConfirm'), { yes: t('common.yes'), no: t('common.no') }).then((sure) => sure && leaveMatch(app));
-          },
-        },
-        t('battle.leave'),
-      ),
     ),
   );
 

@@ -168,50 +168,64 @@ export default {
   lines: {
     blue: {
       hit: [
-        'Bismillah! Right into her side!',
-        'Haydi bre, lads, again! Strike while the iron is hot.',
-        'The unbeliever’s deck is splinters!',
-        { crew: true, text: 'We hit her, reis! Another one!' },
+        'Bismillah! RIGHT into her side!',
+        'Haydi bre, lads, AGAIN! Strike while the iron is hot.',
+        'Vay vay vay! The unbeliever’s deck is splinters!',
+        { crew: true, text: 'We hit her, reis, WE HIT HER! Another one!' },
       ],
       sink: [
-        'Sunk! Give Doria our regards, and the fish too.',
-        'Another one to the bottom of the sea. Next!',
-        'Maşallah! Their hull is in forty pieces.',
-        { crew: true, text: 'She’s going down, reis! Her flag is floating!' },
+        'SUNK! Give Doria our regards, and the fish too.',
+        'Oh be! Another one to the bottom of the sea. Next!',
+        'Maşallah! Their hull is in FORTY pieces.',
+        { crew: true, text: 'She’s going down, reis! Her flag is floating, hey hey!' },
       ],
       missStreak: [
-        'Bre, master gunner, are you feeding our shot to the fish?',
-        'At this rate we will feed every fish in the sea!',
-        'Open your eyes, bre! The enemy is there, the sea is here.',
+        'Üf! Bre, master gunner, are you feeding our shot to the fish?',
+        'Of of… At this rate we will feed EVERY fish in the sea!',
+        'Open your eyes, bre! The enemy is THERE, the sea is here.',
       ],
       gotHit: [
-        'Wounded, not sunk! Oars in the water!',
-        'Caulkers! Plug those holes, quickly!',
+        'Aman! Wounded, not sunk! Oars in the water!',
+        'Caulkers! Plug those holes, QUICKLY!',
         { crew: true, text: 'Ya Allah! Water in the hold, reis!' },
       ],
       gotSunk: [
-        'We lost a galley… They will pay for it!',
-        'The unbeliever will pay for this, with interest!',
-        'They sank her! But Barbaros never runs out of ships.',
+        'Eyvah! We lost a galley… They will pay for it!',
+        'The unbeliever WILL PAY for this, with interest!',
+        'Curse them, they sank her! But Barbaros never runs out of ships.',
       ],
       enemyMissStreak: [
         'Hah! Doria’s gunners are beating the sea.',
-        'They waste their shot. The Emperor’s treasury will run dry!',
+        'Ha ha! They waste their shot. The Emperor’s treasury will run dry!',
         'Doria, did you leave your spectacles in Genoa?',
       ],
+      // Said big, in capitals, in the middle of the screen: our flagship is
+      // gone, or only one ship is left.
+      flagshipLost: [
+        'They sank the Burc-u Zafer! Curse them!',
+        'Eyvah eyvah! Our flagship is gone!',
+        'Aman Allahım! The Burc-u Zafer! Someone will pay for this!',
+        { crew: true, text: 'Reis! The bastarda is going down! Ya Allah!' },
+      ],
+      lastShip: [
+        'One ship left! Curse them, hold on, bre!',
+        'Eyvah! Fight to the last man!',
+        'Only one ship left! Bismillah, to the very end!',
+        { crew: true, text: 'Reis, we are all that’s left! Aman Allahım!' },
+      ],
       win: [
-        'Hoist the banner! The Mediterranean is a Turkish lake now.',
-        'Preveza is ours again! Fire the salute!',
+        'Hoist the banner! The Mediterranean is a Turkish lake NOW!',
+        'Allahu akbar! Preveza is ours again! Fire the salute!',
         'Who rules the sea rules the world! Send the good news to Istanbul.',
       ],
       lose: [
-        'To the arsenal! We will build a new fleet in one winter.',
-        'The wind was not with us today. But Barbaros will return!',
+        'Üf… To the arsenal! We will build a new fleet in one winter.',
+        'The wind was not with us today. But Barbaros WILL RETURN!',
         'Ships come and go, the men remain. This is not over, Doria!',
       ],
       ability: {
-        barrage: ['Bombardiers, fire! Let it rain shot from the sky!'],
-        chain: ['Load the chain shot! We will mow down their masts!'],
+        barrage: ['Bombardiers, FIRE! Let it rain shot from the sky!'],
+        chain: ['Load the chain shot! We will MOW DOWN their masts!'],
         scout: ['Send the spy boat! Find where the unbeliever hides.'],
       },
     },
@@ -219,47 +233,59 @@ export default {
     red: {
       hit: [
         'Colpito! Saint George is with us!',
-        { crew: true, text: '¡Tocado! Again, again!' },
-        'May Barbarossa’s beard catch fire! Keep firing!',
+        { crew: true, text: '¡Tocado! Again, AGAIN!' },
+        'Ha! May Barbarossa’s beard catch fire! Keep firing!',
       ],
       sink: [
-        'Affondato! Another Turkish galley for the fish.',
+        'Affondato! Another Turkish galley for the FISH.',
         { crew: true, text: '¡Hundido, por todos los santos! She’s gone!' },
         'Can you even swim, Turkish dog?',
       ],
       missStreak: [
-        'Maledizione! Are these gunners blind?',
+        'Maledizione! Are these gunners BLIND?',
         { crew: true, text: '¡Ay, Dios mío! We are shooting the sea!' },
-        'With this much powder we could have lit up Barcelona!',
+        'Uffa! With this much powder we could have lit up Barcelona!',
       ],
       gotHit: [
-        'Mamma mia! There’s a hole in the hull!',
+        'Mamma mia! There’s a HOLE in the hull!',
         { crew: true, text: '¡Agua! Water in the hold!' },
-        'Where is this pirate aiming from?',
+        'Ahi! Where is this pirate aiming from?',
       ],
       gotSunk: [
-        'Per San Giorgio! Don’t let the Emperor hear of this.',
+        'Per San Giorgio! The Emperor must NOT hear of this.',
         { crew: true, text: '¡Madre de Dios! We’re sinking!' },
         'The Pope paid for that ship, you infidel!',
       ],
       enemyMissStreak: [
-        'Ha! Are Barbarossa’s gunners fishing?',
+        'Ha ha! Are Barbarossa’s gunners fishing?',
         { crew: true, text: '¡Olé! Water again!' },
         'Red Beard must have his eyes shut!',
       ],
+      flagshipLost: [
+        'The San Mateo is gone! Maledizione!',
+        'No, no, no! The San Mateo! The Emperor will have my head!',
+        'Mamma mia! They sank our flagship!',
+        { crew: true, text: '¡Madre de Dios! The San Mateo is sinking!' },
+      ],
+      lastShip: [
+        'One ship left! Per San Giorgio, hold on!',
+        'Maledizione! Am I to beat Barbarossa with ONE ship?',
+        'Aiuto! One ship left, oars in the water!',
+        { crew: true, text: '¡Ay, ay, ay! We are all that’s left!' },
+      ],
       win: [
-        'Vittoria! The sea belongs to Christendom.',
+        'Vittoria! The sea belongs to Christendom!',
         { crew: true, text: '¡Santiago y cierra, España! Victory is ours!' },
-        'Send word to the Emperor: Barbarossa is at the bottom of the sea!',
+        'Send word to the Emperor: Barbarossa is at the BOTTOM of the sea!',
       ],
       lose: [
-        'Ritirata! The wind was against us… again.',
+        'Ritirata! The wind was against us… AGAIN.',
         'This is not a defeat, it is a strategic withdrawal! Row!',
-        'Maledizione! Preveza went just like this.',
+        'Uffa! Preveza went just like this.',
       ],
       ability: {
         barrage: [{ crew: true, text: '¡Morteros, fuego! Bring the sky down on them!' }],
-        chain: ['Load the palanquetas! Break their masts!'],
+        chain: ['Load the palanquetas! BREAK their masts!'],
         scout: ['Send out the escampavía! Find that pirate.'],
       },
     },
@@ -312,5 +338,42 @@ export default {
   // Lines for special captains (see data/profiles.js), by roast id and moment:
   // intro, hit, miss, sink, gotSunk, win, lose. {name} is the player's name.
   // A plain string is said by Barbaros, { by: 'red', text } by Doria.
-  roasts: {},
+  roasts: {
+    // Yozgatlı Kızılbaş Fadime, a sailor from landlocked Yozgat (old Bozok)
+    // who brought a pot of arabaşı soup on board. "Kızılbaş" means red-head,
+    // after the red caps, which Doria takes as a sign she is on his side.
+    fadime: {
+      intro: [
+        'Who is this? Yozgatlı Kızılbaş Fadime? There is no sea in Bozok, girl, how did you become a sailor?',
+        { by: 'red', text: 'A Kızılbaş? A red head belongs on our side, Fadime! Red is our colour!' },
+        'Fadime, you loaded a whole pot of arabaşı soup and left no room for the shot!',
+        { by: 'red', text: 'Mamma mia! How many days did you walk from Yozgat, Fadime? Did you cry when you saw the sea?' },
+      ],
+      hit: [
+        'Vay! Fadime hits! It STUCK to their side like arabaşı dough!',
+        { by: 'red', text: 'Maledizione! Where did Kızılbaş Fadime learn to aim, in the pine woods of Yozgat?' },
+      ],
+      miss: [
+        'Fadime, girl, that is the SEA, not a field in Yozgat!',
+        { by: 'red', text: 'Ha ha! Fadime is throwing arabaşı dough instead of shot, and it all went cold in the sea!' },
+        'Üf, Fadime! There isn’t even a lake in Bozok, how would you know the sea!',
+      ],
+      sink: [
+        'Maşallah, Fadime! A Yozgat girl sinks the ship first and has her arabaşı after!',
+        { by: 'red', text: 'Per San Giorgio! My face is as RED as Kızılbaş Fadime’s cap, from pure shame!' },
+      ],
+      gotSunk: [
+        'Eyvah, Fadime! Your ship is gone, and the arabaşı pot with it!',
+        { by: 'red', text: 'Hah! Swim back to Yozgat, Fadime. Oh wait, no sea there, you will have to walk!' },
+      ],
+      win: [
+        'Well done, Yozgatlı Kızılbaş Fadime! ARABAŞI for everyone tonight!',
+        { by: 'red', text: 'Mamma mia… Beaten by a girl from Yozgat who had never seen the sea. Don’t tell the Emperor!' },
+      ],
+      lose: [
+        'Üf, Fadime… Go home to Bozok, have your arabaşı and leave the sea to us.',
+        { by: 'red', text: 'Ritirata, Fadime! Pack up your red cap, the road to Yozgat is that way!' },
+      ],
+    },
+  },
 };

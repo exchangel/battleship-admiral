@@ -168,50 +168,64 @@ export default {
   lines: {
     blue: {
       hit: [
-        'Bismillah! Gülle tam bordasına oturdu!',
-        'Haydi bre levendlerim, bir daha! Demir tavında dövülür.',
-        'Gavurun güvertesi un ufak oldu!',
-        { crew: true, text: 'Vurduk reis, vurduk! Bir gülle daha!' },
+        'Bismillah! Gülle TAM bordasına oturdu!',
+        'Haydi bre levendlerim, BİR DAHA! Demir tavında dövülür.',
+        'Vay vay vay! Gavurun güvertesi un ufak oldu!',
+        { crew: true, text: 'Vurduk reis, VURDUK! Bir gülle daha!' },
       ],
       sink: [
-        'Battı! Doria’ya selam söyleyin, balıklarla beraber.',
-        'Bir gemi daha Akdeniz’in dibini boyladı. Sıradaki gelsin!',
-        'Maşallah! Gavurun teknesi kırk parça oldu.',
-        { crew: true, text: 'Mayna etti reis! Sancağı suda yüzüyor!' },
+        'BATTI! Doria’ya selam söyleyin, balıklarla beraber.',
+        'Oh be! Bir gemi daha Akdeniz’in dibini boyladı. Sıradaki gelsin!',
+        'Maşallah! Gavurun teknesi KIRK parça oldu.',
+        { crew: true, text: 'Mayna etti reis! Sancağı suda yüzüyor, hey hey!' },
       ],
       missStreak: [
-        'Bre topçubaşı, gülleleri balıklara mı yediriyorsun?',
-        'Bu gidişle Akdeniz’in bütün balıklarını doyuracağız!',
-        'Gözünü aç bre! Düşman orada, deniz burada.',
+        'Üf! Bre topçubaşı, gülleleri balıklara mı yediriyorsun?',
+        'Of of… Bu gidişle Akdeniz’in BÜTÜN balıklarını doyuracağız!',
+        'Gözünü aç bre! Düşman ORADA, deniz burada.',
       ],
       gotHit: [
-        'Yaralandık ama batmadık! Kürekler suya!',
-        'Kalafatçılar! Delikleri tıkayın, çabuk!',
+        'Aman! Yaralandık ama batmadık! Kürekler suya!',
+        'Kalafatçılar! Delikleri tıkayın, ÇABUK!',
         { crew: true, text: 'Ya Allah! Ambara su doluyor reis!' },
       ],
       gotSunk: [
-        'Bir kadırgamız gitti… Hesabını soracağız!',
-        'Gavur bunu ödeyecek, hem de faiziyle!',
-        'Batırdılar! Ama Barbaros’un filosu bitmez.',
+        'Eyvah! Bir kadırgamız gitti… Hesabını soracağız!',
+        'Gavur bunu ÖDEYECEK, hem de faiziyle!',
+        'Allah kahretsin, batırdılar! Ama Barbaros’un filosu bitmez.',
       ],
       enemyMissStreak: [
         'Hah! Doria’nın topçuları denizi dövüyor.',
-        'Gülle israf ediyorlar. Şarlken’in hazinesi bitecek!',
+        'Ha ha! Gülle israf ediyorlar. Şarlken’in hazinesi bitecek!',
         'Doria, gözlüğünü Cenova’da mı unuttun?',
       ],
+      // Said big, in capitals, in the middle of the screen: our flagship is
+      // gone, or only one ship is left.
+      flagshipLost: [
+        'Burc-u Zafer battı! Allah kahretsin!',
+        'Eyvah eyvah! Sancak gemimizi batırdılar!',
+        'Aman Allahım! Burc-u Zafer gitti! Bunun hesabı sorulacak!',
+        { crew: true, text: 'Reis! Baştarda batıyor! Ya Allah!' },
+      ],
+      lastShip: [
+        'Tek gemimiz kaldı! Allah kahretsin, dayanın bre!',
+        'Eyvah! Son levende kadar dövüşün!',
+        'Bir gemi kaldı! Bismillah, sonuna kadar!',
+        { crew: true, text: 'Reis, bir tek biz kaldık! Aman Allahım!' },
+      ],
       win: [
-        'Sancağı direğe çekin! Akdeniz bir Türk gölüdür artık.',
-        'Preveze yine bizim! Top selamı atın!',
+        'Sancağı direğe çekin! Akdeniz bir Türk gölüdür ARTIK!',
+        'Allahu ekber! Preveze yine bizim! Top selamı atın!',
         'Denize hükmeden, cihana hükmeder! İstanbul’a müjdeyi verin.',
       ],
       lose: [
-        'Tersaneye! Bir kışta yeni donanma kurarız.',
-        'Bugün rüzgâr bizden yana değildi. Ama Barbaros dönecek!',
+        'Üf… Tersaneye! Bir kışta yeni donanma kurarız.',
+        'Bugün rüzgâr bizden yana değildi. Ama Barbaros DÖNECEK!',
         'Gemiler gider, levendler kalır. Bu hesap kapanmadı Doria!',
       ],
       ability: {
-        barrage: ['Humbaracılar, ateş! Gökten gülle yağsın!'],
-        chain: ['Zincirli gülleleri sürün! Direklerini biçeceğiz!'],
+        barrage: ['Humbaracılar, ATEŞ! Gökten gülle yağsın!'],
+        chain: ['Zincirli gülleleri sürün! Direklerini BİÇECEĞİZ!'],
         scout: ['Casus kayığını gönderin! Gavurun yerini öğrenelim.'],
       },
     },
@@ -219,47 +233,59 @@ export default {
     red: {
       hit: [
         'Colpito! San Giorgio bizimle!',
-        { crew: true, text: '¡Tocado! Bir daha, bir daha!' },
-        'Barbarossa’nın sakalı tutuşsun! Ateşe devam!',
+        { crew: true, text: '¡Tocado! Bir daha, BİR DAHA!' },
+        'Ha! Barbarossa’nın sakalı tutuşsun! Ateşe devam!',
       ],
       sink: [
-        'Affondato! Bir Türk kadırgası daha balıklara gitti.',
+        'Affondato! Bir Türk kadırgası daha BALIKLARA gitti.',
         { crew: true, text: '¡Hundido, por todos los santos! Batırdık!' },
         'Yüzme bilir misin bari, Türk köpeği?',
       ],
       missStreak: [
-        'Maledizione! Bu topçular kör mü?',
+        'Maledizione! Bu topçular KÖR mü?',
         { crew: true, text: '¡Ay, Dios mío! Denize ateş ediyoruz!' },
-        'Bu kadar barutla Barselona’yı aydınlatırdık!',
+        'Uffa! Bu kadar barutla Barselona’yı aydınlatırdık!',
       ],
       gotHit: [
-        'Mamma mia! Gövdede delik var!',
+        'Mamma mia! Gövdede DELİK var!',
         { crew: true, text: '¡Agua! Ambara su doluyor!' },
-        'Bu korsan nereden nişan alıyor böyle?',
+        'Ahi! Bu korsan nereden nişan alıyor böyle?',
       ],
       gotSunk: [
-        'Per San Giorgio! İmparator bunu duymasın.',
+        'Per San Giorgio! İmparator bunu DUYMASIN.',
         { crew: true, text: '¡Madre de Dios! Batıyoruz!' },
         'O gemi Papa’nın parasıyla yapılmıştı, imansız!',
       ],
       enemyMissStreak: [
-        'Ha! Barbarossa’nın topçuları balık mı avlıyor?',
+        'Ha ha! Barbarossa’nın topçuları balık mı avlıyor?',
         { crew: true, text: '¡Olé! Yine su!' },
         'Kızıl sakal gözlerini kapatmış galiba!',
       ],
+      flagshipLost: [
+        'San Mateo battı! Maledizione!',
+        'No, no, no! San Mateo gitti! İmparator kellemi alacak!',
+        'Mamma mia! Amiral gemimizi batırdılar!',
+        { crew: true, text: '¡Madre de Dios! San Mateo batıyor!' },
+      ],
+      lastShip: [
+        'Tek gemi kaldı! Per San Giorgio, dayanın!',
+        'Maledizione! Tek gemiyle mi Barbarossa’yı yeneceğim?',
+        'Aiuto! Bir gemimiz kaldı, kürekler suya!',
+        { crew: true, text: '¡Ay, ay, ay! Bir tek biz kaldık!' },
+      ],
       win: [
-        'Vittoria! Akdeniz Hıristiyan âleminindir.',
+        'Vittoria! Akdeniz Hıristiyan âleminindir!',
         { crew: true, text: '¡Santiago y cierra, España! Zafer bizim!' },
-        'İmparatora haber uçurun: Barbarossa denizin dibinde!',
+        'İmparatora haber uçurun: Barbarossa denizin DİBİNDE!',
       ],
       lose: [
-        'Ritirata! Rüzgâr bizden yana değildi… yine.',
+        'Ritirata! Rüzgâr bizden yana değildi… YİNE.',
         'Bu bir yenilgi değil, stratejik geri çekilme! Kürekler!',
-        'Maledizione! Preveze’de de böyle olmuştu.',
+        'Uffa! Preveze’de de böyle olmuştu.',
       ],
       ability: {
         barrage: [{ crew: true, text: '¡Morteros, fuego! Gök başlarına yıkılsın!' }],
-        chain: ['Palanquetaları yükleyin! Direklerini kırın!'],
+        chain: ['Palanquetaları yükleyin! Direklerini KIRIN!'],
         scout: ['Escampavía’yı gönderin! Korsanın yerini bulun.'],
       },
     },
@@ -315,5 +341,42 @@ export default {
   // Lines for special captains (see data/profiles.js), by roast id and moment:
   // intro, hit, miss, sink, gotSunk, win, lose. {name} is the player's name.
   // A plain string is said by Barbaros, { by: 'red', text } by Doria.
-  roasts: {},
+  roasts: {
+    // Yozgatlı Kızılbaş Fadime, a sailor from landlocked Yozgat (old Bozok)
+    // who brought a pot of arabaşı soup on board. "Kızılbaş" means red-head,
+    // after the red caps, which Doria takes as a sign she is on his side.
+    fadime: {
+      intro: [
+        'Bu kim? Yozgatlı Kızılbaş Fadime mi? Bozok’ta deniz mi var da gemici oldun kızım?',
+        { by: 'red', text: 'Kızılbaş mı? Başı kırmızı olan bizim tarafa gelsin, Fadime! Kırmızı bizim renk!' },
+        'Fadime, gemiye arabaşı kazanı yüklemişsin, gülleye yer kalmamış!',
+        { by: 'red', text: 'Mamma mia! Yozgat’tan buraya kaç gün yürüdün, Fadime? Denizi görünce ağladın mı?' },
+      ],
+      hit: [
+        'Vay! Fadime vurdu! Arabaşı hamuru gibi YAPIŞTI bordaya!',
+        { by: 'red', text: 'Maledizione! Kızılbaş Fadime nişan almayı nerede öğrendi, Yozgat Çamlığı’nda mı?' },
+      ],
+      miss: [
+        'Fadime kızım, orası DENİZ, Yozgat’ın tarlası değil!',
+        { by: 'red', text: 'Ha ha! Fadime gülle yerine arabaşı hamuru atıyor, hepsi denizde soğudu!' },
+        'Üf Fadime! Bozok’ta göl bile yok, denizi nereden bileceksin!',
+      ],
+      sink: [
+        'Maşallah Fadime! Yozgat’ın kızı önce batırır, sonra arabaşısını içer!',
+        { by: 'red', text: 'Per San Giorgio! Yüzüm Kızılbaş Fadime’nin börkü gibi KIP KIRMIZI oldu, utancımdan!' },
+      ],
+      gotSunk: [
+        'Eyvah Fadime! Gemin battı, arabaşı kazanı da gitti!',
+        { by: 'red', text: 'Hah! Fadime, Yozgat’a yüzerek dön. Ha, orada deniz yok, yürürsün!' },
+      ],
+      win: [
+        'Helal olsun Yozgatlı Kızılbaş Fadime! Bu akşam herkese ARABAŞI!',
+        { by: 'red', text: 'Mamma mia… Denizi hiç görmemiş bir Yozgatlı beni yendi. İmparator duymasın!' },
+      ],
+      lose: [
+        'Üf Fadime… Dön Bozok’a, arabaşını iç, deniz bize kalsın.',
+        { by: 'red', text: 'Ritirata, Fadime! Kırmızı börkünü topla, Yozgat yolu bu tarafta!' },
+      ],
+    },
+  },
 };

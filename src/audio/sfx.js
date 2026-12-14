@@ -84,6 +84,18 @@ export function createSfx(isEnabled) {
     sink: () => {
       for (let i = 0; i < 4; i++) tone({ type: 'sine', freq: 260 + i * 70, dur: 0.05, vol: 0.035, delay: i * 0.11 });
     },
+    // a flagship lost: a deep boom, the ship's bell ringing alarm, and a
+    // long falling horn. Big, but low and round rather than shrill.
+    alarm: () => {
+      noise({ dur: 1.1, vol: 0.2, cutoff: 240 });
+      tone({ type: 'sine', freq: 70, to: 30, dur: 1, vol: 0.24 });
+      for (let i = 0; i < 4; i++) {
+        tone({ type: 'triangle', freq: 784, dur: 0.22, vol: 0.05, delay: 0.3 + i * 0.2 });
+        tone({ type: 'sine', freq: 1176, dur: 0.16, vol: 0.02, delay: 0.3 + i * 0.2 });
+      }
+      tone({ type: 'triangle', freq: 233, to: 110, dur: 1.3, vol: 0.1, delay: 0.25 });
+      tone({ type: 'triangle', freq: 117, to: 55, dur: 1.3, vol: 0.08, delay: 0.25 });
+    },
     scout: () => notes([660, 880, 660], { type: 'triangle', step: 0.09, vol: 0.06 }),
     turn: () => notes([523, 659], { type: 'triangle', step: 0.08, vol: 0.05 }),
     flag: () => tone({ type: 'triangle', freq: 300, to: 900, dur: 0.25, vol: 0.06 }),

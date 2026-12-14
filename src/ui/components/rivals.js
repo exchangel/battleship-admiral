@@ -9,14 +9,17 @@ import { createPortrait } from './portrait.js';
 
 const CHAR_MS = 26;
 const holdFor = (text) => 1400 + text.length * 32;
+const MIN_FONT = 10;
 
 /**
  * @param {object} options
  * @param {'blue'|'red'} options.left  side shown on the left (the player's)
  * @param {'big'|'small'} options.size
  * @param {Node} [options.backdrop]    something to show behind the portraits
+ * @param {boolean} [options.fit]      shrink the font of a line that would not
+ *                                     fit the bubble (for a strip of fixed height)
  */
-export function createRivals({ left = 'blue', size = 'big', backdrop = null, sfx = null, names = true } = {}) {
+export function createRivals({ left = 'blue', size = 'big', backdrop = null, sfx = null, names = true, fit = false } = {}) {
   const sides = [left, otherSide(left)];
   const portraits = Object.fromEntries(sides.map((side) => [side, createPortrait(side, { className: 'rival-portrait' })]));
 
@@ -46,6 +49,18 @@ export function createRivals({ left = 'blue', size = 'big', backdrop = null, sfx
 
   let typing = null;
   let run = 0;
+
+  /** Lays the whole line out first and steps the font down until it fits. */
+  function fitLine(text) {
+    bubble.style.removeProperty('font-size');
+    if (!fit) return;
+    bubbleText.textContent = text;
+    let size = parseFloat(getComputedStyle(bubble).fontSize);
+    while (bubble.scrollHeight > bubble.clientHeight + 1 && size > MIN_FONT) {
+      size -= 1;
+      bubble.style.fontSize = `${size}px`;
+    }
+  }
 
   function finishTyping() {
     if (!typing) return false;
@@ -79,6 +94,7 @@ export function createRivals({ left = 'blue', size = 'big', backdrop = null, sfx
     bubble.hidden = true;
     void bubble.offsetWidth;
     bubble.hidden = false;
+    fitLine(line.text);
 
     return new Promise((resolve) => {
       if (reducedMotion()) {

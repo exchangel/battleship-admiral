@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { applyAction, createGame, placeFleet } from '../src/core/game.js';
 import { randomFleet, shipCells } from '../src/core/board.js';
 import { createRng } from '../src/core/random.js';
-import { ending, pickDuel, react } from '../src/story/commentary.js';
+import { alarm, ending, pickDuel, react } from '../src/story/commentary.js';
 import { setLanguage } from '../src/i18n/i18n.js';
 
 setLanguage('en');
@@ -45,10 +45,35 @@ test('a sinking gets the shooter first, then the side that lost the ship', () =>
   playOut(game, (outcome) => {
     if (!outcome.sunk.length || outcome.winner) return;
     const lines = react(game, outcome);
-    assert.equal(lines.length, 2);
     assert.equal(lines[0].side, outcome.side);
-    assert.notEqual(lines[1].side, outcome.side);
+    // after a big loss the loser cries out in the alarm instead
+    if (alarm(game, outcome)) assert.equal(lines.length, 1);
+    else {
+      assert.equal(lines.length, 2);
+      assert.notEqual(lines[1].side, outcome.side);
+    }
   });
+});
+
+test('losing the flagship or all but one ship raises the alarm, from the loser', () => {
+  const game = newGame(11);
+  const kinds = [];
+  playOut(game, (outcome) => {
+    const cry = alarm(game, outcome);
+    if (!cry) return;
+    kinds.push(cry.kind);
+    assert.equal(cry.side, 'red');
+    assert.ok(cry.text.length > 0);
+    if (cry.kind === 'flagshipLost') assert.ok(outcome.sunk.includes('flagship'));
+  });
+  // blue sinks red's ships in fleet order: flagship first, then down to the last one
+  assert.deepEqual(kinds, ['flagshipLost', 'lastShip']);
+});
+
+test('the alarm is the same on both screens', () => {
+  const cries = [[], []];
+  [newGame(5), newGame(5)].forEach((game, i) => playOut(game, (outcome) => cries[i].push(alarm(game, outcome))));
+  assert.deepEqual(cries[0], cries[1]);
 });
 
 test('the opening duel is one line each, from both commanders', () => {

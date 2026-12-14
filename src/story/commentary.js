@@ -8,9 +8,10 @@
 import { raw } from '../i18n/i18n.js';
 import { MISS_STREAK_ALERT, otherSide } from '../core/rules.js';
 import { createRng } from '../core/random.js';
+import { isSunk } from '../core/board.js';
 
 const HIT_CHANCE = 0.35;
-const SALT = { move: 1, duel: 2, ending: 3 };
+const SALT = { move: 1, duel: 2, ending: 3, alarm: 4 };
 
 /** A random source tied to this match, this move and a purpose. */
 export function storyRng(game, purpose = 'move') {
@@ -48,7 +49,8 @@ export function react(game, outcome, extra = () => null) {
   const target = otherSide(actor);
   const lines = (...items) => items.filter(Boolean);
 
-  if (outcome.sunk.length) return lines(pick(rng, actor, 'sink'), pick(rng, target, 'gotSunk'));
+  // a big loss gets its own cry (see alarm), so the loser stays quiet here
+  if (outcome.sunk.length) return lines(pick(rng, actor, 'sink'), !alarmKind(game, outcome) && pick(rng, target, 'gotSunk'));
   if (outcome.action.type === 'ability') return lines(pick(rng, actor, `ability.${outcome.action.id}`));
 
   const hits = outcome.shots.filter((s) => s.result === 'hit').length;
@@ -66,6 +68,25 @@ export function react(game, outcome, extra = () => null) {
     return rng.chance(0.5) ? lines(pick(rng, actor, 'missStreak'), taunt) : lines(taunt);
   }
   return [];
+}
+
+/**
+ * What makes a sinking a disaster for the side that suffered it: its flagship
+ * is gone ('flagshipLost') or only one ship is left ('lastShip'). Null when
+ * it is just another ship, or when the battle is over anyway.
+ */
+export function alarmKind(game, outcome) {
+  if (outcome.winner || !outcome.sunk.length) return null;
+  const board = game.boards[otherSide(outcome.side)];
+  if (board.ships.filter((ship) => !isSunk(board, ship)).length === 1) return 'lastShip';
+  return outcome.sunk.includes('flagship') ? 'flagshipLost' : null;
+}
+
+/** The cry of the side that just took a heavy loss, or null. */
+export function alarm(game, outcome) {
+  const kind = alarmKind(game, outcome);
+  const line = kind && pick(storyRng(game, 'alarm'), otherSide(outcome.side), kind);
+  return line ? { kind, ...line } : null;
 }
 
 /** The winner gloats, the loser has the last word. */

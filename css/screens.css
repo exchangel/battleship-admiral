@@ -327,18 +327,9 @@ html[data-screen='battle'] .app {
 
 .panel-head {
   display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.panel-portrait {
-  padding: 2px;
-  border: 2px solid var(--ink);
-  background: var(--blue-dark);
-}
-
-.battle-panel[data-side='red'] .panel-portrait {
-  background: var(--red-dark);
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
 }
 
 .panel-title {

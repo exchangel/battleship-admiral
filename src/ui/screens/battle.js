@@ -1,17 +1,18 @@
-// The battle: enemy waters to shoot at, our waters to watch, commanders
-// commenting along the way. On phones only one chart is shown at a time and
-// the view follows whoever's turn it is.
+// The battle: our waters to watch, enemy waters to shoot at, and the two
+// commanders in a strip above them, ours on the left, trading lines. On
+// phones only one chart is shown at a time and the view follows whoever's
+// turn it is.
 import { ABILITY_IDS, abilityCells } from '../../core/abilities.js';
 import { isSunk } from '../../core/board.js';
 import { targetView } from '../../core/game.js';
 import { shipTitle } from '../../data/factions.js';
 import { t, upper } from '../../i18n/i18n.js';
-import { react } from '../../story/commentary.js';
+import { alarm, react } from '../../story/commentary.js';
 import { ask, h, wait } from '../dom.js';
 import { createBoard, coordName } from '../components/board.js';
 import { createRivals } from '../components/rivals.js';
 import { createFleetList } from '../components/fleet-list.js';
-import { createPortrait } from '../components/portrait.js';
+import { createAlarm } from '../components/alarm.js';
 import { leaveMatch } from '../flow.js';
 import { profileEffects } from '../../story/profiles.js';
 import { drawBadge } from '../../art/badges.js';
@@ -38,6 +39,7 @@ export default function battleScreen(root, app) {
   let ability = null;
   let view = 'enemy';
   let ended = false;
+  let moveCount = 0;
   const cleanups = [];
 
   const enemyBoard = createBoard({
@@ -51,8 +53,9 @@ export default function battleScreen(root, app) {
   const ownBoard = createBoard({ side: me, label: t('battle.ourWaters') });
   const enemyFleet = createFleetList({ side: foe, compact: true });
   const ownFleet = createFleetList({ side: me, compact: true });
-  const rivals = createRivals({ left: me, size: 'small', names: false, sfx: app.sfx });
-  rivals.el.classList.add('rivals-floating');
+  const rivals = createRivals({ left: me, size: 'small', names: false, fit: true, sfx: app.sfx });
+  rivals.el.classList.add('rivals-strip');
+  const bigAlarm = createAlarm({ sfx: app.sfx });
   const banner = h('div', { class: 'turn-banner pixel', role: 'status', 'aria-live': 'polite' });
   const leaveButton = h(
     'button',
@@ -68,28 +71,22 @@ export default function battleScreen(root, app) {
   const dirButton = h('button', { class: 'btn btn-small', type: 'button', hidden: true, onClick: turnAbility }, t('battle.turnDir'));
   const cancelButton = h('button', { class: 'btn btn-small btn-ghost', type: 'button', hidden: true, onClick: () => pickAbility(null) }, t('battle.cancel'));
 
-  const portraits = [createPortrait(foe, { className: 'portrait-sm' }), createPortrait(me, { className: 'portrait-sm' })];
-  cleanups.push(() => portraits.forEach((p) => p.dispose()), () => rivals.dispose());
+  cleanups.push(() => rivals.dispose(), () => bigAlarm.dispose());
 
-  const panel = (which, board, fleet, portrait, side) =>
+  const panel = (which, board, fleet, side) =>
     h(
       'section',
       { class: `battle-panel battle-${which}`, dataset: { side }, 'aria-label': t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`) },
       h(
         'header',
         { class: 'panel-head' },
-        h('div', { class: 'panel-portrait' }, portrait.el),
-        h(
-          'div',
-          null,
-          h('h2', { class: 'panel-title' }, t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`)),
-          h('p', { class: 'panel-sub' }, `${t(`sides.${side}.fleet`)} · ${match.nameOf(side)}`, badgeFor(match.players[side])),
-        ),
+        h('h2', { class: 'panel-title' }, t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`)),
+        h('p', { class: 'panel-sub' }, `${t(`sides.${side}.fleet`)} · ${match.nameOf(side)}`, badgeFor(match.players[side])),
       ),
       h('div', { class: 'board-wrap' }, h('div', { class: 'board-stack' }, board.el, fleet.el)),
     );
 
-  const tabs = ['enemy', 'own'].map((which) =>
+  const tabs = ['own', 'enemy'].map((which) =>
     h(
       'button',
       { class: 'tab', type: 'button', role: 'tab', dataset: { view: which }, onClick: () => setView(which) },
@@ -100,8 +97,8 @@ export default function battleScreen(root, app) {
   const layout = h(
     'div',
     { class: 'battle-layout', dataset: { view } },
-    panel('enemy', enemyBoard, enemyFleet, portraits[0], foe),
-    panel('own', ownBoard, ownFleet, portraits[1], me),
+    panel('own', ownBoard, ownFleet, me),
+    panel('enemy', enemyBoard, enemyFleet, foe),
   );
 
   const abilityBar = game.special
@@ -206,9 +203,14 @@ export default function battleScreen(root, app) {
     outcome.shots.forEach((shot, i) => {
       setTimeout(() => target.effect(shot.x, shot.y, shot.result === 'miss' ? 'splash' : shot.result), IMPACT_DELAY + i * SHOT_STAGGER);
     });
+    // Losing the flagship, or all ships but one, stops the show for a moment;
+    // the sinking tune and the banter wait until the alarm has had its say.
+    const mine = ++moveCount;
+    const cry = alarm(game, outcome);
+    const alarmDone = cry ? wait(IMPACT_DELAY + 150).then(() => bigAlarm.show(cry)) : null;
     // the side that sank the ship gets its own little tune
     if (outcome.sunk.length && !outcome.winner) {
-      setTimeout(() => app.sfx.play(outcome.side === 'blue' ? 'ottomanSink' : 'habsburgSink'), IMPACT_DELAY + 250);
+      setTimeout(() => app.sfx.play(outcome.side === 'blue' ? 'ottomanSink' : 'habsburgSink'), IMPACT_DELAY + (cry ? 1700 : 250));
     }
 
     for (const id of outcome.sunk) {
@@ -228,7 +230,8 @@ export default function battleScreen(root, app) {
     }
 
     const exchange = react(game, outcome, powers.extraLine);
-    if (exchange.length) rivals.play(exchange);
+    if (exchange.length && alarmDone) alarmDone.then(() => mine === moveCount && rivals.play(exchange));
+    else if (exchange.length) rivals.play(exchange);
 
     if (outcome.winner) {
       ended = true;
@@ -271,10 +274,11 @@ export default function battleScreen(root, app) {
       { class: 'screen battle-screen' },
       h('h1', { class: 'visually-hidden' }, t('app.title')),
       h('div', { class: 'battle-top' }, banner, leaveButton),
+      rivals.el,
       h('div', { class: 'tabs', role: 'tablist' }, tabs),
       layout,
       abilityBar,
-      rivals.el,
+      bigAlarm.el,
     ),
   );
 

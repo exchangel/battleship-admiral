@@ -15,6 +15,8 @@ start of every match.
   scout boat (counts ship cells in a row or column) per side
 - Turkish, English and German; the commanders trade insults in their own
   style, and each side has its own short tunes for a sinking and a win
+- Lose your flagship, or all but one ship, and your commander lets the whole
+  screen know
 - Works on phones and desktops, playable with the keyboard
 
 ## Running it locally
@@ -81,8 +83,12 @@ and put the teasing lines under `roasts.some-id` in the locale files.
 
 - Font: [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans), SIL Open Font License (`fonts/OFL.txt`)
 - [PeerJS](https://github.com/peers/peerjs), MIT (`vendor/peerjs.LICENSE`)
-- Traditional tunes, arranged in code: the Plevne March (1877), and the
-  16th-century Spanish grounds *Guárdame las vacas* and *La Folía*
+- Traditional tunes, a few bars each, arranged in code:
+  - Ottoman side: the Plevne March (1877), *Ceddin Deden*, the Hücum March,
+    *Üsküdar'a Gider İken* and *Bir Fırtına Tuttu Bizi*
+  - Spanish side: the grounds *Guárdame las vacas* and *La Folía*, Marin
+    Marais' *Les Folies d'Espagne* (1701), Gaspar Sanz's *Canarios* and
+    *Españoletas* (1674) and the *Marcha Real*
 
 ## License
 

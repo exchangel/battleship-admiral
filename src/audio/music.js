@@ -10,13 +10,38 @@
 // plucked guitar, and a small brass fanfare for the win.
 //
 // Each moment has more than one tune and one is picked at random. Besides the
-// pieces written for the game there are a few traditional ones, all long out
-// of copyright: the Plevne March (Ottoman, 1877; anachronistic, but nobody
-// minds), and two 16th-century Spanish grounds, the romanesca of "Guárdame
-// las vacas" and La Folía.
+// pieces written for the game there are traditional ones, all out of
+// copyright, cut down to a few bars. Several are younger than 1538; nobody
+// minds.
+//   Ottoman: the Plevne March (1877), Ceddin Deden, the Hücum March,
+//            "Üsküdar'a Gider İken" and the sailors' song "Bir Fırtına Tuttu Bizi".
+//   Spanish: the romanesca of "Guárdame las vacas", La Folía (and Marais'
+//            Folies d'Espagne), Gaspar Sanz's Canarios and Españoletas, and
+//            the Marcha Real.
 
 const cents = (base, c) => base * 2 ** (c / 1200);
 const midi = (n) => 440 * 2 ** ((n - 69) / 12);
+
+const STEPS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+/**
+ * Reads a tune written as note names with lengths in units, e.g. 'Bb4/2 F4 r D5/3'
+ * (B flat for two units, F for one, a one-unit rest, D for three).
+ * Returns [midiNote | null, units] pairs.
+ */
+export function notes(text) {
+  return text
+    .trim()
+    .split(/\s+/)
+    .map((token) => {
+      const m = token.match(/^(?:([A-G])([#b]?)(\d)|r)(?:\/(\d+))?$/);
+      if (!m) throw new Error(`Bad note: ${token}`);
+      const units = Number(m[4] || 1);
+      if (!m[1]) return [null, units];
+      const accidental = m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0;
+      return [(Number(m[3]) + 1) * 12 + STEPS[m[1]] + accidental, units];
+    });
+}
 
 /** A breathy ney: sine plus a little triangle, slow attack and vibrato. */
 function ney(a, out, { freq, at, dur, vol = 0.07 }) {
@@ -239,12 +264,58 @@ const PIECES = {
 
   // Plevne March, the opening line and a quick fall to the tonic.
   plevneShort(a, out, at) {
-    return march(a, out, at, { beat: 0.13, notes: [...PLEVNE_OPENING, [69, 1], [67, 1], [65, 1], [64, 4]] });
+    return march(a, out, at, { beat: 0.13, tune: `${PLEVNE_OPENING} A4 G4 F4 E4/4` });
   },
 
   // Plevne March, both lines of the opening tune.
   plevneMarch(a, out, at) {
-    return march(a, out, at, { beat: 0.15, notes: [...PLEVNE_OPENING, ...PLEVNE_ANSWER] });
+    return march(a, out, at, { beat: 0.15, tune: `${PLEVNE_OPENING} ${PLEVNE_ANSWER}` });
+  },
+
+  // Ceddin Deden, the first lines of the verse.
+  ceddinDeden(a, out, at) {
+    return march(a, out, at, {
+      beat: 0.15,
+      tune:
+        'B4 B4 B4 B4 B4 C5 B4 A4 G4 B4 A4/2 A4/2 A4 B4 G4 B4 A4/4 ' +
+        'A4 G4 B4 A4 G4 F#4 E4 F#4 G4 A4 F#4 D4 E4/4',
+    });
+  },
+
+  // Ceddin Deden, just the line that comes home to E.
+  ceddinShort(a, out, at) {
+    return march(a, out, at, { beat: 0.13, tune: 'A4 G4 B4 A4 G4 F#4 E4 F#4 G4 A4 F#4 D4 E4/4' });
+  },
+
+  // The Hücum (charge) March: the opening bars and the closing line.
+  hucumMarsi(a, out, at) {
+    return march(a, out, at, {
+      beat: 0.12,
+      tune:
+        'E4 F4 G4 G4 F4 G4 F4 G4 F4 E4 G4 F4 E4 F4 G4 G4/2 G4/2 ' +
+        'Bb4 A4 G4 F4 G4/2 G4/2 A4 G4 F4 E4 F4/2 F4/2 ' +
+        'G4 F4 E4 D4 E4/2 E4/2 F4 E4 D4 C4 D4/4',
+    });
+  },
+
+  // "Üsküdar'a Gider İken": the first line and the way it ends.
+  uskudar(a, out, at) {
+    return makamTune(a, out, at, {
+      tonic: 1,
+      beat: 0.11,
+      phrase: centsPhrase('E5 F5 E5 D5 C5 B4 C5 D5 E5 F5 E5 D5 C5 B4 A4/2 B4 D5 C5 B4 B4 A4 A4 G#4 A4/4'),
+      rhythm: ['D', 0, 'T', 0, 'D', 0, 'T', 0, 'D', 0, 'T', 0, 'D', 0, 'T', 0, 'D'],
+    });
+  },
+
+  // "Bir Fırtına Tuttu Bizi", the sailors' song in Hicaz: a storm caught us.
+  firtina(a, out, at) {
+    return makamTune(a, out, at, {
+      tonic: 1,
+      beat: 0.12,
+      phrase: centsPhrase('G#4 A4 B4/2 B4/2 B4 D5 C5 B4 D5 C5 B4 A4 G#4/2 G#4 G#4 A4 G#4 F4 E4 F4 E4/2 F4 G#4 E4 F4 E4/4'),
+      rhythm: ['D', 0, 0, 'T', 'D', 0, 'T', 0, 'D', 0, 0, 'T', 'D', 0, 'T', 0, 'D', 0, 0, 'T', 'D', 0, 'T', 0, 'D'],
+    });
   },
 
   // "Guárdame las vacas": F – C – Dm – A – Dm, the top voice stepping down.
@@ -283,37 +354,123 @@ const PIECES = {
     });
     return 9 * step + 1.5;
   },
+
+  // Marcha Real: the first half, as a brass call over the guitar.
+  marchaReal(a, out, at) {
+    return spanishTune(a, out, at, {
+      beat: 0.17,
+      brassLead: true,
+      tune: 'Bb4/2 F4/2 D5/2 Bb4 F5 Eb5 D5 C5 Bb4 Bb4 A4 G4 F4 Bb4/2 C5/2 D5/3 F5 Eb5 D5 C5 Bb4 F5/3 A4 Bb4/4',
+      chords: [BB_MAJOR, F_MAJOR, BB_MAJOR, F_MAJOR, BB_MAJOR],
+      bar: 8,
+    });
+  },
+
+  // Marcha Real, the opening call only.
+  marchaShort(a, out, at) {
+    return spanishTune(a, out, at, {
+      beat: 0.15,
+      brassLead: true,
+      tune: 'Bb4/2 F4/2 D5/2 Bb4 F5 Eb5 D5 C5 Bb4 Bb4 A4 G4 F4 Bb4/4',
+      chords: [BB_MAJOR, F_MAJOR, BB_MAJOR],
+      bar: 8,
+    });
+  },
+
+  // Gaspar Sanz, Canarios: the quick dance tune on the guitar.
+  canarios(a, out, at) {
+    return spanishTune(a, out, at, {
+      beat: 0.13,
+      tune: 'D5 E5 F#5 E5 F#5 G5 F#5 G5 F#5/3 E5 D5 C#5 B4 C#5 D5 E5 D5 C#5 D5/4',
+      chords: [[50, 57, 62, 66], [45, 52, 57, 61, 64], [50, 57, 62, 66]],
+      bar: 6,
+    });
+  },
+
+  // Gaspar Sanz, Españoletas: the opening phrase, landing on A.
+  espanoletas(a, out, at) {
+    const am = [45, 52, 57, 60, 64];
+    return spanishTune(a, out, at, {
+      beat: 0.13,
+      tune:
+        'A4/2 B4/2 C5/3 B4 C5/2 D5/2 E5/2 F5/2 E5/3 D5 C5/2 E5/2 F5/2 E5/2 ' +
+        'A5/3 G5 A5/2 D5/2 E5/2 F5/2 E5/3 D5 C5/2 B4/2 A4/6',
+      chords: [am, [48, 55, 60, 64], am, [50, 57, 62, 65], am, [52, 59, 64, 68], am],
+      bar: 6,
+    });
+  },
+
+  // Marin Marais, Les Folies d'Espagne: the sarabande theme in E minor.
+  foliesMarais(a, out, at) {
+    const em = [40, 47, 52, 55, 59];
+    const b = [47, 54, 59, 63];
+    const d = [50, 57, 62, 66];
+    return spanishTune(a, out, at, {
+      beat: 0.15,
+      brassLead: true,
+      tune:
+        'E5/2 E5/3 E5 D#5/3 D#5 D#5/2 E5/2 E5/3 E5 F#5/3 F#5 F#5/2 ' +
+        'G5/2 G5/3 G5 F#5/3 F#5 F#5/2 E5/2 D#5/3 E5 E5/6',
+      chords: [em, b, em, d, [43, 50, 55, 59, 62], d, em, [...em, 64]],
+      bar: 6,
+    });
+  },
 };
 
-// Plevne March, as MIDI notes and eighths, in Kürdi on E (E F G A B C D E).
-const PLEVNE_OPENING = [
-  [69, 1], [71, 1], [72, 1], [71, 1], [69, 2], [76, 2],
-  [74, 1], [72, 1], [71, 1], [69, 1], [67, 2],
-];
-const PLEVNE_ANSWER = [
-  [69, 1], [71, 1], [72, 1], [71, 1], [71, 1], [69, 1],
-  [67, 1], [69, 1], [67, 1], [65, 1], [64, 1], [64, 4],
-];
+const BB_MAJOR = [46, 53, 58, 62];
+const F_MAJOR = [41, 48, 53, 57, 60];
+
+// Plevne March in Kürdi on E (E F G A B C D E), one unit per eighth.
+const PLEVNE_OPENING = 'A4 B4 C5 B4 A4/2 E5/2 D5 C5 B4 A4 G4/2';
+const PLEVNE_ANSWER = 'A4 B4 C5 B4 B4 A4 G4 A4 G4 F4 E4 E4/4';
+
+/** Turns a note string into the [cents above 1 Hz, units] pairs makamTune takes (with tonic 1). */
+function centsPhrase(tune) {
+  return notes(tune).map(([n, units]) => [n === null ? null : 1200 * Math.log2(midi(n)), units]);
+}
 
 /** A march: the ney on the tune, soft brass an octave down, the drum on every beat. */
-function march(a, out, start, { beat, notes }) {
+function march(a, out, start, { beat, tune }) {
   let t = start;
-  for (const [n, len] of notes) {
+  for (const [n, len] of notes(tune)) {
     const dur = len * beat * 0.92;
-    ney(a, out, { freq: midi(n), at: t, dur, vol: 0.06 });
-    brass(a, out, { freq: midi(n - 12), at: t, dur, vol: 0.022 });
+    if (n !== null) {
+      ney(a, out, { freq: midi(n), at: t, dur, vol: 0.06 });
+      brass(a, out, { freq: midi(n - 12), at: t, dur, vol: 0.022 });
+    }
     t += len * beat;
   }
   for (let i = 0, at = start; at < t - 0.01; i++, at += beat * 2) drum(a, out, { at, low: i % 2 === 0, vol: 0.07 });
   return t - start;
 }
 
+/**
+ * The Spanish side: the tune plucked on the guitar (or on soft brass with the
+ * guitar doubling it), and a chord strummed at the start of every bar.
+ */
+function spanishTune(a, out, start, { beat, tune, chords, bar, brassLead = false }) {
+  let t = start;
+  for (const [n, len] of notes(tune)) {
+    const dur = len * beat;
+    if (n !== null) {
+      if (brassLead) brass(a, out, { freq: midi(n), at: t, dur: dur * 0.92, vol: 0.035 });
+      pluck(a, out, { freq: midi(n), at: t, dur: Math.max(0.35, dur * 1.4), vol: brassLead ? 0.035 : 0.06 });
+    }
+    t += dur;
+  }
+  chords.forEach((chord, i) => {
+    const at = start + i * bar * beat;
+    if (at < t) strum(a, out, chord, at, { vol: 0.035, dur: i === chords.length - 1 ? 1.6 : bar * beat });
+  });
+  return t - start + 0.4;
+}
+
 // Which pieces can play for which moment.
 const TUNES = {
-  ottomanSink: ['plevneShort', 'huseyniRun'],
-  ottomanWin: ['plevneMarch', 'hicazPiece'],
-  habsburgSink: ['romanesca', 'andalusianCadence'],
-  habsburgWin: ['folia', 'fanfare'],
+  ottomanSink: ['plevneShort', 'huseyniRun', 'ceddinShort', 'uskudar', 'firtina'],
+  ottomanWin: ['plevneMarch', 'hicazPiece', 'ceddinDeden', 'hucumMarsi'],
+  habsburgSink: ['romanesca', 'andalusianCadence', 'marchaShort', 'canarios'],
+  habsburgWin: ['folia', 'fanfare', 'marchaReal', 'foliesMarais', 'espanoletas'],
 };
 
 export const TUNE_NAMES = Object.freeze(Object.keys(TUNES));

@@ -64,8 +64,9 @@ export function profileEffects(match, rng = defaultRng) {
       return null;
     },
 
-    /** Extra lines for the opening and the ending. */
-    intro: () => ['blue', 'red'].flatMap((side) => roastLines(match, side, 'intro').slice(0, 1)),
-    ending: (winner) => [...roastLines(match, winner, 'win').slice(0, 1), ...roastLines(match, otherSide(winner), 'lose').slice(0, 1)],
+    /** Extra lines for the opening and the ending, one per roasted player at most. */
+    intro: () => ['blue', 'red'].map((side) => roastLines(match, side, 'intro')).filter((l) => l.length).map((l) => rng.pick(l)),
+    ending: (winner) =>
+      [roastLines(match, winner, 'win'), roastLines(match, otherSide(winner), 'lose')].filter((l) => l.length).map((l) => rng.pick(l)),
   };
 }

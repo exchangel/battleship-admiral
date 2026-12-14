@@ -307,4 +307,9 @@ export default {
       { by: 'blue', text: 'Topun da kralın da bizim gülleye dayanmaz. Ateş!' },
     ],
   ],
+
+  // Lines for special captains (see data/profiles.js), by roast id and moment:
+  // intro, hit, miss, sink, gotSunk, win, lose. {name} is the player's name.
+  // A plain string is said by Barbaros, { by: 'red', text } by Doria.
+  roasts: {},
 };

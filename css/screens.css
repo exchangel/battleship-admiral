@@ -279,8 +279,16 @@
 }
 
 .panel-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.9rem;
   color: var(--muted);
+}
+
+.badge {
+  width: 22px;
+  height: 22px;
 }
 
 .tabs {

@@ -14,9 +14,20 @@ import { createFleetList } from '../components/fleet-list.js';
 import { createPortrait } from '../components/portrait.js';
 import { leaveMatch } from '../flow.js';
 import { profileEffects } from '../../story/profiles.js';
+import { drawBadge } from '../../art/badges.js';
+import { toCanvas } from '../../art/pixmap.js';
 
 const SHOT_STAGGER = 90;
 const IMPACT_DELAY = 260;
+
+function badgeFor(player) {
+  const badge = player?.profile?.badge;
+  if (!badge) return null;
+  const canvas = toCanvas(drawBadge(badge));
+  canvas.classList.add('sprite', 'badge');
+  canvas.setAttribute('aria-hidden', 'true');
+  return canvas;
+}
 
 export default function battleScreen(root, app) {
   const match = app.match;
@@ -63,7 +74,7 @@ export default function battleScreen(root, app) {
           'div',
           null,
           h('h2', { class: 'panel-title' }, t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`)),
-          h('p', { class: 'panel-sub' }, `${t(`sides.${side}.fleet`)} · ${match.nameOf(side)}`),
+          h('p', { class: 'panel-sub' }, `${t(`sides.${side}.fleet`)} · ${match.nameOf(side)}`, badgeFor(match.players[side])),
         ),
       ),
       board.el,

@@ -168,9 +168,13 @@
   grid-column: 1 / -1;
 }
 
+.placement-side {
+  min-width: 0;
+}
+
 @media (max-width: 760px) {
   .placement-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .placement-board {
@@ -178,19 +182,34 @@
     justify-content: center;
   }
 
+  /* on phones the dock becomes a compact two-column picker under the chart */
   .placement-side .fleet-list {
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scroll-snap-type: x mandatory;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
   }
 
-  .placement-side .fleet-list li {
-    flex: 0 0 220px;
-    scroll-snap-align: start;
+  .placement-side .ship-item {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 6px;
+    padding: 4px 8px;
   }
 
-  .placement-side .ship-gloss {
+  .placement-side .ship-side {
+    height: 26px;
+    max-width: 44px;
+  }
+
+  .placement-side .ship-name {
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .placement-side .ship-type,
+  .placement-side .ship-gloss,
+  .placement-side .ship-size {
     display: none;
   }
 }

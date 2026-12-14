@@ -96,8 +96,8 @@ export class OnlineSession {
   }
 
   /** Host only: announce a round whose lots have been drawn. */
-  startRound({ special, hostSide, firstTurn }) {
-    const start = { round: this.round + 1, hostSide, firstTurn, special };
+  startRound({ special, hostSide, firstTurn, seed }) {
+    const start = { round: this.round + 1, hostSide, firstTurn, special, seed };
     this.send(Msg.START, start);
     this.beginRound(start);
   }

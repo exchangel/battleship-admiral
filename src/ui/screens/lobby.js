@@ -100,7 +100,7 @@ export default function lobbyScreen(root, app, params = {}) {
       h('button', { class: 'btn btn-ghost', type: 'button', onClick: () => app.go('title') }, t('common.back')),
     ),
   );
-  app.setSide('blue');
+  app.setSide(null);
   render();
 
   return () => friend?.dispose();

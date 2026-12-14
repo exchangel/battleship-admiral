@@ -1,5 +1,5 @@
 // An animated portrait: blinks now and then, moves its mouth while talking.
-import { drawPortrait } from '../../art/characters.js';
+import { drawPortrait, PORTRAIT_SIZE as SIZE } from '../../art/characters.js';
 import { toCanvas } from '../../art/pixmap.js';
 import { h, reducedMotion } from '../dom.js';
 
@@ -13,7 +13,7 @@ function frame(who, mouthOpen, blink) {
 
 /** @param {'blue'|'red'|'blueCrew'|'redCrew'} who */
 export function createPortrait(who, { className = '' } = {}) {
-  const canvas = h('canvas', { class: `sprite portrait ${className}`, width: 32, height: 32, 'aria-hidden': 'true' });
+  const canvas = h('canvas', { class: `sprite portrait ${className}`, width: SIZE, height: SIZE, 'aria-hidden': 'true' });
   const ctx = canvas.getContext('2d');
   let talking = false;
   let mouthOpen = false;
@@ -22,7 +22,7 @@ export function createPortrait(who, { className = '' } = {}) {
   let blinkTimer = null;
 
   const paint = () => {
-    ctx.clearRect(0, 0, 32, 32);
+    ctx.clearRect(0, 0, SIZE, SIZE);
     ctx.drawImage(frame(who, mouthOpen, blink), 0, 0);
   };
 

@@ -22,8 +22,12 @@ for (const [code, locale] of Object.entries(LOCALES)) {
     assert.deepEqual(Object.keys(shape(locale)).sort(), Object.keys(reference).sort());
   });
 
+  // The English name needs no subtitle in English.
+  const mayBeBlank = new Set(['app.localTitle']);
+
   test(`${code} has no empty texts or line lists`, () => {
     for (const [path, type] of Object.entries(shape(locale))) {
+      if (mayBeBlank.has(path)) continue;
       const value = path.split('.').reduce((n, p) => n[p], locale);
       if (type === 'list') assert.ok(value.length > 0, `${code}: ${path} is empty`);
       if (type === 'string') assert.ok(value.trim().length > 0, `${code}: ${path} is blank`);
@@ -55,4 +59,12 @@ test('turkish upper case keeps the dotted İ', () => {
   setLanguage('tr');
   assert.equal(upper('sıra sende'), 'SIRA SENDE');
   assert.equal(upper('nişan'), 'NİŞAN');
+});
+
+test('spoken lines carry no bracketed translations', () => {
+  const texts = (node) =>
+    typeof node === 'string' ? [node] : Array.isArray(node) ? node.flatMap(texts) : node?.text ? [node.text] : Object.values(node || {}).flatMap(texts);
+  for (const [code, locale] of Object.entries(LOCALES)) {
+    for (const text of texts([locale.lines, locale.duels])) assert.doesNotMatch(text, /\(/, `${code}: ${text}`);
+  }
 });

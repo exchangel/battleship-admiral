@@ -1,4 +1,6 @@
-# Amiral Battı — Preveza 1538
+# Battleship Admiral
+
+*Amiral Battı · Schiffe versenken* — Preveza, 1538
 
 Battleship, but it's 1538 and the Mediterranean is up for grabs. One side is the
 Ottoman fleet under Barbaros Hayreddin Pasha, the other is the Habsburg–Spanish
@@ -11,7 +13,8 @@ start of every match.
 - Classic 10×10 board, fleet of 5-4-3-3-2, a hit lets you fire again
 - Special mode: one mortar shot (3×3), one chain shot (3 in a row) and one
   scout boat (counts ship cells in a row or column) per side
-- Turkish, English and German
+- Turkish, English and German; the commanders trade insults in their own
+  style, and each side has its own short tunes for a sinking and a win
 - Works on phones and desktops, playable with the keyboard
 
 ## Running it locally
@@ -34,6 +37,7 @@ src/match/      a match: one game plus whoever is on the other side
 src/opponents/  the bot opponent
 src/net/        online play: wire protocol, peer link, session
 src/story/      commanders' lines and named-captain extras
+src/audio/      sound effects and the two sides' tunes, all synthesised
 src/art/        pixel art drawn in code (ships, portraits, scenery)
 src/i18n/       tr / en / de texts
 src/ui/         screens, components and cut scenes
@@ -53,10 +57,13 @@ computer still works there.
 ### Texts and commanders
 
 Every line the commanders say lives in `src/i18n/<lang>.js` under `lines` and
-`duels`. Each side talks the way its own sailors would in every language: the
-Ottoman crew keeps its sea terms (*fora*, *vira*, *aborda*), the Spanish and
-Genoese keep theirs with a short translation in brackets. When adding a key,
-add it to all three files — `tests/i18n.test.js` will complain otherwise.
+`duels`. Each side talks the way its own sailors would in every language: short
+cries stay in their own tongue (*Bismillah*, *Haydi bre*, *Mamma mia*,
+*¡Madre de Dios!*) and the rest of the line carries the meaning, so nothing is
+translated in brackets. What a commander says is drawn from the match seed and
+the move number, which is why both players online see the same exchange. When
+adding a key, add it to all three files — `tests/i18n.test.js` will complain
+otherwise.
 
 ### Named captains
 

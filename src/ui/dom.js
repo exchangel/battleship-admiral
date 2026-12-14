@@ -51,3 +51,30 @@ export function segmented({ label, options, value, onChange, name }) {
     h('div', { class: 'segmented', role: 'radiogroup', 'aria-labelledby': label ? `${name}-label` : null }, buttons),
   );
 }
+
+/**
+ * A yes/no question in the game's own style. window.confirm is avoided on
+ * purpose: in-app browsers (and some embedded views) silently swallow it.
+ */
+export function ask(question, { yes, no }) {
+  return new Promise((resolve) => {
+    const close = (answer) => {
+      dialog.close();
+      dialog.remove();
+      resolve(answer);
+    };
+    const dialog = h(
+      'dialog',
+      { class: 'ask', onCancel: (e) => (e.preventDefault(), close(false)) },
+      h('p', { class: 'ask-text pixel' }, question),
+      h(
+        'div',
+        { class: 'row-actions' },
+        h('button', { class: 'btn btn-primary', type: 'button', onClick: () => close(true) }, yes),
+        h('button', { class: 'btn', type: 'button', onClick: () => close(false) }, no),
+      ),
+    );
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}

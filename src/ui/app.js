@@ -69,7 +69,8 @@ export function createApp({ root, topbar, toasts }) {
 
     /** Colours the interface in the player's side for the current match. */
     setSide(side) {
-      document.body.dataset.side = side || 'blue';
+      if (side) document.body.dataset.side = side;
+      else delete document.body.dataset.side;
     },
 
     toast(text, { tone = 'info', duration = 2600 } = {}) {

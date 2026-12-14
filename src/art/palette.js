@@ -7,6 +7,9 @@ export const C = Object.freeze({
   skin: '#e2ab80',
   skinShade: '#b97f58',
   skinPale: '#ecc3a0',
+  skinLight: '#f0c49c',
+  fur: '#6e4e34',
+  furLight: '#9a7452',
 
   white: '#f1ece0',
   cloth: '#d9d2c3',

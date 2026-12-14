@@ -15,11 +15,14 @@ import {
 } from './board.js';
 import { ABILITY_IDS, getAbility } from './abilities.js';
 
-export function createGame({ special = false, firstTurn = 'blue' } = {}) {
+// `seed` is shared by both players online, so anything picked at random for
+// show (which line a commander says) comes out the same on both screens.
+export function createGame({ special = false, firstTurn = 'blue', seed = 1 } = {}) {
   const perSide = (make) => Object.fromEntries(SIDES.map((side) => [side, make(side)]));
   return {
     phase: 'placement',
     special,
+    seed,
     turn: firstTurn,
     winner: null,
     moves: 0,

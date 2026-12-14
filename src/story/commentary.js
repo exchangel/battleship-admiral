@@ -1,11 +1,22 @@
-// Decides which commander says what after a move. Talking after every shot
-// gets old fast, so plain hits only get a line now and then, while sinkings,
-// long runs of misses and special shots always do.
+// Decides what the commanders say after a move. Talking after every shot gets
+// old fast, so plain hits only get a line now and then, while sinkings, long
+// runs of misses and special shots always do.
+//
+// Every choice is drawn from the match seed and the move number, never from
+// local state, so two players online see exactly the same exchange (and a
+// reloaded page picks up the same story).
 import { raw } from '../i18n/i18n.js';
 import { MISS_STREAK_ALERT, otherSide } from '../core/rules.js';
-import { defaultRng } from '../core/random.js';
+import { createRng } from '../core/random.js';
 
 const HIT_CHANCE = 0.35;
+const SALT = { move: 1, duel: 2, ending: 3 };
+
+/** A random source tied to this match, this move and a purpose. */
+export function storyRng(game, purpose = 'move') {
+  const seed = (game.seed ?? 1) ^ Math.imul(game.moves + 1, 0x9e3779b1) ^ Math.imul(SALT[purpose] || 0, 0x85ebca6b);
+  return createRng(seed);
+}
 
 /** Turns a locale entry into { side, crew, text }. */
 export function toLine(side, entry) {
@@ -13,53 +24,59 @@ export function toLine(side, entry) {
   return { side: entry.by || side, crew: Boolean(entry.crew), text: entry.text };
 }
 
-export function createCommentator({ rng = defaultRng, extra = () => null } = {}) {
-  const recent = [];
-  let firstHitDone = false;
+function pick(rng, side, path) {
+  const list = raw(`lines.${side}.${path}`);
+  if (!Array.isArray(list) || !list.length) return null;
+  return toLine(side, rng.pick(list));
+}
 
-  function pick(side, path) {
-    const list = raw(`lines.${side}.${path}`);
-    if (!Array.isArray(list) || !list.length) return null;
-    const fresh = list.filter((entry) => !recent.includes(toLine(side, entry).text));
-    const line = toLine(side, rng.pick(fresh.length ? fresh : list));
-    recent.push(line.text);
-    if (recent.length > 6) recent.shift();
-    return line;
+const hitsSoFar = (game) =>
+  Object.values(game.boards).reduce((sum, board) => sum + board.shots.filter((s) => s === 'hit').length, 0);
+
+/**
+ * The exchange for one move: a list of lines, empty to stay quiet.
+ * `extra(outcome, rng)` may return a line that replaces the usual ones
+ * (the named-captain roasts).
+ */
+export function react(game, outcome, extra = () => null) {
+  if (outcome.winner) return [];
+  const rng = storyRng(game);
+  const special = extra(outcome, rng);
+  if (special) return [special];
+
+  const actor = outcome.side;
+  const target = otherSide(actor);
+  const lines = (...items) => items.filter(Boolean);
+
+  if (outcome.sunk.length) return lines(pick(rng, actor, 'sink'), pick(rng, target, 'gotSunk'));
+  if (outcome.action.type === 'ability') return lines(pick(rng, actor, `ability.${outcome.action.id}`));
+
+  const hits = outcome.shots.filter((s) => s.result === 'hit').length;
+  if (hits) {
+    const firstOfTheMatch = hitsSoFar(game) === hits;
+    if (!firstOfTheMatch && !rng.chance(HIT_CHANCE)) return [];
+    const roll = rng.next();
+    if (roll < 0.4) return lines(pick(rng, actor, 'hit'));
+    if (roll < 0.7) return lines(pick(rng, target, 'gotHit'));
+    return lines(pick(rng, actor, 'hit'), pick(rng, target, 'gotHit'));
   }
 
-  // Either the shooter brags or the target complains.
-  const either = (actor, own, theirs) => (rng.chance(0.55) ? pick(actor, own) : pick(otherSide(actor), theirs));
+  if (outcome.missStreak > 0 && outcome.missStreak % MISS_STREAK_ALERT === 0) {
+    const taunt = pick(rng, target, 'enemyMissStreak');
+    return rng.chance(0.5) ? lines(pick(rng, actor, 'missStreak'), taunt) : lines(taunt);
+  }
+  return [];
+}
 
-  return {
-    /** A line for the outcome of a move, or null to stay quiet. */
-    react(outcome) {
-      if (outcome.winner) return null;
-      const special = extra(outcome);
-      if (special) return special;
-
-      const actor = outcome.side;
-      if (outcome.action.type === 'ability') return pick(actor, `ability.${outcome.action.id}`);
-      if (outcome.sunk.length) return either(actor, 'sink', 'gotSunk');
-
-      const hit = outcome.shots.some((s) => s.result === 'hit');
-      if (hit && (!firstHitDone || rng.chance(HIT_CHANCE))) {
-        firstHitDone = true;
-        return either(actor, 'hit', 'gotHit');
-      }
-      if (!hit && outcome.missStreak > 0 && outcome.missStreak % MISS_STREAK_ALERT === 0) {
-        return either(actor, 'missStreak', 'enemyMissStreak');
-      }
-      return null;
-    },
-
-    ending(winner) {
-      return [pick(winner, 'win'), pick(otherSide(winner), 'lose')].filter(Boolean);
-    },
-  };
+/** The winner gloats, the loser has the last word. */
+export function ending(game) {
+  const rng = storyRng(game, 'ending');
+  const winner = game.winner;
+  return [pick(rng, winner, 'win'), pick(rng, otherSide(winner), 'lose')].filter(Boolean);
 }
 
 /** The opening exchange before a battle. */
-export function pickDuel(rng = defaultRng) {
-  const duels = raw('duels');
-  return rng.pick(duels).map((entry) => toLine(entry.by, entry));
+export function pickDuel(game) {
+  const rng = storyRng(game, 'duel');
+  return rng.pick(raw('duels')).map((entry) => toLine(entry.by, entry));
 }

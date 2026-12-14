@@ -77,15 +77,15 @@ export function drawLotsScene(result, sfx) {
 }
 
 /** Both flagships face each other while the commanders trade insults. */
-export function standoffScene() {
-  const ottoman = sprite('blue', 'flagship');
-  const habsburg = sprite('red', 'flagship');
+export function standoffScene(left = 'blue') {
+  const near = sprite(left, 'flagship');
+  const far = sprite(left === 'blue' ? 'red' : 'blue', 'flagship');
   return {
     length: 0,
     draw(ctx, t) {
       backdrop(ctx, t);
-      ship(ctx, ottoman, 18, HORIZON + 22, { bob: bob(t) });
-      ship(ctx, habsburg, 190 - habsburg.width - 18, HORIZON + 22, { flip: true, bob: bob(t, 2) });
+      ship(ctx, near, 18, HORIZON + 22, { bob: bob(t) });
+      ship(ctx, far, 190 - far.width - 18, HORIZON + 22, { flip: true, bob: bob(t, 2) });
     },
   };
 }

@@ -6,10 +6,10 @@ import { isSunk } from '../../core/board.js';
 import { targetView } from '../../core/game.js';
 import { shipTitle } from '../../data/factions.js';
 import { t, upper } from '../../i18n/i18n.js';
-import { createCommentator } from '../../story/commentary.js';
-import { h, wait } from '../dom.js';
+import { react } from '../../story/commentary.js';
+import { ask, h, wait } from '../dom.js';
 import { createBoard, coordName } from '../components/board.js';
-import { createDialogue } from '../components/dialogue.js';
+import { createRivals } from '../components/rivals.js';
 import { createFleetList } from '../components/fleet-list.js';
 import { createPortrait } from '../components/portrait.js';
 import { leaveMatch } from '../flow.js';
@@ -35,7 +35,6 @@ export default function battleScreen(root, app) {
   const me = match.mySide;
   const foe = match.enemySide;
   const powers = profileEffects(match);
-  const commentator = createCommentator({ extra: powers.extraLine });
   let ability = null;
   let view = 'enemy';
   let ended = false;
@@ -52,7 +51,8 @@ export default function battleScreen(root, app) {
   const ownBoard = createBoard({ side: me, label: t('battle.ourWaters') });
   const enemyFleet = createFleetList({ side: foe, compact: true });
   const ownFleet = createFleetList({ side: me, compact: true });
-  const dialogue = createDialogue({ sfx: app.sfx, className: 'dialogue-battle' });
+  const rivals = createRivals({ left: me, size: 'small', names: false, sfx: app.sfx });
+  rivals.el.classList.add('rivals-floating');
   const banner = h('div', { class: 'turn-banner pixel', role: 'status', 'aria-live': 'polite' });
   const abilityHint = h('p', { class: 'ability-hint', 'aria-live': 'polite' });
   const abilityButtons = new Map();
@@ -60,7 +60,7 @@ export default function battleScreen(root, app) {
   const cancelButton = h('button', { class: 'btn btn-small btn-ghost', type: 'button', hidden: true, onClick: () => pickAbility(null) }, t('battle.cancel'));
 
   const portraits = [createPortrait(foe, { className: 'portrait-sm' }), createPortrait(me, { className: 'portrait-sm' })];
-  cleanups.push(() => portraits.forEach((p) => p.dispose()), () => dialogue.dispose());
+  cleanups.push(() => portraits.forEach((p) => p.dispose()), () => rivals.dispose());
 
   const panel = (which, board, fleet, portrait, side) =>
     h(
@@ -189,13 +189,19 @@ export default function battleScreen(root, app) {
     const target = attackerIsMe ? enemyBoard : ownBoard;
     const defender = attackerIsMe ? foe : me;
 
-    if (outcome.shots.length) app.sfx.play('cannon');
+    // One shot, one sound: a mortar landing on nine cells still makes one thud.
+    if (outcome.shots.length) {
+      const worst = outcome.sunk.length ? 'sink' : outcome.shots.some((s) => s.result === 'hit') ? 'hit' : 'splash';
+      app.sfx.play('cannon');
+      setTimeout(() => app.sfx.play(worst), IMPACT_DELAY);
+    }
     outcome.shots.forEach((shot, i) => {
-      setTimeout(() => {
-        target.effect(shot.x, shot.y, shot.result === 'miss' ? 'splash' : shot.result);
-        app.sfx.play(shot.result === 'miss' ? 'splash' : shot.result === 'sunk' ? 'sink' : 'hit');
-      }, IMPACT_DELAY + i * SHOT_STAGGER);
+      setTimeout(() => target.effect(shot.x, shot.y, shot.result === 'miss' ? 'splash' : shot.result), IMPACT_DELAY + i * SHOT_STAGGER);
     });
+    // the side that sank the ship gets its own little tune
+    if (outcome.sunk.length && !outcome.winner) {
+      setTimeout(() => app.sfx.play(outcome.side === 'blue' ? 'ottomanSink' : 'habsburgSink'), IMPACT_DELAY + 250);
+    }
 
     for (const id of outcome.sunk) {
       app.toast(t('battle.sunk', { ship: shipTitle(defender, id) }), { tone: attackerIsMe ? 'good' : 'bad' });
@@ -213,8 +219,8 @@ export default function battleScreen(root, app) {
       }
     }
 
-    const line = commentator.react(outcome);
-    if (line) dialogue.say(line);
+    const exchange = react(game, outcome, powers.extraLine);
+    if (exchange.length) rivals.play(exchange);
 
     if (outcome.winner) {
       ended = true;
@@ -260,14 +266,14 @@ export default function battleScreen(root, app) {
       h('div', { class: 'tabs', role: 'tablist' }, tabs),
       layout,
       abilityBar,
-      dialogue.el,
+      rivals.el,
       h(
         'button',
         {
           class: 'btn btn-ghost btn-small leave',
           type: 'button',
           onClick: () => {
-            if (window.confirm(t('battle.leaveConfirm'))) leaveMatch(app);
+            ask(t('battle.leaveConfirm'), { yes: t('common.yes'), no: t('common.no') }).then((sure) => sure && leaveMatch(app));
           },
         },
         t('battle.leave'),
@@ -276,7 +282,6 @@ export default function battleScreen(root, app) {
   );
 
   app.setSide(me);
-  dialogue.el.hidden = true;
   setView(match.isMyTurn ? 'enemy' : 'own');
   render();
   match.start();

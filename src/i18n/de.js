@@ -1,8 +1,11 @@
-// German. Ottoman sea terms are kept and glossed, Spanish and Italian
-// battle cries stay in the original with a short translation in brackets.
+// German. Short cries stay in their own language (Bismillah, Haydi bre,
+// Mamma mia, ¡Madre de Dios!); the rest of the line carries the meaning, so
+// nothing needs a translation in brackets.
 export default {
   app: {
-    title: 'Admiral versenkt',
+    // the name stays English everywhere; localTitle is shown small underneath
+    title: 'Battleship Admiral',
+    localTitle: 'Schiffe versenken',
     tagline: 'Der Feldzug von Preveza · 1538',
   },
 
@@ -40,7 +43,7 @@ export default {
     normalModeDesc: 'Klassische Schüsse. Wer trifft, schießt noch einmal.',
     specialMode: 'Spezialmodus',
     specialModeDesc: 'Jede Seite hat pro Partie einen Flächenschuss, einen Kettenschuss und eine Erkundung.',
-    start: 'Yelkenler fora! (Segel setzen!)',
+    start: 'Segel setzen!',
     host: 'Raum erstellen',
     join: 'Raum beitreten',
     codeLabel: 'Raumcode',
@@ -160,148 +163,149 @@ export default {
     },
   },
 
+  // Event lines from the speaker's point of view. A plain string is said by the
+  // commander; { crew: true, text } by a sailor of the same side.
   lines: {
     blue: {
       hit: [
-        'İsabet bre! (Treffer, bei Gott!) Mitten in die Bordwand!',
-        'Haydi bre, meine Levends! Noch einmal! Man muss das Eisen schmieden, solange es heiß ist!',
+        'Bismillah! Mitten in die Bordwand!',
+        'Haydi bre, Männer, noch einmal! Das Eisen schmieden, solange es heiß ist.',
         'Das Deck der Ungläubigen ist Kleinholz!',
-        { crew: true, text: 'Getroffen, Reis! Lasst sie nicht alarga gehen! (entkommen!)' },
+        { crew: true, text: 'Getroffen, Reis, getroffen! Noch einen!' },
       ],
       sink: [
-        'Versenkt! Grüßt Doria von uns, und die Fische gleich mit!',
-        'Noch eins auf den Grund des Mittelmeers. Der Nächste!',
-        'Der Rumpf der Ungläubigen ist in vierzig Stücke zerbrochen! Haydi bre!',
-        { crew: true, text: 'Sie hat die Flagge gestrichen, Reis! Ihr Banner schwimmt!' },
+        'Versenkt! Grüßt Doria von uns, und die Fische gleich mit.',
+        'Wieder eines auf dem Meeresgrund. Der Nächste!',
+        'Maşallah! Ihr Rumpf ist in vierzig Stücken.',
+        { crew: true, text: 'Sie sinkt, Reis! Ihre Flagge treibt im Wasser!' },
       ],
       missStreak: [
-        'Topçubaşı! (Oberkanonier!) Fütterst du die Fische mit unseren Kugeln?',
-        'So füttern wir noch jeden Fisch im Mittelmeer!',
-        'Mach die Augen auf, Mann! Der Feind ist dort, das Meer ist hier!',
-        'Setzt den Oberkanonier im nächsten Hafen an Land!',
+        'Bre, Stückmeister, fütterst du die Fische mit unseren Kugeln?',
+        'So machen wir noch jeden Fisch im Meer satt!',
+        'Mach die Augen auf, bre! Der Feind ist dort, das Meer ist hier.',
       ],
       gotHit: [
-        'Verwundet, aber nicht versenkt! Ruder ins Wasser!',
+        'Verwundet, nicht versenkt! Ruder ins Wasser!',
         'Kalfaterer! Stopft die Löcher, schnell!',
-        'Wie hat uns der Ungläubige entdeckt? Feuer erwidern!',
+        { crew: true, text: 'Ya Allah! Wasser im Laderaum, Reis!' },
       ],
       gotSunk: [
-        'Wir haben eine Galeere verloren… Sie wird gerächt!',
-        'Der Ungläubige wird dafür bezahlen! Bezahlen!',
-        'Sie haben sie versenkt! Aber Barbaros’ Flotte geht nie aus!',
+        'Eine Galeere verloren… Das werden sie büßen!',
+        'Der Ungläubige zahlt dafür, mit Zinsen!',
+        'Versenkt! Aber Barbaros gehen die Schiffe nie aus.',
       ],
       enemyMissStreak: [
-        'Hah! Dorias Kanoniere verprügeln das Meer!',
-        'Sie verschwenden Kugeln! Karls Schatzkammer wird leer!',
-        'Der Ungläubige schielt, und sein Visier ist blind!',
+        'Hah! Dorias Kanoniere verprügeln das Meer.',
+        'Sie verschwenden ihre Kugeln. Die Schatzkammer des Kaisers wird leer!',
         'Doria, hast du deine Brille in Genua vergessen?',
       ],
       win: [
-        'Hisst das Banner! Das Mittelmeer ist jetzt ein türkischer See!',
-        'Preveza gehört wieder uns! Salutschüsse!',
-        'Wer das Meer beherrscht, beherrscht die Welt! Auf nach Istanbul mit der Siegesnachricht!',
+        'Hisst die Flagge! Das Mittelmeer ist jetzt ein türkischer See.',
+        'Preveza gehört wieder uns! Salut feuern!',
+        'Wer das Meer beherrscht, beherrscht die Welt! Bringt Istanbul die frohe Botschaft.',
       ],
       lose: [
-        'Zur Tersane! (Zur Werft!) In einem Winter bauen wir eine neue Flotte!',
-        'Heute war der Wind nicht mit uns. Aber Barbaros kehrt zurück!',
-        'Schiffe gehen, Levends bleiben. Das ist nicht vorbei, Doria!',
+        'Ins Arsenal! In einem Winter bauen wir eine neue Flotte.',
+        'Heute war der Wind nicht mit uns. Aber Barbaros kommt wieder!',
+        'Schiffe gehen, Männer bleiben. Die Rechnung ist offen, Doria!',
       ],
       ability: {
-        barrage: ['Humbaracılar! (Bombardiere!) Feuert die Mörser, lasst Eisen regnen!'],
-        chain: ['Kettenkugeln laden! Wir mähen ihre Masten nieder!'],
-        scout: ['Schickt das Spähboot! Findet heraus, wo sich der Ungläubige versteckt!'],
+        barrage: ['Bombardiere, Feuer! Lasst Kugeln vom Himmel regnen!'],
+        chain: ['Kettenkugeln laden! Wir mähen ihre Masten um!'],
+        scout: ['Schickt das Spähboot! Findet, wo sich der Ungläubige versteckt.'],
       },
     },
 
     red: {
       hit: [
-        'Colpito! (Getroffen!) Der heilige Georg ist mit uns!',
-        { crew: true, text: '¡Tocado! (Treffer!) ¡Otra vez! (Noch mal!)' },
-        'Zündet Barbarossas Bart an! Weiterfeuern!',
+        'Colpito! Der heilige Georg ist mit uns!',
+        { crew: true, text: '¡Tocado! Noch einmal, noch einmal!' },
+        'Soll Barbarossas Bart Feuer fangen! Weiter feuern!',
       ],
       sink: [
-        'Affondato! (Versenkt!) Noch eine türkische Galeere für die Fische!',
-        { crew: true, text: '¡Hundido, por todos los santos! (Versenkt, bei allen Heiligen!)' },
-        'Perro turco! (Türkenhund!) Kannst du wenigstens schwimmen?',
+        'Affondato! Noch eine türkische Galeere für die Fische.',
+        { crew: true, text: '¡Hundido, por todos los santos! Sie ist weg!' },
+        'Kannst du wenigstens schwimmen, türkischer Hund?',
       ],
       missStreak: [
-        'Maledizione! (Verdammt!) Sind diese Kanoniere blind?',
-        { crew: true, text: '¡Ay, Dios mío! (Ach du lieber Gott!) Wir beschießen das Meer!' },
+        'Maledizione! Sind diese Kanoniere blind?',
+        { crew: true, text: '¡Ay, Dios mío! Wir schießen aufs Wasser!' },
         'Mit so viel Pulver hätten wir Barcelona erleuchten können!',
       ],
       gotHit: [
-        'Mamma mia! (Du lieber Himmel!) Ein Loch im Rumpf!',
-        { crew: true, text: '¡Agua en la bodega! (Wasser im Laderaum!)' },
-        'Von wo zielt dieser Korsar bloß?',
+        'Mamma mia! Ein Loch im Rumpf!',
+        { crew: true, text: '¡Agua! Wasser im Laderaum!' },
+        'Von wo zielt dieser Pirat bloß?',
       ],
       gotSunk: [
-        'Per San Giorgio! (Beim heiligen Georg!) Der Kaiser darf davon nichts erfahren!',
-        { crew: true, text: '¡Madre de Dios! (Mutter Gottes!) ¡Nos hundimos! (Wir sinken!)' },
-        'Das Schiff hat der Papst bezahlt, infiel! (Ungläubiger!)',
+        'Per San Giorgio! Das darf der Kaiser nicht erfahren.',
+        { crew: true, text: '¡Madre de Dios! Wir sinken!' },
+        'Das Schiff hat der Papst bezahlt, du Ungläubiger!',
       ],
       enemyMissStreak: [
-        'Ha! Gehen Barbarossas Kanoniere angeln?',
-        { crew: true, text: '¡Olé! ¡Agua otra vez! (Wieder Wasser!)' },
-        'Rotbart hat die Augen zu, infiel! (Ungläubiger!)',
+        'Ha! Gehen Barbarossas Kanoniere fischen?',
+        { crew: true, text: '¡Olé! Wieder nur Wasser!' },
+        'Rotbart hat wohl die Augen zu!',
       ],
       win: [
-        'Vittoria! (Sieg!) Das Mittelmeer gehört der Christenheit!',
-        { crew: true, text: '¡Victoria! ¡Santiago y cierra, España! (Sieg! Sankt Jakob, und drauf, Spanien!)' },
+        'Vittoria! Das Meer gehört der Christenheit.',
+        { crew: true, text: '¡Santiago y cierra, España! Der Sieg ist unser!' },
         'Meldet dem Kaiser: Barbarossa liegt auf dem Meeresgrund!',
       ],
       lose: [
-        'Ritirata! (Rückzug!) Der Wind war nicht mit uns… schon wieder!',
-        'Das ist keine Niederlage, sondern ein strategischer Rückzug! Rudert!',
-        'Maledizione! Bei Preveza lief es genauso…',
+        'Ritirata! Der Wind war gegen uns… schon wieder.',
+        'Das ist keine Niederlage, das ist ein strategischer Rückzug! Rudert!',
+        'Maledizione! Bei Preveza lief es genauso.',
       ],
       ability: {
-        barrage: [{ crew: true, text: '¡Morteros, fuego! (Mörser, Feuer!) Soll der Himmel auf sie stürzen!' }],
+        barrage: [{ crew: true, text: '¡Morteros, fuego! Lasst den Himmel auf sie stürzen!' }],
         chain: ['Palanquetas laden! Brecht ihre Masten!'],
-        scout: ['Schickt die Escampavía aus! Findet den Korsaren!'],
+        scout: ['Schickt die Escampavía aus! Findet den Piraten.'],
       },
     },
   },
 
+  // Opening exchanges, one line each; one is picked before each battle.
   duels: [
     [
-      { by: 'blue', text: 'Doria! Schon wieder du? Von deiner Flucht bei Preveza erzählt man noch in jeder Schenke.' },
-      { by: 'red', text: 'Per San Giorgio! (Beim heiligen Georg!) Das war keine Flucht, das war ein strategischer Rückzug!' },
+      { by: 'blue', text: 'Doria! Warst nicht du es, der die Laternen löschte und nachts davonschlich?' },
+      { by: 'red', text: 'Per San Giorgio! Das war keine Flucht, das war ein strategischer Rückzug.' },
     ],
     [
-      { by: 'red', text: 'Kaiser Karl lässt grüßen, Barbarossa!' },
-      { by: 'blue', text: 'Gruß erhalten. Meine Antwort kommt per Kanonenkugel. Kanoniere, bereit!' },
+      { by: 'red', text: 'Plus Ultra, Pirat! In den Ländern meines Kaisers geht die Sonne nie unter.' },
+      { by: 'blue', text: 'Die Sonne vielleicht nicht, Alter. Aber deine Schiffe gehen unter!' },
     ],
     [
-      { by: 'blue', text: 'Wer das Meer beherrscht, beherrscht die Welt. Heute herrscht das Meer für uns, Ungläubiger!' },
-      { by: 'red', text: 'Dieses Meer gehört dem heiligen Georg, Korsar!' },
+      { by: 'blue', text: 'Wer das Meer beherrscht, beherrscht die Welt. Heute herrschen wir, Ungläubiger!' },
+      { by: 'red', text: 'Dieses Meer gehört dem heiligen Georg, Pirat!' },
     ],
     [
-      { by: 'red', text: 'Hinter mir stehen der Papst, Venedig und Spanien, infiel! (Ungläubiger!)' },
+      { by: 'red', text: 'Bei Bougie haben wir deinem Bruder Oruç den Arm genommen, vergiss das nicht!' },
+      { by: 'blue', text: 'Oruç nahm Algier mit einem Arm. Du brauchst beide nur zum Weglaufen!' },
+    ],
+    [
+      { by: 'blue', text: 'Doria, wem dienst du heute? Gestern Frankreich, heute dem Kaiser!' },
+      { by: 'red', text: 'Maledizione! Ich diene nur Genua, Pirat.' },
+    ],
+    [
+      { by: 'red', text: 'Hast du vergessen, wie wir dir Tunis genommen haben, Barbarossa?' },
+      { by: 'blue', text: 'Nein. Die Rechnung begleichen wir bei Preveza!' },
+    ],
+    [
+      { by: 'red', text: 'Heute hänge ich diesen roten Bart auf dem Marktplatz von Genua auf!' },
+      { by: 'blue', text: 'Dieser Bart hat viele Flotten versenkt. Deine ist die nächste, Alter!' },
+    ],
+    [
+      { by: 'blue', text: 'Haydi bre, Männer! Anker lichten, Segel setzen!' },
+      { by: 'red', crew: true, text: '¡Santiago y cierra, España! Angriff!' },
+    ],
+    [
+      { by: 'red', text: 'Hinter mir stehen der Papst, Venedig und Spanien, Ungläubiger!' },
       { by: 'blue', text: 'Viele sind gut, Doria. Auf der Flucht trampelt ihr euch gegenseitig nieder!' },
     ],
     [
-      { by: 'blue', text: 'Zähl deine Schiffe, Doria. Bis zur Nacht ist die Hälfte weg!' },
-      { by: 'red', text: 'Maledizione! (Verflucht!) Deine Galeeren werden Fischfutter, perro turco! (Türkenhund!)' },
-    ],
-    [
-      { by: 'red', text: 'Heute stelle ich deinen roten Bart auf dem Platz von Genua aus!' },
-      { by: 'blue', text: 'Dieser Bart hat schon viele Flotten versenkt, Alter. Deine ist die nächste!' },
-    ],
-    [
-      { by: 'blue', text: 'Haydi bre, meine Levends! Vira demir! (Anker lichten!) Yelkenler fora! (Segel setzen!)' },
-      { by: 'red', crew: true, text: '¡Santiago y cierra, España! (Sankt Jakob, und drauf, Spanien!)' },
-    ],
-    [
-      { by: 'red', text: 'Der Wind ist mit uns, Korsar!' },
-      { by: 'blue', text: 'Der Wind dreht sich, Doria. Ich nicht!' },
-    ],
-    [
-      { by: 'blue', text: 'Ich kam aus Algier und segle heim nach Istanbul. Dich versenke ich unterwegs!' },
-      { by: 'red', text: 'Mamma mia! (Du lieber Himmel!) Hört dieser Türke nie auf zu reden?' },
-    ],
-    [
-      { by: 'red', crew: true, text: '¡Por Dios y por el Rey! (Für Gott und den König!) ¡Fuego! (Feuer!)' },
-      { by: 'blue', text: 'Weder deine Kanonen noch dein König halten unseren Kugeln stand. Feuer!' },
+      { by: 'blue', text: 'Ich kam aus Algier und kehre nach Istanbul zurück. Unterwegs versenke ich dich!' },
+      { by: 'red', text: 'Mamma mia! Hört dieser Türke nie auf zu reden?' },
     ],
   ],
 

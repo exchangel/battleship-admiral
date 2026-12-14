@@ -4,8 +4,7 @@ import { PROFILES } from '../data/profiles.js';
 import { cellIndex, shipCells } from '../core/board.js';
 import { raw, format } from '../i18n/i18n.js';
 import { MISS_STREAK_ALERT, otherSide } from '../core/rules.js';
-import { defaultRng } from '../core/random.js';
-import { toLine } from './commentary.js';
+import { storyRng, toLine } from './commentary.js';
 
 export function normalizeName(name) {
   return String(name).trim().replace(/\s+/g, ' ').toLocaleLowerCase('tr');
@@ -38,10 +37,10 @@ export function roastLines(match, side, moment) {
   });
 }
 
-export function profileEffects(match, rng = defaultRng) {
+export function profileEffects(match) {
   const mine = match.players[match.mySide]?.profile;
 
-  const pickRoast = (side, moment) => {
+  const pickRoast = (rng, side, moment) => {
     const lines = roastLines(match, side, moment);
     return lines.length && rng.chance(0.6) ? rng.pick(lines) : null;
   };
@@ -55,18 +54,25 @@ export function profileEffects(match, rng = defaultRng) {
     },
 
     /** Swaps in a roast now and then; both players see these. */
-    extraLine(outcome) {
+    extraLine(outcome, rng) {
       const actor = outcome.side;
       const hit = outcome.shots.some((s) => s.result !== 'miss');
-      if (outcome.sunk.length) return pickRoast(actor, 'sink') || pickRoast(otherSide(actor), 'gotSunk');
-      if (hit) return rng.chance(0.3) ? pickRoast(actor, 'hit') : null;
-      if (outcome.missStreak && outcome.missStreak % MISS_STREAK_ALERT === 0) return pickRoast(actor, 'miss');
+      if (outcome.sunk.length) return pickRoast(rng, actor, 'sink') || pickRoast(rng, otherSide(actor), 'gotSunk');
+      if (hit) return rng.chance(0.3) ? pickRoast(rng, actor, 'hit') : null;
+      if (outcome.missStreak && outcome.missStreak % MISS_STREAK_ALERT === 0) return pickRoast(rng, actor, 'miss');
       return null;
     },
 
     /** Extra lines for the opening and the ending, one per roasted player at most. */
-    intro: () => ['blue', 'red'].map((side) => roastLines(match, side, 'intro')).filter((l) => l.length).map((l) => rng.pick(l)),
-    ending: (winner) =>
-      [roastLines(match, winner, 'win'), roastLines(match, otherSide(winner), 'lose')].filter((l) => l.length).map((l) => rng.pick(l)),
+    intro() {
+      const rng = storyRng(match.game, 'duel');
+      return ['blue', 'red'].map((side) => roastLines(match, side, 'intro')).filter((l) => l.length).map((l) => rng.pick(l));
+    },
+    ending(winner) {
+      const rng = storyRng(match.game, 'ending');
+      return [roastLines(match, winner, 'win'), roastLines(match, otherSide(winner), 'lose')]
+        .filter((l) => l.length)
+        .map((l) => rng.pick(l));
+    },
   };
 }

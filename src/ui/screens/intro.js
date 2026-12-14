@@ -1,16 +1,17 @@
 // The two commanders trade insults before the fleets deploy.
 import { t } from '../../i18n/i18n.js';
 import { h } from '../dom.js';
-import { createDialogue } from '../components/dialogue.js';
+import { createRivals } from '../components/rivals.js';
 import { createStage } from '../scenes/stage.js';
 import { standoffScene } from '../scenes/scenes.js';
 import { pickDuel } from '../../story/commentary.js';
 import { profileEffects } from '../../story/profiles.js';
 
 export default function introScreen(root, app) {
+  const match = app.match;
   const stage = createStage({ label: `${t('sides.blue.commander')} – ${t('sides.red.commander')}` });
-  const dialogue = createDialogue({ sfx: app.sfx, className: 'dialogue-big' });
-  const lines = [...pickDuel(), ...profileEffects(app.match).intro()];
+  const rivals = createRivals({ left: match.mySide, backdrop: stage.el, sfx: app.sfx });
+  const lines = [...pickDuel(match.game), ...profileEffects(match).intro()];
   let index = 0;
   let done = false;
 
@@ -21,10 +22,10 @@ export default function introScreen(root, app) {
   };
 
   const advance = () => {
-    if (dialogue.skip()) return; // first tap completes the line
+    if (rivals.skip()) return; // first tap completes the line
     index += 1;
     if (index >= lines.length) finish();
-    else dialogue.say(lines[index]);
+    else rivals.say(lines[index]);
   };
 
   const onKey = (e) => {
@@ -40,8 +41,7 @@ export default function introScreen(root, app) {
       'section',
       { class: 'screen intro-screen' },
       h('h1', { class: 'visually-hidden' }, t('app.tagline')),
-      h('div', { class: 'stage-frame', onClick: advance }, stage.el),
-      h('div', { class: 'dialogue-click', onClick: advance }, dialogue.el),
+      h('div', { class: 'rivals-click', onClick: advance }, rivals.el),
       h(
         'div',
         { class: 'row-actions' },
@@ -51,12 +51,12 @@ export default function introScreen(root, app) {
     ),
   );
   document.addEventListener('keydown', onKey);
-  stage.play(standoffScene());
-  dialogue.say(lines[0]);
+  stage.play(standoffScene(match.mySide));
+  rivals.say(lines[0]);
 
   return () => {
     document.removeEventListener('keydown', onKey);
     stage.stop();
-    dialogue.dispose();
+    rivals.dispose();
   };
 }

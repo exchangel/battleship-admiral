@@ -8,7 +8,7 @@ export const VERSION = 1;
 
 export const Msg = Object.freeze({
   HELLO: 'hello', //    { name }
-  START: 'start', //    { round, hostSide, firstTurn, special }
+  START: 'start', //    { round, hostSide, firstTurn, special, seed }
   FLEET: 'fleet', //    { round, ships }
   ACTION: 'action', //  { round, action }
   REMATCH: 'rematch', // { round }
@@ -42,7 +42,7 @@ function isPlausibleGame(g) {
 
 const CHECKS = {
   [Msg.HELLO]: (m) => typeof m.name === 'string' && m.name.trim().length > 0 && m.name.length <= 20,
-  [Msg.START]: (m) => isRound(m.round) && isSide(m.hostSide) && isSide(m.firstTurn) && typeof m.special === 'boolean',
+  [Msg.START]: (m) => isRound(m.round) && isSide(m.hostSide) && isSide(m.firstTurn) && typeof m.special === 'boolean' && Number.isInteger(m.seed),
   [Msg.FLEET]: (m) => isRound(m.round) && isCompleteFleet(m.ships),
   [Msg.ACTION]: (m) => isRound(m.round) && isValidAction(m.action),
   [Msg.REMATCH]: (m) => isRound(m.round),

@@ -21,7 +21,7 @@ export default function drawScreen(root, app) {
   next.addEventListener('click', proceed);
 
   // The interface stays neutral until the flag has landed.
-  app.setSide('blue');
+  app.setSide(null);
   root.append(
     h(
       'section',

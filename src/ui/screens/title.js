@@ -1,12 +1,14 @@
 import { LANGUAGES, t } from '../../i18n/i18n.js';
 import { loadMatch } from '../../storage/save.js';
 import { h, segmented } from '../dom.js';
-import { createPortrait } from '../components/portrait.js';
+import { createRivals } from '../components/rivals.js';
+import { createStage } from '../scenes/stage.js';
+import { standoffScene } from '../scenes/scenes.js';
 import { resumeBotMatch } from '../flow.js';
 
 export default function titleScreen(root, app, { room } = {}) {
-  const barbaros = createPortrait('blue', { className: 'portrait-xl' });
-  const doria = createPortrait('red', { className: 'portrait-xl' });
+  const stage = createStage();
+  const rivals = createRivals({ left: 'blue', backdrop: stage.el });
   const saved = loadMatch();
 
   const nameInput = h('input', {
@@ -68,22 +70,17 @@ export default function titleScreen(root, app, { room } = {}) {
     h(
       'section',
       { class: 'screen title-screen' },
-      h(
-        'div',
-        { class: 'title-art', 'aria-hidden': 'true' },
-        h('div', { class: 'title-portrait', dataset: { side: 'blue' } }, barbaros.el),
-        h('span', { class: 'versus pixel' }, 'VS'),
-        h('div', { class: 'title-portrait', dataset: { side: 'red' } }, doria.el),
-      ),
-      h('h1', { class: 'logo' }, t('app.title')),
+      h('div', { class: 'title-art', 'aria-hidden': 'true' }, rivals.el),
+      h('h1', { class: 'logo' }, t('app.title'), t('app.localTitle') && h('span', { class: 'logo-sub' }, t('app.localTitle'))),
       h('p', { class: 'tagline pixel' }, t('app.tagline')),
       form,
     ),
   );
-  app.setSide('blue');
+  app.setSide(null);
+  stage.play(standoffScene('blue'));
 
   return () => {
-    barbaros.dispose();
-    doria.dispose();
+    stage.stop();
+    rivals.dispose();
   };
 }

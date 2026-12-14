@@ -129,7 +129,7 @@ button.cell:focus-visible {
   position: absolute;
   inset: 38%;
   background: var(--foam);
-  box-shadow: 0 0 0 2px rgba(15, 26, 46, 0.4);
+  box-shadow: 0 0 0 2px rgba(21, 18, 35, 0.4);
   opacity: 0.85;
 }
 

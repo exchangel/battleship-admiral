@@ -26,6 +26,7 @@ export const drawLots = (special) => ({
   special,
   hostSide: defaultRng.pick(SIDES),
   firstTurn: defaultRng.pick(SIDES),
+  seed: defaultRng.int(2 ** 31),
 });
 
 // ---- against the computer ---------------------------------------------------
@@ -38,7 +39,7 @@ function persistBotMatch(match) {
 }
 
 export async function startBotMatch(app, { difficulty, special }) {
-  const { hostSide: mySide, firstTurn } = drawLots(special);
+  const { hostSide: mySide, firstTurn, seed } = drawLots(special);
   const enemy = otherSide(mySide);
   const profile = await lookupProfile(app.settings.name);
   const match = new Match({
@@ -47,6 +48,7 @@ export async function startBotMatch(app, { difficulty, special }) {
     difficulty,
     special,
     firstTurn,
+    seed,
     players: {
       [mySide]: { name: app.settings.name, profile },
       [enemy]: { name: commanderShort(enemy), bot: true },
@@ -103,7 +105,7 @@ function persistOnline(app, session, match, hostSide) {
   save();
 }
 
-async function buildOnlineMatch(app, session, { mySide, hostSide, game, special, firstTurn, skip = 0 }) {
+async function buildOnlineMatch(app, session, { mySide, hostSide, game, special, firstTurn, seed, skip = 0 }) {
   const opponent = session.opponent();
   opponent.skip(skip);
   const match = new Match({
@@ -111,6 +113,7 @@ async function buildOnlineMatch(app, session, { mySide, hostSide, game, special,
     mySide,
     special,
     firstTurn,
+    seed,
     game,
     players: await onlinePlayers(session, mySide),
     opponent,

@@ -1,8 +1,11 @@
-// Turkish. Spanish and Italian battle cries stay in the original with a
-// short translation in brackets, the way the crews would actually shout them.
+// Turkish. Spanish and Italian cries (Mamma mia, ¡Madre de Dios!) and
+// Ottoman ones (Bismillah, Haydi bre) stay as they are; the rest of the line
+// carries the meaning, so nothing needs a translation in brackets.
 export default {
   app: {
-    title: 'Amiral Battı',
+    // the name stays English everywhere; localTitle is shown small underneath
+    title: 'Battleship Admiral',
+    localTitle: 'Amiral Battı',
     tagline: 'Preveze Seferi · 1538',
   },
 
@@ -165,146 +168,147 @@ export default {
   lines: {
     blue: {
       hit: [
-        'İsabet bre! Gülle tam bordasına oturdu!',
-        'Haydi bre levendlerim, bir daha! Demir tavında dövülür!',
+        'Bismillah! Gülle tam bordasına oturdu!',
+        'Haydi bre levendlerim, bir daha! Demir tavında dövülür.',
         'Gavurun güvertesi un ufak oldu!',
-        { crew: true, text: 'Vurduk reis, vurduk! Alarga etmesinler!' },
+        { crew: true, text: 'Vurduk reis, vurduk! Bir gülle daha!' },
       ],
       sink: [
-        'Battı! Doria’ya selam söyleyin, balıklarla beraber!',
+        'Battı! Doria’ya selam söyleyin, balıklarla beraber.',
         'Bir gemi daha Akdeniz’in dibini boyladı. Sıradaki gelsin!',
-        'Gavurun teknesi kırk parça oldu! Haydi bre!',
+        'Maşallah! Gavurun teknesi kırk parça oldu.',
         { crew: true, text: 'Mayna etti reis! Sancağı suda yüzüyor!' },
       ],
       missStreak: [
         'Bre topçubaşı, gülleleri balıklara mı yediriyorsun?',
         'Bu gidişle Akdeniz’in bütün balıklarını doyuracağız!',
-        'Gözünü aç bre! Düşman orada, deniz burada!',
-        'Topçubaşını ilk limanda karaya çıkarın!',
+        'Gözünü aç bre! Düşman orada, deniz burada.',
       ],
       gotHit: [
         'Yaralandık ama batmadık! Kürekler suya!',
         'Kalafatçılar! Delikleri tıkayın, çabuk!',
-        'Gavur bizi nereden gördü? Karşılık verin bre!',
+        { crew: true, text: 'Ya Allah! Ambara su doluyor reis!' },
       ],
       gotSunk: [
-        'Bir kadırgamız gitti… İntikamı alınacak!',
-        'Gavur bunu ödeyecek! Ödeyecek!',
-        'Batırdılar! Ama Barbaros’un filosu bitmez!',
+        'Bir kadırgamız gitti… Hesabını soracağız!',
+        'Gavur bunu ödeyecek, hem de faiziyle!',
+        'Batırdılar! Ama Barbaros’un filosu bitmez.',
       ],
       enemyMissStreak: [
-        'Hah! Doria’nın topçuları denizi dövüyor!',
+        'Hah! Doria’nın topçuları denizi dövüyor.',
         'Gülle israf ediyorlar. Şarlken’in hazinesi bitecek!',
-        'Gavurun gözü şaşı, nişangâhı kör!',
         'Doria, gözlüğünü Cenova’da mı unuttun?',
       ],
       win: [
-        'Sancağı direğe çekin! Akdeniz bir Türk gölüdür artık!',
+        'Sancağı direğe çekin! Akdeniz bir Türk gölüdür artık.',
         'Preveze yine bizim! Top selamı atın!',
-        'Denize hükmeden, cihana hükmeder! Haydi İstanbul’a, müjdeyi verin!',
+        'Denize hükmeden, cihana hükmeder! İstanbul’a müjdeyi verin.',
       ],
       lose: [
-        'Tersaneye! Bir kışta yeni donanma kurarız!',
+        'Tersaneye! Bir kışta yeni donanma kurarız.',
         'Bugün rüzgâr bizden yana değildi. Ama Barbaros dönecek!',
         'Gemiler gider, levendler kalır. Bu hesap kapanmadı Doria!',
       ],
       ability: {
-        barrage: ['Humbaracılar! Havanları ateşleyin, gökten gülle yağsın!'],
+        barrage: ['Humbaracılar, ateş! Gökten gülle yağsın!'],
         chain: ['Zincirli gülleleri sürün! Direklerini biçeceğiz!'],
-        scout: ['Casus kayığını gönderin! Gavurun yerini öğrenelim!'],
+        scout: ['Casus kayığını gönderin! Gavurun yerini öğrenelim.'],
       },
     },
 
     red: {
       hit: [
-        'Colpito! (Vurduk!) San Giorgio bizimle!',
-        { crew: true, text: '¡Tocado! (İsabet!) ¡Otra vez! (Bir daha!)' },
+        'Colpito! San Giorgio bizimle!',
+        { crew: true, text: '¡Tocado! Bir daha, bir daha!' },
         'Barbarossa’nın sakalı tutuşsun! Ateşe devam!',
       ],
       sink: [
-        'Affondato! (Batırdık!) Bir Türk kadırgası daha balıklara gitti!',
-        { crew: true, text: '¡Hundido, por todos los santos! (Batırdık, bütün azizler adına!)' },
-        'Perro turco! (Türk köpeği!) Yüzme bilir misin bari?',
+        'Affondato! Bir Türk kadırgası daha balıklara gitti.',
+        { crew: true, text: '¡Hundido, por todos los santos! Batırdık!' },
+        'Yüzme bilir misin bari, Türk köpeği?',
       ],
       missStreak: [
-        'Maledizione! (Lanet olsun!) Bu topçular kör mü?',
-        { crew: true, text: '¡Ay, Dios mío! (Aman Tanrım!) Denize ateş ediyoruz!' },
+        'Maledizione! Bu topçular kör mü?',
+        { crew: true, text: '¡Ay, Dios mío! Denize ateş ediyoruz!' },
         'Bu kadar barutla Barselona’yı aydınlatırdık!',
       ],
       gotHit: [
-        'Mamma mia! (Aman Tanrım!) Gövdede delik var!',
-        { crew: true, text: '¡Agua en la bodega! (Ambara su doluyor!)' },
+        'Mamma mia! Gövdede delik var!',
+        { crew: true, text: '¡Agua! Ambara su doluyor!' },
         'Bu korsan nereden nişan alıyor böyle?',
       ],
       gotSunk: [
-        'Per San Giorgio! (Aziz Giorgio adına!) Şarlken bunu duymasın!',
-        { crew: true, text: '¡Madre de Dios! (Meryem Ana!) ¡Nos hundimos! (Batıyoruz!)' },
-        'O gemi Papa’nın parasıyla yapılmıştı, infiel! (kâfir!)',
+        'Per San Giorgio! İmparator bunu duymasın.',
+        { crew: true, text: '¡Madre de Dios! Batıyoruz!' },
+        'O gemi Papa’nın parasıyla yapılmıştı, imansız!',
       ],
       enemyMissStreak: [
         'Ha! Barbarossa’nın topçuları balık mı avlıyor?',
-        { crew: true, text: '¡Olé! ¡Agua otra vez! (Yine su!)' },
-        'Kızıl sakal gözlerini kapatmış, infiel! (kâfir!)',
+        { crew: true, text: '¡Olé! Yine su!' },
+        'Kızıl sakal gözlerini kapatmış galiba!',
       ],
       win: [
-        'Vittoria! (Zafer!) Akdeniz Hıristiyan âleminindir!',
-        { crew: true, text: '¡Victoria! ¡Santiago y cierra, España! (Zafer! Santiago, saldır İspanya!)' },
-        'Şarlken’e haber uçurun: Barbarossa denizin dibinde!',
+        'Vittoria! Akdeniz Hıristiyan âleminindir.',
+        { crew: true, text: '¡Santiago y cierra, España! Zafer bizim!' },
+        'İmparatora haber uçurun: Barbarossa denizin dibinde!',
       ],
       lose: [
-        'Ritirata! (Geri çekilin!) Rüzgâr bizden yana değildi… yine!',
+        'Ritirata! Rüzgâr bizden yana değildi… yine.',
         'Bu bir yenilgi değil, stratejik geri çekilme! Kürekler!',
-        'Maledizione! Preveze’de de böyle olmuştu…',
+        'Maledizione! Preveze’de de böyle olmuştu.',
       ],
       ability: {
-        barrage: [{ crew: true, text: '¡Morteros, fuego! (Havanlar, ateş!) Gök başlarına yıkılsın!' }],
+        barrage: [{ crew: true, text: '¡Morteros, fuego! Gök başlarına yıkılsın!' }],
         chain: ['Palanquetaları yükleyin! Direklerini kırın!'],
-        scout: ['Escampavía’yı gönderin! Korsanın yerini bulun!'],
+        scout: ['Escampavía’yı gönderin! Korsanın yerini bulun.'],
       },
     },
   },
 
-  // Opening exchanges, one is picked at random before each battle.
+  // Opening exchanges, one line each; one is picked before each battle.
+  // Several lean on real history: Oruç lost an arm at Bougie (1512) and took
+  // Algiers anyway, Doria served France before Charles V, Charles took Tunis
+  // in 1535, and the Holy League of 1538 joined the Pope, Venice and Spain.
   duels: [
     [
-      { by: 'blue', text: 'Doria! Yine mi sen? Preveze’deki kaçışını hâlâ meyhanelerde anlatıyorlar.' },
-      { by: 'red', text: 'Per San Giorgio! (Aziz Giorgio adına!) O kaçış değil, stratejik geri çekilmeydi!' },
+      { by: 'blue', text: 'Doria! Fenerlerini söndürüp gece kaçan sen değil miydin?' },
+      { by: 'red', text: 'Per San Giorgio! O kaçış değil, stratejik geri çekilmeydi.' },
     ],
     [
-      { by: 'red', text: 'Şarlken sana selam yolladı, Barbarossa!' },
-      { by: 'blue', text: 'Selamını aldım. Cevabını gülleyle yollarım, topçular hazır!' },
+      { by: 'red', text: 'Plus Ultra, korsan! İmparatorumun topraklarında güneş batmaz.' },
+      { by: 'blue', text: 'Güneş batmaz ama gemilerin batar, ihtiyar!' },
     ],
     [
       { by: 'blue', text: 'Denize hükmeden, cihana hükmeder. Bugün hüküm bizden yana, gavur!' },
       { by: 'red', text: 'Bu deniz San Giorgio’nundur, korsan!' },
     ],
     [
-      { by: 'red', text: 'Arkamda Papa, Venedik ve İspanya var, infiel! (kâfir!)' },
-      { by: 'blue', text: 'Kalabalık iyidir Doria, kaçarken birbirinizi ezersiniz!' },
+      { by: 'red', text: 'Kardeşin Oruç’un kolunu Bicaye’de biz kopardık, unutma!' },
+      { by: 'blue', text: 'Oruç tek kolla Cezayir’i aldı. Sen iki kolla ancak kaçmayı bildin!' },
     ],
     [
-      { by: 'blue', text: 'Bre Doria, gemilerini say. Akşama yarısı kalmayacak!' },
-      { by: 'red', text: 'Maledizione! (Lanet olsun!) Senin kadırgaların balıklara yem olacak, perro turco! (Türk köpeği!)' },
+      { by: 'blue', text: 'Doria, bugün kime hizmet ediyorsun? Dün Fransa’ya, bugün Şarlken’e!' },
+      { by: 'red', text: 'Maledizione! Ben yalnız Ceneviz’e hizmet ederim, korsan.' },
+    ],
+    [
+      { by: 'red', text: 'Tunus’u senden nasıl aldığımızı unuttun mu, Barbarossa?' },
+      { by: 'blue', text: 'Unutmadım. Hesabını Preveze’de kapatırız!' },
     ],
     [
       { by: 'red', text: 'Bugün o kızıl sakalını Cenova meydanında sergileyeceğim!' },
-      { by: 'blue', text: 'Bu sakal nice donanma batırdı, sıra seninkinde ihtiyar!' },
+      { by: 'blue', text: 'Bu sakal nice donanma batırdı. Sıra seninkinde, ihtiyar!' },
     ],
     [
       { by: 'blue', text: 'Haydi bre levendlerim! Vira demir, yelkenler fora!' },
-      { by: 'red', crew: true, text: '¡Santiago y cierra, España! (Santiago, saldır İspanya!)' },
+      { by: 'red', crew: true, text: '¡Santiago y cierra, España! Hücum!' },
     ],
     [
-      { by: 'red', text: 'Rüzgâr bizden yana, korsan!' },
-      { by: 'blue', text: 'Rüzgâr döner Doria. Ben dönmem!' },
+      { by: 'red', text: 'Arkamda Papa, Venedik ve İspanya var, imansız!' },
+      { by: 'blue', text: 'Kalabalık iyidir Doria. Kaçarken birbirinizi ezersiniz!' },
     ],
     [
       { by: 'blue', text: 'Cezayir’den geldim, İstanbul’a döneceğim. Arada seni de batırırım!' },
-      { by: 'red', text: 'Mamma mia! (Aman Tanrım!) Bu Türk hiç susmaz mı?' },
-    ],
-    [
-      { by: 'red', crew: true, text: '¡Por Dios y por el Rey! (Tanrı ve Kral için!) ¡Fuego! (Ateş!)' },
-      { by: 'blue', text: 'Topun da kralın da bizim gülleye dayanmaz. Ateş!' },
+      { by: 'red', text: 'Mamma mia! Bu Türk hiç susmaz mı?' },
     ],
   ],
 

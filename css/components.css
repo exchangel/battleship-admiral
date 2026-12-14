@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
-  background: rgba(15, 26, 46, 0.88);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   border-bottom: 2px solid var(--line);
   backdrop-filter: blur(6px);
 }
@@ -132,7 +132,7 @@
 }
 
 .btn:hover:not(:disabled) {
-  background: #284068;
+  background: color-mix(in srgb, var(--side) 22%, var(--panel-strong));
 }
 
 .btn:active:not(:disabled) {
@@ -269,7 +269,7 @@
   color: var(--muted);
 }
 
-/* ---- portraits & dialogue ----------------------------------------------- */
+/* ---- portraits ----------------------------------------------------------- */
 
 .portrait {
   display: block;
@@ -282,67 +282,314 @@
   height: 48px;
 }
 
-.portrait-xl {
-  width: 128px;
-  height: 128px;
+/* ---- the two commanders ------------------------------------------------- */
+
+.rivals {
+  --rival: clamp(84px, 24vw, 168px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(250px, 52vw, 430px);
+  padding: 14px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 3px var(--line),
+    var(--shadow);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--left-c) 30%, var(--bg)) 0 50%,
+    color-mix(in srgb, var(--right-c) 30%, var(--bg)) 50% 100%
+  );
 }
 
-.dialogue {
-  --speaker: var(--blue-light);
-  --speaker-bg: var(--blue);
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  gap: 12px;
-  padding: 10px 14px 10px 10px;
+.rivals[data-left='blue'] {
+  --left-c: var(--blue);
+  --right-c: var(--red);
+}
+
+.rivals[data-left='red'] {
+  --left-c: var(--red);
+  --right-c: var(--blue);
+}
+
+.rivals-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.rivals-backdrop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rivals-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, rgba(10, 10, 14, 0.55));
+}
+
+.rival {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.rival-left {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.rival-right {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.rival-frame {
+  padding: 4px;
+  background: color-mix(in srgb, var(--side) 45%, var(--ink));
+  border: 3px solid var(--ink);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 3px var(--side),
+    var(--shadow);
+  transition:
+    transform calc(0.2s * var(--speed)),
+    filter calc(0.2s * var(--speed));
+}
+
+.rival-portrait {
+  width: var(--rival);
+  height: var(--rival);
+}
+
+.rival-name {
+  max-width: calc(var(--rival) + 40px);
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--side-light);
+  text-shadow: 0 2px 0 var(--ink);
+}
+
+/* the one talking steps forward, the other one waits in the shade */
+.rivals[data-speaking='left'] .rival-left .rival-frame,
+.rivals[data-speaking='right'] .rival-right .rival-frame {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.rivals[data-speaking='left'] .rival-right .rival-frame,
+.rivals[data-speaking='right'] .rival-left .rival-frame {
+  filter: brightness(0.55) saturate(0.7);
+}
+
+.rivals-middle {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.rivals[data-speaking='right'] .rivals-middle {
+  justify-content: flex-end;
+}
+
+/* speech bubble with a stepped tail pointing down at the speaker */
+.bubble {
+  --tail: calc(var(--rival) / 2 + 2px);
+  position: relative;
+  max-width: min(82%, 540px);
+  margin-bottom: 18px;
+  padding: 10px 14px 12px;
+  color: var(--ink);
+  background: #f3ead3;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  transform-origin: var(--tail) 100%;
+  animation: bubble-in calc(0.18s * var(--speed)) ease-out;
+}
+
+.bubble::before,
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(var(--tail) - 12px);
+  width: 18px;
+  height: 15px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 66% 33%, 66% 66%, 33% 66%, 33% 100%, 0 100%);
+}
+
+.bubble::after {
+  top: calc(100% - 3px);
+  left: calc(var(--tail) - 9px);
+  width: 12px;
+  height: 12px;
+  background: #f3ead3;
+}
+
+.rivals[data-speaking='right'] .bubble {
+  transform-origin: calc(100% - var(--tail)) 100%;
+}
+
+.rivals[data-speaking='right'] .bubble::before,
+.rivals[data-speaking='right'] .bubble::after {
+  left: auto;
+  right: calc(var(--tail) - 12px);
+  transform: scaleX(-1);
+}
+
+.rivals[data-speaking='right'] .bubble::after {
+  right: calc(var(--tail) - 9px);
+}
+
+.bubble-who {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--side-dark);
+}
+
+.bubble-text {
+  display: block;
+  min-height: 1.35em;
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.rivals-click {
+  cursor: pointer;
+}
+
+/* small version: one row, the bubble between the two and its tail pointing sideways */
+.rivals-small {
+  --rival: 56px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto;
+  align-items: center;
+  min-height: calc(var(--rival) + 34px);
+  padding: 10px;
+}
+
+.rivals-small .rival {
+  grid-row: 1;
+}
+
+.rivals-small .rival-right {
+  grid-column: 3;
+}
+
+.rivals-small .rivals-middle {
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  padding: 0 14px;
+}
+
+.rivals-small .bubble {
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 10px 8px;
+  font-size: clamp(0.85rem, 2.4vw, 1rem);
+  transform-origin: 0 50%;
+}
+
+.rivals-small .bubble::before,
+.rivals-small[data-speaking='right'] .bubble::before {
+  top: calc(50% - 9px);
+  left: -15px;
+  right: auto;
+  width: 15px;
+  height: 18px;
+  clip-path: polygon(100% 0, 100% 100%, 66% 100%, 66% 83%, 33% 83%, 33% 66%, 0 66%, 0 33%, 33% 33%, 33% 17%, 66% 17%, 66% 0);
+  transform: none;
+}
+
+.rivals-small .bubble::after,
+.rivals-small[data-speaking='right'] .bubble::after {
+  top: calc(50% - 6px);
+  left: -9px;
+  right: auto;
+  width: 12px;
+  height: 12px;
+  clip-path: polygon(100% 0, 100% 100%, 50% 100%, 50% 75%, 0 75%, 0 25%, 50% 25%, 50% 0);
+  transform: none;
+}
+
+.rivals-small[data-speaking='right'] .bubble {
+  transform-origin: 100% 50%;
+}
+
+.rivals-small[data-speaking='right'] .bubble::before {
+  left: auto;
+  right: -15px;
+  transform: scaleX(-1);
+}
+
+.rivals-small[data-speaking='right'] .bubble::after {
+  left: auto;
+  right: -9px;
+  transform: scaleX(-1);
+}
+
+/* during battle the pair slides up for an exchange and back down after */
+.rivals-floating {
+  position: fixed;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 25;
+  width: min(94vw, 680px);
+  pointer-events: none;
+  transform: translate(-50%, calc(100% + 30px));
+  transition: transform calc(0.3s * var(--speed)) ease-in-out;
+}
+
+.rivals-floating.is-active {
+  transform: translate(-50%, 0);
+}
+
+/* ---- yes/no question ---------------------------------------------------- */
+
+.ask {
+  width: min(92vw, 420px);
+  padding: 20px;
+  color: var(--text);
   background: var(--panel);
   border: 3px solid var(--line);
-  border-left: 6px solid var(--speaker-bg);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
-.dialogue[data-side='red'] {
-  --speaker: var(--red-light);
-  --speaker-bg: var(--red);
+.ask::backdrop {
+  background: rgba(10, 10, 14, 0.6);
 }
 
-.dialogue-portrait {
-  padding: 3px;
-  background: color-mix(in srgb, var(--speaker-bg) 35%, var(--bg));
-  border: 3px solid var(--ink);
-  border-radius: 2px;
-}
-
-.dialogue-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.speaker {
-  font-size: 0.95rem;
-  color: var(--speaker);
-}
-
-.speech {
-  font-size: 1.05rem;
-  line-height: 1.4;
-  min-height: 2.8em;
-}
-
-.dialogue-big .portrait {
-  width: 96px;
-  height: 96px;
-}
-
-.dialogue-big .speech {
+.ask-text {
+  margin-bottom: 18px;
   font-size: 1.15rem;
-}
-
-.dialogue-click {
-  cursor: pointer;
+  line-height: 1.35;
+  text-align: center;
 }
 
 /* ---- toasts ------------------------------------------------------------- */
@@ -350,7 +597,7 @@
 .toasts {
   position: fixed;
   left: 50%;
-  bottom: max(16px, env(safe-area-inset-bottom));
+  top: 112px;
   z-index: 30;
   display: flex;
   flex-direction: column;

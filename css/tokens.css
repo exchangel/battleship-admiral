@@ -22,15 +22,18 @@
   --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  /* Deep navy rather than black: easier on the eyes over a long game. */
-  --bg: #0f1a2e;
-  --bg-raised: #15233d;
-  --panel: #1a2b48;
-  --panel-strong: #213659;
-  --line: #2f4a74;
+  /* Neutral charcoal until the lots are drawn; after that the surfaces take
+     a faint tint of the player's side. Never pure black: easier on the eyes. */
+  --bg: #17171b;
+  --bg-raised: #1e1e23;
+  --panel: #25252b;
+  --panel-strong: #2e2e36;
+  --line: #3e3e48;
+  --glow: rgba(227, 181, 79, 0.06);
   --text: #ece6d8;
-  --muted: #a7b2c5;
+  --muted: #b3afa6;
   --ink: #151223;
+  --emblem: none;
 
   --blue: #3c76c2;
   --blue-dark: #24497f;
@@ -47,10 +50,10 @@
   --foam: #d8e8f2;
   --fire: #f08a3c;
 
-  /* The player's colour for this match; flipped when the draw puts them on the red side. */
-  --side: var(--blue);
-  --side-dark: var(--blue-dark);
-  --side-light: var(--blue-light);
+  /* The player's colour for this match; brass before a side is drawn. */
+  --side: #a8823c;
+  --side-dark: #6f5424;
+  --side-light: #e3c37a;
   --foe: var(--red);
   --foe-dark: var(--red-dark);
   --foe-light: var(--red-light);
@@ -63,6 +66,15 @@
   --speed: 1;
 }
 
+[data-side='blue'] {
+  --side: var(--blue);
+  --side-dark: var(--blue-dark);
+  --side-light: var(--blue-light);
+  --foe: var(--red);
+  --foe-dark: var(--red-dark);
+  --foe-light: var(--red-light);
+}
+
 [data-side='red'] {
   --side: var(--red);
   --side-dark: var(--red-dark);
@@ -70,6 +82,30 @@
   --foe: var(--blue);
   --foe-dark: var(--blue-dark);
   --foe-light: var(--blue-light);
+}
+
+/* Page surfaces follow the player's side only; boards and portraits that
+   carry their own data-side keep these. */
+body[data-side='blue'] {
+  --bg: #131a24;
+  --bg-raised: #18212d;
+  --panel: #1d2735;
+  --panel-strong: #243041;
+  --line: #34445a;
+  --glow: rgba(141, 182, 232, 0.07);
+  /* the crescent of the Ottoman fleet */
+  --emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cmask id='m'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ccircle cx='19.5' cy='14.5' r='9.5' fill='%23000'/%3E%3C/mask%3E%3Ccircle cx='15' cy='16' r='12' fill='%238db6e8' mask='url(%23m)'/%3E%3Cpath fill='%238db6e8' d='M24 12.5l1 2.6 2.8.1-2.2 1.7.8 2.7-2.4-1.6-2.3 1.6.8-2.7-2.2-1.7 2.8-.1z'/%3E%3C/svg%3E");
+}
+
+body[data-side='red'] {
+  --bg: #1c1516;
+  --bg-raised: #231a1b;
+  --panel: #2b1f21;
+  --panel-strong: #352628;
+  --line: #50373a;
+  --glow: rgba(232, 133, 124, 0.06);
+  /* the ragged cross of Burgundy */
+  --emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23e8857c'%3E%3Cpath stroke='%23e8857c' stroke-width='3.2' d='M5 5L27 27M27 5L5 27'/%3E%3Crect x='6.6' y='9.8' width='2.6' height='2.6'/%3E%3Crect x='19.6' y='6.6' width='2.6' height='2.6'/%3E%3Crect x='11.1' y='14.3' width='2.6' height='2.6'/%3E%3Crect x='15.1' y='11.1' width='2.6' height='2.6'/%3E%3Crect x='15.1' y='18.3' width='2.6' height='2.6'/%3E%3Crect x='11.1' y='15.1' width='2.6' height='2.6'/%3E%3Crect x='19.6' y='22.8' width='2.6' height='2.6'/%3E%3Crect x='6.6' y='19.6' width='2.6' height='2.6'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {

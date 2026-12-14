@@ -64,7 +64,7 @@ test('hello and round start reach both sides with opposite colours', async () =>
   assert.equal(host.theirName, 'Andrea');
   assert.equal(guest.theirName, 'Hayreddin');
 
-  host.startRound({ special: true, hostSide: 'red', firstTurn: 'blue' });
+  host.startRound({ special: true, hostSide: 'red', firstTurn: 'blue', seed: 7 });
   await tick();
   assert.deepEqual(starts.sort(), [
     ['guest', 'blue'],
@@ -85,7 +85,7 @@ test('two browsers play a full match and end up with the same game', async () =>
   make(guest, 'guest');
   hostLink.open();
   guestLink.open();
-  host.startRound({ special: true, hostSide: 'blue', firstTurn: 'red' });
+  host.startRound({ special: true, hostSide: 'blue', firstTurn: 'red', seed: 8 });
   await tick();
 
   const rng = createRng(11);
@@ -123,7 +123,7 @@ test('rematch starts only when both players ask', async () => {
   const guest = new OnlineSession(guestLink, { role: 'guest', code: 'ABCDE', name: 'Guest' });
   let ready = 0;
   host.on('rematch-ready', () => ready++);
-  host.startRound({ special: false, hostSide: 'blue', firstTurn: 'blue' });
+  host.startRound({ special: false, hostSide: 'blue', firstTurn: 'blue', seed: 7 });
   await tick();
 
   host.requestRematch();

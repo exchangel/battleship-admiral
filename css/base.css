@@ -10,10 +10,21 @@ body {
   min-height: 100%;
 }
 
+/* the side's emblem, very faint, behind everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--emblem) no-repeat right -6vmin bottom -6vmin / min(56vmin, 520px);
+  opacity: 0.04;
+}
+
 body {
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse at 50% -20%, rgba(141, 182, 232, 0.12), transparent 60%),
+    radial-gradient(ellipse at 50% -20%, var(--glow), transparent 60%),
     var(--bg);
   color: var(--text);
   font-family: var(--font-body);

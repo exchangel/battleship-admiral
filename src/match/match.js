@@ -11,14 +11,14 @@ import { applyAction, createGame, fleetStatus, isTurnOf, placeFleet, validateAct
 import { otherSide } from '../core/rules.js';
 
 export class Match {
-  constructor({ mode, mySide, players, opponent, game, difficulty = 'normal', special = false, firstTurn = 'blue' }) {
+  constructor({ mode, mySide, players, opponent, game, difficulty = 'normal', special = false, firstTurn = 'blue', seed }) {
     this.mode = mode;
     this.mySide = mySide;
     this.enemySide = otherSide(mySide);
     this.players = players;
     this.opponent = opponent;
     this.difficulty = difficulty;
-    this.game = game || createGame({ special, firstTurn });
+    this.game = game || createGame({ special, firstTurn, seed });
     this.listeners = new Map();
     this.disposed = false;
     this.enemyLoop = null;
@@ -27,7 +27,7 @@ export class Match {
   on(event, fn) {
     if (!this.listeners.has(event)) this.listeners.set(event, new Set());
     this.listeners.get(event).add(fn);
-    return () => this.listeners.get(event).delete(fn);
+    return () => this.listeners.get(event)?.delete(fn);
   }
 
   emit(event, payload) {

@@ -283,22 +283,23 @@ html[data-screen='battle'] .app {
 }
 
 /* the chart is as big as the space allows (always square), with the fleet
-   chips right under it; the pair sits in the middle of whatever is left */
+   chips right under it; the pair sits in the middle of whatever is left.
+   The size is measured in battle.js: container units went stale in some
+   Safari versions when the toolbar came and went. */
 .board-wrap {
   flex: 1;
   min-height: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  container-type: size;
+  overflow: hidden;
 }
 
 .board-stack {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: min(100cqw, 100cqh - 64px);
-  max-width: 560px;
+  width: var(--board-fit, min(100%, 560px));
 }
 
 .board-stack .board {
@@ -460,6 +461,75 @@ html[data-screen='battle'] .app {
 
   .tab {
     min-height: 40px;
+  }
+}
+
+/* A phone on its side has no height to spare: the banner, the commanders
+   and the special shots go in a column on the left, one chart on the right. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .battle-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    align-content: start;
+    gap: 6px 14px;
+  }
+
+  .battle-screen > * {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .battle-screen > .battle-layout {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .battle-layout[data-view='enemy'] .battle-own,
+  .battle-layout[data-view='own'] .battle-enemy,
+  .panel-head,
+  .ability-bar > .field-label,
+  .btn-ability small {
+    display: none;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+  }
+
+  .tab,
+  .btn-ability {
+    min-height: 36px;
+  }
+
+  .btn-ability {
+    align-items: center;
+    padding: 4px;
+    font-size: 0.85rem;
+  }
+
+  .turn-banner {
+    padding: 4px 8px;
+    font-size: 1rem;
+  }
+
+  .rivals-strip {
+    --rival: 32px;
+    height: calc(var(--rival) + 60px);
+    padding: 6px;
+  }
+
+  .rivals-strip .bubble-who {
+    display: none;
+  }
+
+  .rivals-strip .bubble {
+    padding: 4px 8px 6px;
+    font-size: 0.8rem;
+    line-height: 1.25;
   }
 }
 

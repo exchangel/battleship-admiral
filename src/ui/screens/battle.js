@@ -20,6 +20,30 @@ import { toCanvas } from '../../art/pixmap.js';
 
 const SHOT_STAGGER = 90;
 const IMPACT_DELAY = 260;
+const MAX_BOARD = 560;
+
+/**
+ * Keeps each chart square and as big as its panel allows, leaving room for
+ * the fleet chips under it. Re-measured whenever a panel changes size
+ * (rotation, the browser toolbar, switching tabs on a phone).
+ */
+function fitBoards(wraps) {
+  const fit = (wrap) => {
+    const stack = wrap.firstElementChild;
+    const chips = stack.lastElementChild;
+    const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
+    const room = Math.min(wrap.clientWidth, wrap.clientHeight - chips.offsetHeight - gap, MAX_BOARD);
+    if (wrap.clientWidth) wrap.style.setProperty('--board-fit', `${Math.max(120, Math.floor(room))}px`);
+  };
+  if (!window.ResizeObserver) return () => {};
+  // the chips are watched too: their height can change with the chart's width
+  const observer = new ResizeObserver((entries) => entries.forEach((entry) => fit(entry.target.closest('.board-wrap'))));
+  wraps.forEach((wrap) => {
+    observer.observe(wrap);
+    observer.observe(wrap.firstElementChild.lastElementChild);
+  });
+  return () => observer.disconnect();
+}
 
 function badgeFor(player) {
   const badge = player?.profile?.badge;
@@ -282,6 +306,7 @@ export default function battleScreen(root, app) {
     ),
   );
 
+  cleanups.push(fitBoards([...layout.querySelectorAll('.board-wrap')]));
   app.setSide(me);
   setView(match.isMyTurn ? 'enemy' : 'own');
   render();

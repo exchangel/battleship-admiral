@@ -1,0 +1,275 @@
+// The battle: enemy waters to shoot at, our waters to watch, commanders
+// commenting along the way. On phones only one chart is shown at a time and
+// the view follows whoever's turn it is.
+import { ABILITY_IDS, abilityCells } from '../../core/abilities.js';
+import { isSunk } from '../../core/board.js';
+import { targetView } from '../../core/game.js';
+import { shipTitle } from '../../data/factions.js';
+import { t, upper } from '../../i18n/i18n.js';
+import { createCommentator } from '../../story/commentary.js';
+import { h, wait } from '../dom.js';
+import { createBoard, coordName } from '../components/board.js';
+import { createDialogue } from '../components/dialogue.js';
+import { createFleetList } from '../components/fleet-list.js';
+import { createPortrait } from '../components/portrait.js';
+import { leaveMatch } from '../flow.js';
+import { profileEffects } from '../../story/profiles.js';
+
+const SHOT_STAGGER = 90;
+const IMPACT_DELAY = 260;
+
+export default function battleScreen(root, app) {
+  const match = app.match;
+  const game = match.game;
+  const me = match.mySide;
+  const foe = match.enemySide;
+  const powers = profileEffects(match);
+  const commentator = createCommentator({ extra: powers.extraLine });
+  let ability = null;
+  let view = 'enemy';
+  let ended = false;
+  const cleanups = [];
+
+  const enemyBoard = createBoard({
+    side: foe,
+    interactive: true,
+    label: t('battle.enemyWaters'),
+    onCell: (x, y) => fire(x, y),
+    onHover: (x, y) => previewAbility(x, y),
+    onLeave: () => enemyBoard.clearPreview(),
+  });
+  const ownBoard = createBoard({ side: me, label: t('battle.ourWaters') });
+  const enemyFleet = createFleetList({ side: foe, compact: true });
+  const ownFleet = createFleetList({ side: me, compact: true });
+  const dialogue = createDialogue({ sfx: app.sfx, className: 'dialogue-battle' });
+  const banner = h('div', { class: 'turn-banner pixel', role: 'status', 'aria-live': 'polite' });
+  const abilityHint = h('p', { class: 'ability-hint', 'aria-live': 'polite' });
+  const abilityButtons = new Map();
+  const dirButton = h('button', { class: 'btn btn-small', type: 'button', hidden: true, onClick: turnAbility }, t('battle.turnDir'));
+  const cancelButton = h('button', { class: 'btn btn-small btn-ghost', type: 'button', hidden: true, onClick: () => pickAbility(null) }, t('battle.cancel'));
+
+  const portraits = [createPortrait(foe, { className: 'portrait-sm' }), createPortrait(me, { className: 'portrait-sm' })];
+  cleanups.push(() => portraits.forEach((p) => p.dispose()), () => dialogue.dispose());
+
+  const panel = (which, board, fleet, portrait, side) =>
+    h(
+      'section',
+      { class: `battle-panel battle-${which}`, dataset: { side }, 'aria-label': t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`) },
+      h(
+        'header',
+        { class: 'panel-head' },
+        h('div', { class: 'panel-portrait' }, portrait.el),
+        h(
+          'div',
+          null,
+          h('h2', { class: 'panel-title' }, t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`)),
+          h('p', { class: 'panel-sub' }, `${t(`sides.${side}.fleet`)} · ${match.nameOf(side)}`),
+        ),
+      ),
+      board.el,
+      fleet.el,
+    );
+
+  const tabs = ['enemy', 'own'].map((which) =>
+    h(
+      'button',
+      { class: 'tab', type: 'button', role: 'tab', dataset: { view: which }, onClick: () => setView(which) },
+      t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`),
+    ),
+  );
+
+  const layout = h(
+    'div',
+    { class: 'battle-layout', dataset: { view } },
+    panel('enemy', enemyBoard, enemyFleet, portraits[0], foe),
+    panel('own', ownBoard, ownFleet, portraits[1], me),
+  );
+
+  const abilityBar = game.special
+    ? h(
+        'div',
+        { class: 'ability-bar', role: 'group', 'aria-label': t('battle.abilities') },
+        h('span', { class: 'field-label' }, t('battle.abilities')),
+        h(
+          'div',
+          { class: 'ability-buttons' },
+          ABILITY_IDS.map((id) => {
+            const button = h(
+              'button',
+              { class: 'btn btn-ability', type: 'button', 'aria-pressed': 'false', title: t(`abilities.${me}.${id}.desc`), onClick: () => pickAbility(id) },
+              h('span', { class: 'pixel' }, t(`abilities.${me}.${id}.name`)),
+              h('small', null, t(`abilities.${me}.${id}.desc`)),
+            );
+            abilityButtons.set(id, button);
+            return button;
+          }),
+        ),
+        h('div', { class: 'ability-controls' }, abilityHint, dirButton, cancelButton),
+      )
+    : null;
+
+  // ---- actions ---------------------------------------------------------
+
+  function fire(x, y) {
+    if (!match.isMyTurn || ended) return;
+    const action = ability ? { type: 'ability', id: ability.id, x, y, dir: ability.dir } : { type: 'fire', x, y };
+    if (match.act(action)) pickAbility(null, { quiet: true });
+  }
+
+  function pickAbility(id, { quiet = false } = {}) {
+    ability = id && ability?.id !== id && game.abilities[me].includes(id) ? { id, dir: 'h' } : null;
+    if (!quiet) app.sfx.play('click');
+    enemyBoard.clearPreview();
+    render();
+  }
+
+  function turnAbility() {
+    if (!ability) return;
+    ability.dir = ability.dir === 'h' ? 'v' : 'h';
+    app.sfx.play('click');
+  }
+
+  function previewAbility(x, y) {
+    if (!ability || !match.isMyTurn) return;
+    enemyBoard.preview(abilityCells(ability.id, x, y, ability.dir), true);
+  }
+
+  function setView(next) {
+    view = next;
+    layout.dataset.view = next;
+    tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.view === next)));
+  }
+
+  // ---- drawing -----------------------------------------------------------
+
+  const marksFor = (attacker) => targetView(game, attacker).map((c) => (c === 'unknown' ? null : c));
+
+  function render() {
+    const enemyShips = game.boards[foe].ships.filter((s) => isSunk(game.boards[foe], s)).map((s) => ({ ...s, sunk: true }));
+    const ownShips = game.boards[me].ships.map((s) => ({ ...s, sunk: isSunk(game.boards[me], s) }));
+    const myTurn = match.isMyTurn && !ended;
+
+    enemyBoard.render({ marks: marksFor(me), ships: enemyShips, spy: powers.spyCells(), disabled: !myTurn });
+    ownBoard.render({ marks: marksFor(foe), ships: ownShips, own: true });
+    enemyFleet.update({ sunk: new Set(match.fleet(foe).filter((s) => s.sunk).map((s) => s.id)) });
+    ownFleet.update({ sunk: new Set(match.fleet(me).filter((s) => s.sunk).map((s) => s.id)) });
+
+    banner.hidden = ended;
+    banner.dataset.turn = myTurn ? 'me' : 'foe';
+    banner.textContent = myTurn ? t('battle.yourTurn') : t('battle.theirTurn', { name: upper(match.nameOf(foe)) });
+
+    for (const [id, button] of abilityButtons) {
+      const left = game.abilities[me].includes(id);
+      button.disabled = !left || !myTurn;
+      button.classList.toggle('is-used', !left);
+      button.setAttribute('aria-pressed', String(ability?.id === id));
+    }
+    if (abilityBar) {
+      dirButton.hidden = !ability || ability.id === 'barrage';
+      cancelButton.hidden = !ability;
+      abilityHint.textContent = ability ? t('battle.pickTarget', { ability: t(`abilities.${me}.${ability.id}.name`) }) : '';
+    }
+  }
+
+  // ---- outcomes ----------------------------------------------------------
+
+  async function animate(outcome) {
+    const attackerIsMe = outcome.side === me;
+    const target = attackerIsMe ? enemyBoard : ownBoard;
+    const defender = attackerIsMe ? foe : me;
+
+    if (outcome.shots.length) app.sfx.play('cannon');
+    outcome.shots.forEach((shot, i) => {
+      setTimeout(() => {
+        target.effect(shot.x, shot.y, shot.result === 'miss' ? 'splash' : shot.result);
+        app.sfx.play(shot.result === 'miss' ? 'splash' : shot.result === 'sunk' ? 'sink' : 'hit');
+      }, IMPACT_DELAY + i * SHOT_STAGGER);
+    });
+
+    for (const id of outcome.sunk) {
+      app.toast(t('battle.sunk', { ship: shipTitle(defender, id) }), { tone: attackerIsMe ? 'good' : 'bad' });
+    }
+
+    if (outcome.intel) {
+      const { dir, index, count } = outcome.intel;
+      const line = t(dir === 'h' ? 'battle.row' : 'battle.col', { n: dir === 'h' ? index + 1 : coordName(index, 0)[0] });
+      app.sfx.play('scout');
+      if (attackerIsMe) {
+        enemyBoard.tagLine(dir, index, String(count));
+        app.toast(t('battle.scoutReport', { line, count }), { tone: 'good', duration: 4000 });
+      } else {
+        app.toast(`${t(`abilities.${foe}.scout.name`)}: ${line}`, { tone: 'bad' });
+      }
+    }
+
+    const line = commentator.react(outcome);
+    if (line) dialogue.say(line);
+
+    if (outcome.winner) {
+      ended = true;
+      render();
+      await wait(1800);
+      app.go('outro');
+      return;
+    }
+
+    if (!outcome.keepsTurn) {
+      await wait(attackerIsMe ? 900 : 700);
+      if (ended) return;
+      setView(match.isMyTurn ? 'enemy' : 'own');
+      if (match.isMyTurn) {
+        app.sfx.play('turn');
+        enemyBoard.focus();
+      }
+    }
+  }
+
+  cleanups.push(
+    match.on('outcome', (outcome) => {
+      render();
+      animate(outcome);
+    }),
+    match.on('change', render),
+    match.on('error', () => app.toast(t('net.lost'), { tone: 'bad' })),
+  );
+
+  function onKey(e) {
+    if (e.key === 'Escape' && ability) pickAbility(null);
+    if ((e.key === 'r' || e.key === 'R') && ability) turnAbility();
+  }
+  document.addEventListener('keydown', onKey);
+  cleanups.push(() => document.removeEventListener('keydown', onKey));
+
+  root.append(
+    h(
+      'section',
+      { class: 'screen battle-screen' },
+      h('h1', { class: 'visually-hidden' }, t('app.title')),
+      banner,
+      h('div', { class: 'tabs', role: 'tablist' }, tabs),
+      layout,
+      abilityBar,
+      dialogue.el,
+      h(
+        'button',
+        {
+          class: 'btn btn-ghost btn-small leave',
+          type: 'button',
+          onClick: () => {
+            if (window.confirm(t('battle.leaveConfirm'))) leaveMatch(app);
+          },
+        },
+        t('battle.leave'),
+      ),
+    ),
+  );
+
+  app.setSide(me);
+  dialogue.el.hidden = true;
+  setView(match.isMyTurn ? 'enemy' : 'own');
+  render();
+  match.start();
+  if (match.isMyTurn) enemyBoard.focus();
+
+  return () => cleanups.forEach((fn) => fn());
+}

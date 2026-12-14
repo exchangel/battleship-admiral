@@ -1,0 +1,244 @@
+/* The sea chart: coordinates on top and left, a 10x10 water grid with
+   ships underneath the cells and effects on top. */
+
+.board {
+  --label: 20px;
+  display: grid;
+  grid-template-columns: var(--label) 1fr;
+  grid-template-rows: var(--label) auto;
+  width: 100%;
+  max-width: 460px;
+  user-select: none;
+}
+
+.board-cols,
+.board-rows {
+  display: grid;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.board-cols {
+  grid-column: 2;
+  grid-template-columns: repeat(10, 1fr);
+  align-items: end;
+}
+
+.board-rows {
+  grid-row: 2;
+  grid-template-rows: repeat(10, 1fr);
+  align-items: center;
+}
+
+.board-cols span,
+.board-rows span {
+  position: relative;
+}
+
+/* scouting reports show up as little flags on the row/column labels */
+.board-cols span[data-tag]::after,
+.board-rows span[data-tag]::after {
+  content: attr(data-tag);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.water {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  aspect-ratio: 1;
+  background:
+    repeating-linear-gradient(170deg, transparent 0 14px, rgba(255, 255, 255, 0.025) 14px 16px),
+    var(--water);
+  border: 3px solid var(--ink);
+  box-shadow:
+    0 0 0 2px var(--line),
+    var(--shadow);
+  touch-action: manipulation;
+}
+
+.placement-screen .water {
+  touch-action: none;
+}
+
+.board[data-side='blue'] .water {
+  box-shadow:
+    0 0 0 2px var(--blue-dark),
+    var(--shadow);
+}
+
+.board[data-side='red'] .water {
+  box-shadow:
+    0 0 0 2px var(--red-dark),
+    var(--shadow);
+}
+
+.row {
+  display: contents;
+}
+
+.cell {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--water-line);
+  border-bottom: 1px solid var(--water-line);
+  border-radius: 0;
+  color: inherit;
+}
+
+button.cell {
+  cursor: crosshair;
+}
+
+button.cell:disabled {
+  cursor: default;
+}
+
+button.cell:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+button.cell:focus-visible {
+  z-index: 3;
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.board.is-disabled .water {
+  filter: saturate(0.6) brightness(0.8);
+}
+
+/* shot marks: shape as well as colour, so they read without colour too */
+.cell.miss::after {
+  content: '';
+  position: absolute;
+  inset: 38%;
+  background: var(--foam);
+  box-shadow: 0 0 0 2px rgba(15, 26, 46, 0.4);
+  opacity: 0.85;
+}
+
+.cell.hit::before,
+.cell.hit::after,
+.cell.sunk::before,
+.cell.sunk::after {
+  content: '';
+  position: absolute;
+  left: 46%;
+  top: 14%;
+  width: 12%;
+  height: 72%;
+  background: var(--fire);
+  box-shadow: 0 0 0 1px var(--ink);
+  transform: rotate(45deg);
+}
+
+.cell.hit::after,
+.cell.sunk::after {
+  transform: rotate(-45deg);
+}
+
+.cell.hit {
+  background: radial-gradient(circle, rgba(240, 138, 60, 0.35), transparent 70%);
+  animation: burn calc(1.2s * var(--speed) + 0.01s) steps(2) infinite;
+}
+
+.cell.sunk {
+  background: rgba(21, 18, 35, 0.45);
+}
+
+.cell.sunk::before,
+.cell.sunk::after {
+  background: #b4552d;
+}
+
+@keyframes burn {
+  50% {
+    background: radial-gradient(circle, rgba(255, 211, 106, 0.35), transparent 70%);
+  }
+}
+
+/* previews while placing ships or aiming a special shot */
+.cell.preview {
+  background: rgba(227, 181, 79, 0.4);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+.cell.preview-bad {
+  background: rgba(198, 74, 69, 0.45);
+  box-shadow: inset 0 0 0 2px var(--red-light);
+}
+
+/* the spyglass: a slow, faint shimmer that's easy to miss for onlookers */
+.cell.spy {
+  animation: shimmer calc(3.2s * var(--speed) + 0.01s) ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  50% {
+    background: rgba(216, 232, 242, 0.09);
+  }
+}
+
+.ships-layer,
+.fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ships-layer {
+  z-index: 1;
+}
+
+.fx-layer {
+  z-index: 4;
+}
+
+.ship {
+  position: absolute;
+  padding: 1px;
+  transition: opacity 0.2s;
+}
+
+.ship.lifted {
+  opacity: 0.3;
+}
+
+.ship.sunk {
+  filter: grayscale(0.8) brightness(0.55);
+}
+
+.fx {
+  position: absolute;
+  width: 30%;
+  height: 30%;
+}
+
+.shake {
+  animation: shake 0.3s steps(3);
+}
+
+@keyframes shake {
+  33% {
+    transform: translate(-3px, 2px);
+  }
+  66% {
+    transform: translate(3px, -2px);
+  }
+}

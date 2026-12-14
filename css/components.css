@@ -1,0 +1,532 @@
+/* ---- top bar ------------------------------------------------------------ */
+
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  background: rgba(15, 26, 46, 0.88);
+  border-bottom: 2px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+
+.topbar-title {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: 40px;
+  padding: 0;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-btn[aria-pressed='false'] {
+  color: var(--muted);
+}
+
+/* ---- panels and fields -------------------------------------------------- */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field-label {
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0;
+}
+
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  background: var(--bg-raised);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.input:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+.form-error {
+  min-height: 1.2em;
+  color: var(--red-light);
+  font-size: 0.95rem;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---- buttons ------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 8px 16px;
+  font-family: var(--font-pixel);
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: var(--panel-strong);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 var(--step) 0 var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.06s,
+    box-shadow 0.06s,
+    background 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #284068;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(var(--step));
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--side);
+  border-color: var(--side-dark);
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--side);
+  filter: brightness(1.1);
+}
+
+.btn-big {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.3rem;
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 0.9rem;
+}
+
+.btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.row-actions > .btn {
+  flex: 1 1 160px;
+}
+
+/* ---- segmented control -------------------------------------------------- */
+
+.segmented {
+  display: flex;
+  padding: 3px;
+  gap: 3px;
+  background: var(--bg-raised);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.segment {
+  flex: 1;
+  min-height: 40px;
+  padding: 6px 10px;
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.segment[aria-checked='true'] {
+  background: var(--side);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 var(--side-dark);
+}
+
+/* ---- rule cards --------------------------------------------------------- */
+
+.mode-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 12px 44px;
+  background: var(--bg-raised);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.mode-card input {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--side);
+}
+
+.mode-card:has(input:checked) {
+  border-color: var(--side);
+  background: color-mix(in srgb, var(--side) 14%, var(--bg-raised));
+}
+
+.mode-card:has(input:focus-visible) {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.mode-title {
+  font-size: 1.1rem;
+}
+
+.mode-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---- portraits & dialogue ----------------------------------------------- */
+
+.portrait {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.portrait-sm {
+  width: 48px;
+  height: 48px;
+}
+
+.portrait-xl {
+  width: 128px;
+  height: 128px;
+}
+
+.dialogue {
+  --speaker: var(--blue-light);
+  --speaker-bg: var(--blue);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-left: 6px solid var(--speaker-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.dialogue[data-side='red'] {
+  --speaker: var(--red-light);
+  --speaker-bg: var(--red);
+}
+
+.dialogue-portrait {
+  padding: 3px;
+  background: color-mix(in srgb, var(--speaker-bg) 35%, var(--bg));
+  border: 3px solid var(--ink);
+  border-radius: 2px;
+}
+
+.dialogue-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.speaker {
+  font-size: 0.95rem;
+  color: var(--speaker);
+}
+
+.speech {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  min-height: 2.8em;
+}
+
+.dialogue-big .portrait {
+  width: 96px;
+  height: 96px;
+}
+
+.dialogue-big .speech {
+  font-size: 1.15rem;
+}
+
+.dialogue-click {
+  cursor: pointer;
+}
+
+/* ---- toasts ------------------------------------------------------------- */
+
+.toasts {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(92vw, 440px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 10px 16px;
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  text-align: center;
+  background: var(--panel-strong);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: toast-in calc(0.2s * var(--speed)) ease-out;
+  transition: opacity 0.35s;
+}
+
+.toast-good {
+  border-color: var(--gold);
+}
+
+.toast-bad {
+  border-color: var(--red);
+}
+
+.toast-warn {
+  border-color: var(--gold-dark);
+}
+
+.toast-out {
+  opacity: 0;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---- fleet list ---------------------------------------------------------- */
+
+.fleet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ship-item {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  text-align: left;
+  background: var(--bg-raised);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+}
+
+button.ship-item {
+  cursor: pointer;
+}
+
+button.ship-item[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 12%, var(--bg-raised));
+}
+
+.ship-item.is-placed .ship-side {
+  opacity: 0.55;
+}
+
+.ship-item.is-placed .ship-name::after {
+  content: ' ✓';
+  color: var(--gold);
+}
+
+/* fixed height so short and long ships line up; width follows the sprite */
+.ship-side {
+  justify-self: center;
+  width: auto;
+  max-width: 76px;
+  height: 40px;
+}
+
+.ship-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ship-name {
+  font-family: var(--font-pixel);
+  font-size: 1.02rem;
+}
+
+.ship-type {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.ship-gloss {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.ship-size {
+  display: flex;
+  gap: 2px;
+}
+
+.ship-size i {
+  width: 8px;
+  height: 8px;
+  background: var(--side-light);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.fleet-list[data-side='blue'] .ship-size i {
+  background: var(--blue-light);
+}
+
+.fleet-list[data-side='red'] .ship-size i {
+  background: var(--red-light);
+}
+
+.fleet-list.compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 4px;
+}
+
+.fleet-list.compact .ship-item {
+  grid-template-columns: 48px 1fr auto;
+  gap: 6px;
+  padding: 3px 6px;
+  border-width: 2px;
+}
+
+.fleet-list.compact .ship-side {
+  max-width: 48px;
+  height: 26px;
+}
+
+.fleet-list.compact .ship-name {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fleet-list.compact .ship-size i {
+  width: 5px;
+  height: 5px;
+}
+
+.ship-item.is-sunk {
+  opacity: 0.5;
+}
+
+.ship-item.is-sunk .ship-side {
+  filter: grayscale(1) brightness(0.7);
+}
+
+.ship-item.is-sunk .ship-name {
+  text-decoration: line-through;
+}

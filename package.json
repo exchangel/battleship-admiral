@@ -1,0 +1,15 @@
+{
+  "name": "battleship-admiral",
+  "version": "1.0.0",
+  "description": "Battleship in the Mediterranean of 1538: Barbaros Hayreddin against Andrea Doria.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

@@ -25,11 +25,12 @@ const MAX_BOARD = 560;
 /**
  * Keeps each chart square and as big as its panel allows, leaving room for
  * the fleet chips under it. Re-measured whenever a panel changes size
- * (rotation, the browser toolbar, switching tabs on a phone).
+ * (rotation, the browser toolbar, switching tabs on a phone). The stack is
+ * laid out outside the flow, so the panel never grows with the chart.
  */
 function fitBoards(wraps) {
   const fit = (wrap) => {
-    const stack = wrap.firstElementChild;
+    const stack = wrap.querySelector('.board-stack');
     const chips = stack.lastElementChild;
     const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
     const room = Math.min(wrap.clientWidth, wrap.clientHeight - chips.offsetHeight - gap, MAX_BOARD);
@@ -40,7 +41,7 @@ function fitBoards(wraps) {
   const observer = new ResizeObserver((entries) => entries.forEach((entry) => fit(entry.target.closest('.board-wrap'))));
   wraps.forEach((wrap) => {
     observer.observe(wrap);
-    observer.observe(wrap.firstElementChild.lastElementChild);
+    observer.observe(wrap.querySelector('.board-stack').lastElementChild);
   });
   return () => observer.disconnect();
 }
@@ -107,7 +108,7 @@ export default function battleScreen(root, app) {
         h('h2', { class: 'panel-title' }, t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`)),
         h('p', { class: 'panel-sub' }, `${t(`sides.${side}.fleet`)} · ${match.nameOf(side)}`, badgeFor(match.players[side])),
       ),
-      h('div', { class: 'board-wrap' }, h('div', { class: 'board-stack' }, board.el, fleet.el)),
+      h('div', { class: 'board-wrap' }, h('div', { class: 'board-center' }, h('div', { class: 'board-stack' }, board.el, fleet.el))),
     );
 
   const tabs = ['own', 'enemy'].map((which) =>

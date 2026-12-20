@@ -214,6 +214,7 @@ html[data-screen='battle'] body {
 html[data-screen='battle'] .app {
   display: flex;
   flex-direction: column;
+  height: 100vh;
   height: 100dvh;
   padding-bottom: max(8px, env(safe-area-inset-bottom));
 }
@@ -265,16 +266,17 @@ html[data-screen='battle'] .app {
   }
 }
 
+/* a flex row, not a grid: Safari on the iPad let grid rows grow with the
+   chart inside, and the chart was then measured bigger than the screen */
 .battle-layout {
   flex: 1;
   min-height: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: minmax(0, 1fr);
+  display: flex;
   gap: 20px;
 }
 
 .battle-panel {
+  flex: 1 1 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -287,12 +289,18 @@ html[data-screen='battle'] .app {
    The size is measured in battle.js: container units went stale in some
    Safari versions when the toolbar came and went. */
 .board-wrap {
+  position: relative;
   flex: 1;
   min-height: 0;
+  overflow: hidden;
+}
+
+.board-center {
+  position: absolute;
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
 }
 
 .board-stack {
@@ -433,10 +441,6 @@ html[data-screen='battle'] .app {
     gap: 6px;
   }
 
-  .battle-layout {
-    grid-template-columns: 1fr;
-  }
-
   .battle-layout[data-view='enemy'] .battle-own,
   .battle-layout[data-view='own'] .battle-enemy {
     display: none;
@@ -484,7 +488,6 @@ html[data-screen='battle'] .app {
     grid-column: 2;
     grid-row: 1 / -1;
     align-self: stretch;
-    grid-template-columns: 1fr;
   }
 
   .battle-layout[data-view='enemy'] .battle-own,

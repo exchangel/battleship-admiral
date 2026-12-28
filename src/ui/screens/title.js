@@ -84,6 +84,12 @@ export default function titleScreen(root, app, { room } = {}) {
       ),
       h('p', { class: 'tagline' }, t('app.tagline')),
       form,
+      h(
+        'footer',
+        { class: 'made', lang: 'en' },
+        'made by levent berk in dresden · ',
+        h('a', { href: 'https://github.com/exchangel/battleship-admiral' }, 'code'),
+      ),
     ),
   );
   app.setSide(null);

@@ -8,6 +8,7 @@ import {
   isDefeated,
   randomFleet,
   shipCells,
+  turnShip,
 } from '../src/core/board.js';
 import { createRng } from '../src/core/random.js';
 import { FLEET } from '../src/core/rules.js';
@@ -76,4 +77,11 @@ test('fleet definition adds up to the classic 17 cells', () => {
     FLEET.reduce((sum, s) => sum + s.size, 0),
     17,
   );
+});
+
+test('a ship at the edge can still be turned', () => {
+  const turned = turnShip({ id: 'heavy', size: 4, x: 2, y: 9, dir: 'h' });
+  assert.deepEqual(turned, { id: 'heavy', size: 4, x: 2, y: 6, dir: 'v' });
+  assert.equal(turnShip({ id: 'heavy', size: 4, x: 9, y: 1, dir: 'v' }).x, 6);
+  assert.ok(canPlace([], turned));
 });

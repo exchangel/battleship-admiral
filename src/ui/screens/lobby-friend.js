@@ -1,4 +1,4 @@
-// Playing a friend online: create a room and share its code, or join one.
+// playing a friend online: create a room and share its code, or join one.
 import { t } from '../../i18n/i18n.js';
 import { createLink, isValidCode, normalizeCode, randomCode, CODE_LENGTH } from '../../net/link.js';
 import { OnlineSession } from '../../net/session.js';
@@ -95,7 +95,8 @@ export function createFriendPanel(app, params = {}) {
         onClick: async () => {
           const url = shareUrl(code);
           try {
-            if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: t('app.title'), url });
+            if (navigator.share && matchMedia('(pointer: coarse)').matches)
+              await navigator.share({ title: t('app.title'), url });
             else await navigator.clipboard.writeText(url);
             app.toast(t('lobby.copied'), { duration: 1500 });
           } catch {

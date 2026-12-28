@@ -1,8 +1,8 @@
-// An online session between two players over one link. It outlives single
+// an online session between two players over one link. it outlives single
 // matches: after a rematch the same session starts the next round.
 //
-// The host draws the sides and the first shot and announces each round with
-// START. Both browsers then run the same game with the same moves, so either
+// the host draws the sides and the first shot and announces each round with
+// START. both browsers then run the same game with the same moves, so either
 // one can fill the other in after a reconnect (SYNC; the longer history wins).
 import { Msg, message, parse } from './protocol.js';
 
@@ -81,7 +81,7 @@ export class OnlineSession {
     for (const check of [...this.waiters]) check();
   }
 
-  /** Resolves with the first non-null value of `read()`, checked on every message. */
+  /** resolves with the first non-null value of `read()`, checked on every message. */
   waitFor(read) {
     return new Promise((resolve) => {
       const check = () => {
@@ -95,7 +95,7 @@ export class OnlineSession {
     });
   }
 
-  /** Host only: announce a round whose lots have been drawn. */
+  /** host only: announce a round whose lots have been drawn. */
   startRound({ special, hostSide, firstTurn, seed }) {
     const start = { round: this.round + 1, hostSide, firstTurn, special, seed };
     this.send(Msg.START, start);
@@ -119,7 +119,7 @@ export class OnlineSession {
     if (this.wantsRematch.me && this.wantsRematch.them) this.emit('rematch-ready');
   }
 
-  /** Our view of the other player for the current round, in the Match opponent shape. */
+  /** our view of the other player for the current round, in the match opponent shape. */
   opponent() {
     const round = this.round;
     let read = 0;
@@ -135,7 +135,7 @@ export class OnlineSession {
         }),
       sendFleet: (ships) => this.send(Msg.FLEET, { round, ships }),
       sendAction: (action) => this.send(Msg.ACTION, { round, action }),
-      /** Skip actions that a sync already folded into the game. */
+      /** skip actions that a sync already folded into the game. */
       skip: (count) => {
         read = Math.max(read, count);
       },

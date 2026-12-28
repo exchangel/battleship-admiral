@@ -16,7 +16,7 @@ function newGame(seed) {
   return game;
 }
 
-// Blue sinks red's ships one by one; red only ever fires at the same corner.
+// blue sinks red's ships one by one; red only ever fires at the same corner.
 function playOut(game, onOutcome) {
   const targets = game.boards.red.ships.flatMap(shipCells);
   let redShot = 0;

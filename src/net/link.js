@@ -1,14 +1,14 @@
-// A connection to the other player over WebRTC (PeerJS). PeerJS's free cloud
+// a connection to the other player over WebRTC (PeerJS). PeerJS's free cloud
 // server only introduces the two browsers; game data then goes directly
 // between them.
 //
-// A link emits:
+// a link emits:
 //   'message' (data)   anything received
 //   'status'  (state)  'waiting' | 'open' | 'lost' | 'failed' | 'closed'
-// Messages sent while the connection is down are kept and sent on reconnect.
+// messages sent while the connection is down are kept and sent on reconnect.
 
 const ID_PREFIX = 'admiral-preveza-';
-const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I mix-ups
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/i mix-ups
 const RETRY_MS = 2500;
 const MAX_RETRIES = 24;
 
@@ -28,7 +28,7 @@ export const isValidCode = (code) => normalizeCode(code).length === CODE_LENGTH;
 
 let peerLib = null;
 function loadPeerJs() {
-  // Only fetched when someone actually plays online.
+  // only fetched when someone actually plays online.
   peerLib ??= new Promise((resolve, reject) => {
     if (window.Peer) return resolve(window.Peer);
     const script = document.createElement('script');
@@ -119,7 +119,7 @@ export function createLink(role, code) {
       if (role === 'guest') connect();
     });
     peer.on('connection', (incoming) => {
-      // Host: a guest (re)joining. A newer connection replaces an older one.
+      // host: a guest (re)joining. a newer connection replaces an older one.
       if (role === 'host') attach(incoming);
     });
     peer.on('disconnected', () => {
@@ -128,7 +128,7 @@ export function createLink(role, code) {
     peer.on('error', (err) => {
       if (closed) return;
       if (err.type === 'unavailable-id') {
-        // Host reloaded and the old id is still registered: wait and try again.
+        // host reloaded and the old id is still registered: wait and try again.
         peer.destroy();
         scheduleRetry(start);
       } else if (err.type === 'peer-unavailable') {

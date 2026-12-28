@@ -1,5 +1,5 @@
-// Minimal i18n: nested plain objects, dot-path keys and {placeholders}.
-// Kept free of DOM access so it can be tested in Node.
+// minimal i18n: nested plain objects, dot-path keys and {placeholders}.
+// kept free of DOM access so it can be tested in node.
 import tr from './tr.js';
 import en from './en.js';
 import de from './de.js';
@@ -22,7 +22,7 @@ export function setLanguage(code) {
 
 export const getLanguage = () => current;
 
-/** Picks the first supported language from the browser's preference list. */
+/** picks the first supported language from the browser's preference list. */
 export function detectLanguage(preferred = []) {
   for (const tag of preferred) {
     const code = String(tag).slice(0, 2).toLowerCase();
@@ -39,7 +39,7 @@ export function format(text, params = {}) {
   return text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match));
 }
 
-/** Raw value at `key` (string, array or object), falling back to English. */
+/** raw value at `key` (string, array or object), falling back to english. */
 export function raw(key) {
   const value = lookup(LOCALES[current], key);
   return value === undefined ? lookup(LOCALES[FALLBACK], key) : value;
@@ -51,5 +51,5 @@ export function t(key, params) {
   return format(value, params);
 }
 
-/** Language-aware upper case; Turkish needs 'i' -> 'İ'. */
+/** language-aware upper case; turkish needs 'i' -> 'İ'. */
 export const upper = (text) => text.toLocaleUpperCase(current);

@@ -1,4 +1,4 @@
-// Creates matches and walks them through the screens:
+// creates matches and walks them through the screens:
 // draw -> intro -> placement -> battle -> outro.
 import { Match } from '../match/match.js';
 import { createBotOpponent } from '../opponents/bot.js';
@@ -21,7 +21,7 @@ const screenFor = (match) => {
   return 'placement';
 };
 
-/** Sides and the first shot are drawn by lot for every match. */
+/** sides and the first shot are drawn by lot for every match. */
 export const drawLots = (special) => ({
   special,
   hostSide: defaultRng.pick(SIDES),
@@ -124,7 +124,7 @@ async function buildOnlineMatch(app, session, { mySide, hostSide, game, special,
   return match;
 }
 
-/** Wires a connected session into the app; it stays around across rematches. */
+/** wires a connected session into the app; it stays around across rematches. */
 export function attachOnline(app, session, { resume = null } = {}) {
   if (app.online && app.online !== session) app.online.close();
   app.online = session;
@@ -142,7 +142,7 @@ export function attachOnline(app, session, { resume = null } = {}) {
     } else if (status === 'open') {
       if (lost) app.toast(t('net.back'), { tone: 'good' });
       lost = false;
-      // Both sides share their state; whoever is behind catches up.
+      // both sides share their state; whoever is behind catches up.
       if (app.match?.mode === 'online') session.sendSync(app.match.game, app.match.hostSide);
     } else if (status === 'failed') {
       app.toast(t('lobby.failed'), { tone: 'bad', duration: 5000 });
@@ -171,7 +171,9 @@ export function attachOnline(app, session, { resume = null } = {}) {
     app.go(screenFor(match));
   });
 
-  session.on('rematch-wanted', () => app.toast(t('outro.rematchOffered', { name: session.theirName }), { duration: 4000 }));
+  session.on('rematch-wanted', () =>
+    app.toast(t('outro.rematchOffered', { name: session.theirName }), { duration: 4000 }),
+  );
   session.on('rematch-ready', () => {
     if (session.role === 'host') session.startRound(drawLots(app.match?.game.special ?? Boolean(app.settings.special)));
   });
@@ -183,8 +185,8 @@ export function attachOnline(app, session, { resume = null } = {}) {
 
   if (resume) {
     session.round = resume.round;
-    buildOnlineMatch(app, session, { mySide: resume.mySide, hostSide: resume.hostSide, game: resume.game }).then((match) =>
-      app.go(screenFor(match)),
+    buildOnlineMatch(app, session, { mySide: resume.mySide, hostSide: resume.hostSide, game: resume.game }).then(
+      (match) => app.go(screenFor(match)),
     );
   }
 }

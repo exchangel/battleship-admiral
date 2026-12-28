@@ -1,4 +1,4 @@
-// End of the battle: each player sees their own side's victory or defeat,
+// end of the battle: each player sees their own side's victory or defeat,
 // hears both commanders, and can ask for a rematch.
 import { t } from '../../i18n/i18n.js';
 import { ending } from '../../story/commentary.js';

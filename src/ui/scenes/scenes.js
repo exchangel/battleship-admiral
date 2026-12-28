@@ -1,5 +1,5 @@
-// The cut scenes: drawing lots, the opening stand-off and four endings
-// (an Ottoman and a Habsburg victory and defeat each have their own).
+// the cut scenes: drawing lots, the opening stand-off and four endings
+// (an ottoman and a habsburg victory and defeat each have their own).
 import { C } from '../../art/palette.js';
 import { FLEET } from '../../core/rules.js';
 import {
@@ -53,7 +53,7 @@ function rowboat(ctx, x, y, t, crewColor) {
   rect(ctx, x + 7 + stroke, y + 2, 1, 2, C.woodLight);
 }
 
-/** The flag spins on a rock and lands on the side drawn for the player. */
+/** the flag spins on a rock and lands on the side drawn for the player. */
 export function drawLotsScene(result, sfx) {
   const spin = 2.4;
   const finalAngle = 6 * Math.PI * 2 + (result === 'blue' ? 0 : Math.PI);
@@ -76,7 +76,7 @@ export function drawLotsScene(result, sfx) {
   };
 }
 
-/** Both flagships face each other while the commanders trade insults. */
+/** both flagships face each other while the commanders trade insults. */
 export function standoffScene(left = 'blue') {
   const near = sprite(left, 'flagship');
   const far = sprite(left === 'blue' ? 'red' : 'blue', 'flagship');
@@ -91,7 +91,7 @@ export function standoffScene(left = 'blue') {
 }
 
 const ENDINGS = {
-  // Banner up the mast, a three-gun salute, and Doria's galleon goes down behind.
+  // banner up the mast, a three-gun salute, and doria's galleon goes down behind.
   blueWins(sfx) {
     const hero = sprite('blue', 'flagship');
     const wreck = sprite('red', 'flagship');
@@ -114,7 +114,7 @@ const ENDINGS = {
     };
   },
 
-  // The bastarda tips over and sinks; Barbaros rows away to fight another day.
+  // the bastarda tips over and sinks; barbaros rows away to fight another day.
   blueLoses(sfx) {
     const hero = sprite('blue', 'flagship');
     const enemy = sprite('red', 'flagship');
@@ -136,7 +136,7 @@ const ENDINGS = {
     };
   },
 
-  // The cross of Burgundy goes up, the crew throws their hats in the air.
+  // the cross of burgundy goes up, the crew throws their hats in the air.
   redWins(sfx) {
     const hero = sprite('red', 'flagship');
     const wreck = sprite('blue', 'galley');
@@ -165,7 +165,7 @@ const ENDINGS = {
     };
   },
 
-  // Preveza all over again: Doria's galley rows for its life, Ottoman galleys in pursuit.
+  // preveza all over again: doria's galley rows for its life, ottoman galleys in pursuit.
   redLoses(sfx) {
     const doria = sprite('red', 'heavy');
     const chaser = sprite('blue', 'galley');
@@ -197,7 +197,7 @@ const ENDINGS = {
   },
 };
 
-/** Each player sees the ending of their own side: its victory or its defeat. */
+/** each player sees the ending of their own side: its victory or its defeat. */
 export function endingScene(winner, viewer, sfx) {
   if (viewer === winner) return winner === 'blue' ? ENDINGS.blueWins(sfx) : ENDINGS.redWins(sfx);
   return viewer === 'blue' ? ENDINGS.blueLoses(sfx) : ENDINGS.redLoses(sfx);

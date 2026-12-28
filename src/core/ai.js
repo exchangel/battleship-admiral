@@ -1,4 +1,4 @@
-// The bot only ever sees what a human player would see: the target view
+// the bot only ever sees what a human player would see: the target view
 // ('unknown' | 'miss' | 'hit' | 'sunk' per cell), the sizes still afloat,
 // its own scouting reports and the abilities it has left.
 //
@@ -50,7 +50,7 @@ function pickShot(k, difficulty, rng) {
 }
 
 /**
- * Unknown cells next to unfinished hits. When two hits line up, only the
+ * unknown cells next to unfinished hits. when two hits line up, only the
  * ends of that line are returned - that's where the rest of the ship is.
  */
 export function followUpCells(view) {
@@ -85,8 +85,8 @@ export function followUpCells(view) {
 }
 
 /**
- * Scores each unknown cell by how many possible ship placements cover it.
- * With unfinished hits around, only placements that explain those hits count.
+ * scores each unknown cell by how many possible ship placements cover it.
+ * with unfinished hits around, only placements that explain those hits count.
  */
 export function densityMap({ view, remaining, intel = [] }) {
   const blocked = view.map((c) => c === 'miss' || c === 'sunk');
@@ -125,7 +125,7 @@ export function densityMap({ view, remaining, intel = [] }) {
     if (target.some((s) => s > 0)) return target;
   }
   const hunt = tally(false);
-  // Fall back to "any unknown cell" if the knowledge is contradictory.
+  // fall back to "any unknown cell" if the knowledge is contradictory.
   return hunt.some((s) => s > 0) ? hunt : view.map((c) => (c === 'unknown' ? 1 : 0));
 }
 

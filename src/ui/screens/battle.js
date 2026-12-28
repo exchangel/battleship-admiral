@@ -1,5 +1,5 @@
-// The battle: our waters to watch, enemy waters to shoot at, and the two
-// commanders in a strip above them, ours on the left, trading lines. On
+// the battle: our waters to watch, enemy waters to shoot at, and the two
+// commanders in a strip above them, ours on the left, trading lines. on
 // phones only one chart is shown at a time and the view follows whoever's
 // turn it is.
 import { ABILITY_IDS, abilityCells } from '../../core/abilities.js';
@@ -23,9 +23,9 @@ const IMPACT_DELAY = 260;
 const MAX_BOARD = 560;
 
 /**
- * Keeps each chart square and as big as its panel allows, leaving room for
- * the fleet chips under it. Re-measured whenever a panel changes size
- * (rotation, the browser toolbar, switching tabs on a phone). The stack is
+ * keeps each chart square and as big as its panel allows, leaving room for
+ * the fleet chips under it. re-measured whenever a panel changes size
+ * (rotation, the browser toolbar, switching tabs on a phone). the stack is
  * laid out outside the flow, so the panel never grows with the chart.
  */
 function fitBoards(wraps) {
@@ -38,7 +38,9 @@ function fitBoards(wraps) {
   };
   if (!window.ResizeObserver) return () => {};
   // the chips are watched too: their height can change with the chart's width
-  const observer = new ResizeObserver((entries) => entries.forEach((entry) => fit(entry.target.closest('.board-wrap'))));
+  const observer = new ResizeObserver((entries) =>
+    entries.forEach((entry) => fit(entry.target.closest('.board-wrap'))),
+  );
   wraps.forEach((wrap) => {
     observer.observe(wrap);
     observer.observe(wrap.querySelector('.board-stack').lastElementChild);
@@ -64,6 +66,7 @@ export default function battleScreen(root, app) {
   let ability = null;
   let view = 'enemy';
   let ended = false;
+  let gone = false;
   let moveCount = 0;
   const cleanups = [];
 
@@ -87,28 +90,56 @@ export default function battleScreen(root, app) {
     {
       class: 'btn btn-ghost btn-small leave',
       type: 'button',
-      onClick: () => ask(t('battle.leaveConfirm'), { yes: t('common.yes'), no: t('common.no') }).then((sure) => sure && leaveMatch(app)),
+      onClick: () =>
+        ask(t('battle.leaveConfirm'), { yes: t('common.yes'), no: t('common.no') }).then(
+          (sure) => sure && leaveMatch(app),
+        ),
     },
     t('battle.leave'),
   );
   const abilityHint = h('p', { class: 'ability-hint', 'aria-live': 'polite' });
   const abilityButtons = new Map();
-  const dirButton = h('button', { class: 'btn btn-small', type: 'button', hidden: true, onClick: turnAbility }, t('battle.turnDir'));
-  const cancelButton = h('button', { class: 'btn btn-small btn-ghost', type: 'button', hidden: true, onClick: () => pickAbility(null) }, t('battle.cancel'));
+  const dirButton = h(
+    'button',
+    { class: 'btn btn-small', type: 'button', hidden: true, onClick: turnAbility },
+    t('battle.turnDir'),
+  );
+  const cancelButton = h(
+    'button',
+    { class: 'btn btn-small btn-ghost', type: 'button', hidden: true, onClick: () => pickAbility(null) },
+    t('battle.cancel'),
+  );
 
-  cleanups.push(() => rivals.dispose(), () => bigAlarm.dispose());
+  cleanups.push(() => (gone = true));
+  cleanups.push(
+    () => rivals.dispose(),
+    () => bigAlarm.dispose(),
+  );
 
   const panel = (which, board, fleet, side) =>
     h(
       'section',
-      { class: `battle-panel battle-${which}`, dataset: { side }, 'aria-label': t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`) },
+      {
+        class: `battle-panel battle-${which}`,
+        dataset: { side },
+        'aria-label': t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`),
+      },
       h(
         'header',
         { class: 'panel-head' },
         h('h2', { class: 'panel-title' }, t(`battle.${which === 'enemy' ? 'enemyWaters' : 'ourWaters'}`)),
-        h('p', { class: 'panel-sub' }, `${t(`sides.${side}.fleet`)} · ${match.nameOf(side)}`, badgeFor(match.players[side])),
+        h(
+          'p',
+          { class: 'panel-sub' },
+          `${t(`sides.${side}.fleet`)} · ${match.nameOf(side)}`,
+          badgeFor(match.players[side]),
+        ),
       ),
-      h('div', { class: 'board-wrap' }, h('div', { class: 'board-center' }, h('div', { class: 'board-stack' }, board.el, fleet.el))),
+      h(
+        'div',
+        { class: 'board-wrap' },
+        h('div', { class: 'board-center' }, h('div', { class: 'board-stack' }, board.el, fleet.el)),
+      ),
     );
 
   const tabs = ['own', 'enemy'].map((which) =>
@@ -137,7 +168,13 @@ export default function battleScreen(root, app) {
           ABILITY_IDS.map((id) => {
             const button = h(
               'button',
-              { class: 'btn btn-ability', type: 'button', 'aria-pressed': 'false', title: t(`abilities.${me}.${id}.desc`), onClick: () => pickAbility(id) },
+              {
+                class: 'btn btn-ability',
+                type: 'button',
+                'aria-pressed': 'false',
+                title: t(`abilities.${me}.${id}.desc`),
+                onClick: () => pickAbility(id),
+              },
               h('span', { class: 'pixel' }, t(`abilities.${me}.${id}.name`)),
               h('small', null, t(`abilities.${me}.${id}.desc`)),
             );
@@ -186,14 +223,30 @@ export default function battleScreen(root, app) {
   const marksFor = (attacker) => targetView(game, attacker).map((c) => (c === 'unknown' ? null : c));
 
   function render() {
-    const enemyShips = game.boards[foe].ships.filter((s) => isSunk(game.boards[foe], s)).map((s) => ({ ...s, sunk: true }));
+    const enemyShips = game.boards[foe].ships
+      .filter((s) => isSunk(game.boards[foe], s))
+      .map((s) => ({ ...s, sunk: true }));
     const ownShips = game.boards[me].ships.map((s) => ({ ...s, sunk: isSunk(game.boards[me], s) }));
     const myTurn = match.isMyTurn && !ended;
 
     enemyBoard.render({ marks: marksFor(me), ships: enemyShips, spy: powers.spyCells(), disabled: !myTurn });
     ownBoard.render({ marks: marksFor(foe), ships: ownShips, own: true });
-    enemyFleet.update({ sunk: new Set(match.fleet(foe).filter((s) => s.sunk).map((s) => s.id)) });
-    ownFleet.update({ sunk: new Set(match.fleet(me).filter((s) => s.sunk).map((s) => s.id)) });
+    enemyFleet.update({
+      sunk: new Set(
+        match
+          .fleet(foe)
+          .filter((s) => s.sunk)
+          .map((s) => s.id),
+      ),
+    });
+    ownFleet.update({
+      sunk: new Set(
+        match
+          .fleet(me)
+          .filter((s) => s.sunk)
+          .map((s) => s.id),
+      ),
+    });
 
     banner.hidden = ended;
     banner.dataset.turn = myTurn ? 'me' : 'foe';
@@ -208,7 +261,9 @@ export default function battleScreen(root, app) {
     if (abilityBar) {
       dirButton.hidden = !ability || ability.id === 'barrage';
       cancelButton.hidden = !ability;
-      abilityHint.textContent = ability ? t('battle.pickTarget', { ability: t(`abilities.${me}.${ability.id}.name`) }) : '';
+      abilityHint.textContent = ability
+        ? t('battle.pickTarget', { ability: t(`abilities.${me}.${ability.id}.name`) })
+        : '';
     }
   }
 
@@ -219,23 +274,29 @@ export default function battleScreen(root, app) {
     const target = attackerIsMe ? enemyBoard : ownBoard;
     const defender = attackerIsMe ? foe : me;
 
-    // One shot, one sound: a mortar landing on nine cells still makes one thud.
+    // one shot, one sound: a mortar landing on nine cells still makes one thud.
     if (outcome.shots.length) {
       const worst = outcome.sunk.length ? 'sink' : outcome.shots.some((s) => s.result === 'hit') ? 'hit' : 'splash';
       app.sfx.play('cannon');
       setTimeout(() => app.sfx.play(worst), IMPACT_DELAY);
     }
     outcome.shots.forEach((shot, i) => {
-      setTimeout(() => target.effect(shot.x, shot.y, shot.result === 'miss' ? 'splash' : shot.result), IMPACT_DELAY + i * SHOT_STAGGER);
+      setTimeout(
+        () => target.effect(shot.x, shot.y, shot.result === 'miss' ? 'splash' : shot.result),
+        IMPACT_DELAY + i * SHOT_STAGGER,
+      );
     });
-    // Losing the flagship, or all ships but one, stops the show for a moment;
+    // losing the flagship, or all ships but one, stops the show for a moment;
     // the sinking tune and the banter wait until the alarm has had its say.
     const mine = ++moveCount;
     const cry = alarm(game, outcome);
     const alarmDone = cry ? wait(IMPACT_DELAY + 150).then(() => bigAlarm.show(cry)) : null;
     // the side that sank the ship gets its own little tune
     if (outcome.sunk.length && !outcome.winner) {
-      setTimeout(() => app.sfx.play(outcome.side === 'blue' ? 'ottomanSink' : 'habsburgSink'), IMPACT_DELAY + (cry ? 1700 : 250));
+      setTimeout(
+        () => app.sfx.play(outcome.side === 'blue' ? 'ottomanSink' : 'habsburgSink'),
+        IMPACT_DELAY + (cry ? 1700 : 250),
+      );
     }
 
     for (const id of outcome.sunk) {
@@ -244,7 +305,9 @@ export default function battleScreen(root, app) {
 
     if (outcome.intel) {
       const { dir, index, count } = outcome.intel;
-      const line = t(dir === 'h' ? 'battle.row' : 'battle.col', { n: dir === 'h' ? index + 1 : coordName(index, 0)[0] });
+      const line = t(dir === 'h' ? 'battle.row' : 'battle.col', {
+        n: dir === 'h' ? index + 1 : coordName(index, 0)[0],
+      });
       app.sfx.play('scout');
       if (attackerIsMe) {
         enemyBoard.tagLine(dir, index, String(count));
@@ -262,13 +325,13 @@ export default function battleScreen(root, app) {
       ended = true;
       render();
       await wait(1800);
-      app.go('outro');
+      if (!gone) app.go('outro');
       return;
     }
 
     if (!outcome.keepsTurn) {
       await wait(attackerIsMe ? 900 : 700);
-      if (ended) return;
+      if (ended || gone) return;
       setView(match.isMyTurn ? 'enemy' : 'own');
       if (match.isMyTurn) {
         app.sfx.play('turn');

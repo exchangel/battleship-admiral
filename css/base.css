@@ -1,9 +1,3 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 html,
 body {
   margin: 0;
@@ -23,21 +17,10 @@ body::before {
 
 body {
   min-height: 100dvh;
-  background:
-    radial-gradient(ellipse at 50% -20%, var(--glow), transparent 60%),
-    var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.45;
-  -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
-h1,
-h2,
-h3,
 .pixel {
   font-family: var(--font-pixel);
   font-weight: 700;
@@ -46,13 +29,16 @@ h3,
   margin: 0;
 }
 
+/* screens move the focus to their heading for screen readers */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 p {
   margin: 0;
 }
 
-button,
-input,
-select {
+button {
   font: inherit;
   color: inherit;
 }
@@ -63,29 +49,15 @@ canvas.sprite,
   image-rendering: crisp-edges;
 }
 
-:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
-}
-
 [hidden] {
   display: none !important;
-}
-
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 .app {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 56px max(12px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+  padding: calc(var(--top) + 12px) max(12px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
     max(12px, env(safe-area-inset-left));
 }
 

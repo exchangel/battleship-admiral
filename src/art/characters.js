@@ -1,6 +1,6 @@
-// 48x48 portraits: the two commanders and a sailor from each side. They are
+// 48x48 portraits: the two commanders and a sailor from each side. they are
 // drawn as caricatures on purpose (huge turban, huge beard, hooked nose) so the
-// four faces read apart at a glance. Each one has a mouth (open/closed) and
+// four faces read apart at a glance. each one has a mouth (open/closed) and
 // eyes (open/blink), so talking needs only four cached frames per face.
 import { createPixmap } from './pixmap.js';
 import { C } from './palette.js';
@@ -124,7 +124,7 @@ function barbaros(p, f) {
 }
 
 function doria(p, f) {
-  // red velvet doublet and the chain of the Golden Fleece
+  // red velvet doublet and the chain of the golden fleece
   p.ellipse(24, 56, 22, 14, C.red);
   p.ellipse(24, 58, 14, 11, C.redDark);
   for (let x = 13; x <= 35; x += 2) p.set(x, 43 + Math.round(Math.abs(x - 24) / -3) + 4, C.gold);
@@ -153,7 +153,9 @@ function doria(p, f) {
     ],
     C.beardWhite,
   );
-  p.line(21, 34, 22, 45, C.beardWhiteShade).line(24, 34, 24, 43, C.beardWhiteShade).line(27, 34, 26, 45, C.beardWhiteShade);
+  p.line(21, 34, 22, 45, C.beardWhiteShade)
+    .line(24, 34, 24, 43, C.beardWhiteShade)
+    .line(27, 34, 26, 45, C.beardWhiteShade);
 
   // thin, sneering mouth
   if (f.mouthOpen) {
@@ -218,7 +220,7 @@ function doria(p, f) {
     C.beardWhite,
   );
 
-  // tall Genoese cap, slumped to one side
+  // tall genoese cap, slumped to one side
   p.poly(
     [
       [14, 13],
@@ -434,8 +436,6 @@ const PAINTERS = {
   blueCrew: levend,
   redCrew: soldado,
 };
-
-export const PORTRAITS = Object.freeze(Object.keys(PAINTERS));
 
 /** @param {'blue'|'red'|'blueCrew'|'redCrew'} who */
 export function drawPortrait(who, { mouthOpen = false, blink = false } = {}) {

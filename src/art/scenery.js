@@ -1,5 +1,5 @@
-// Drawing helpers for the low-res cut scenes (192x108, scaled up by CSS).
-// Everything snaps to whole pixels to keep the 8-bit look.
+// drawing helpers for the low-res cut scenes (192x108, scaled up by CSS).
+// everything snaps to whole pixels to keep the 8-bit look.
 import { C, SIDE_COLORS } from './palette.js';
 import { drawShipSide, SIDE_VIEW_WATERLINE as WATERLINE_IN_SPRITE } from './ships.js';
 import { toCanvas } from './pixmap.js';
@@ -21,7 +21,7 @@ export function disc(ctx, cx, cy, r, color) {
   }
 }
 
-/** Sky in flat bands with a dithered seam between them. */
+/** sky in flat bands with a dithered seam between them. */
 export function sky(ctx, { top = C.sky, bottom = C.skyLight, horizon = HORIZON } = {}) {
   const half = Math.round(horizon / 2);
   rect(ctx, 0, 0, STAGE_W, half, top);
@@ -41,7 +41,7 @@ export function cloud(ctx, x, y, color = C.white) {
   rect(ctx, x - 3, y + 1, 20, 4, color);
 }
 
-/** Sea with drifting wave crests; t in seconds. */
+/** sea with drifting wave crests; t in seconds. */
 export function sea(ctx, t, { horizon = HORIZON } = {}) {
   rect(ctx, 0, horizon, STAGE_W, STAGE_H - horizon, C.sea);
   rect(ctx, 0, horizon + 26, STAGE_W, STAGE_H, C.seaDeep);
@@ -65,7 +65,7 @@ export function shipSprite(side, slot, size) {
 }
 
 /**
- * Draws a ship whose waterline sits at `waterY`. `sink` (0..1) lowers and tilts
+ * draws a ship whose waterline sits at `waterY`. `sink` (0..1) lowers and tilts
  * it below the surface; anything under the water is clipped away.
  */
 export function ship(ctx, sprite, x, waterY, { flip = false, sink = 0, bob = 0 } = {}) {
@@ -89,7 +89,7 @@ export function smoke(ctx, x, y, age) {
   disc(ctx, x + age * 6, y - age * 8, r, age < 0.15 ? C.fireLight : age < 0.5 ? C.smoke : C.smokeDark);
 }
 
-/** A waving flag on a pole. `face` is 'blue' (Ottoman) or 'red' (Burgundy cross). */
+/** a waving flag on a pole. `face` is 'blue' (ottoman) or 'red' (burgundy cross). */
 export function flag(ctx, face, x, y, w, h, t) {
   for (let i = 0; i < w; i++) {
     const wave = Math.round(Math.sin(t * 6 + i * 0.5) * 1.2);
@@ -110,12 +110,14 @@ function flagPixel(face, i, j, w, h) {
     const inInner = (i - cx - r * 0.45) ** 2 + (j - cy) ** 2 <= (r * 0.8) ** 2;
     return inOuter && !inInner ? C.white : SIDE_COLORS.blue.main;
   }
-  // Cross of Burgundy: two ragged red diagonals on white
+  // cross of burgundy: two ragged red diagonals on white
   const u = i / (w - 1);
   const v = j / (h - 1);
   const onDiagonal = Math.abs(u - v) < 0.12 || Math.abs(u + v - 1) < 0.12;
   const knot = (i + j) % 5 === 0;
-  return onDiagonal || (knot && (Math.abs(u - v) < 0.18 || Math.abs(u + v - 1) < 0.18)) ? SIDE_COLORS.red.main : C.white;
+  return onDiagonal || (knot && (Math.abs(u - v) < 0.18 || Math.abs(u + v - 1) < 0.18))
+    ? SIDE_COLORS.red.main
+    : C.white;
 }
 
 export function pole(ctx, x, top, bottom) {

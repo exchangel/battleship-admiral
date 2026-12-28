@@ -1,4 +1,4 @@
-// Small hyperscript helper: h('button', { class: 'btn', onClick }, 'Fire').
+// small hyperscript helper: h('button', { class: 'btn', onClick }, 'fire').
 export function h(tag, props, ...children) {
   const el = document.createElement(tag);
   for (const [key, value] of Object.entries(props || {})) {
@@ -6,7 +6,8 @@ export function h(tag, props, ...children) {
     if (key === 'class') el.className = value;
     else if (key === 'style') Object.assign(el.style, value);
     else if (key === 'dataset') Object.assign(el.dataset, value);
-    else if (key.startsWith('on') && typeof value === 'function') el.addEventListener(key.slice(2).toLowerCase(), value);
+    else if (key.startsWith('on') && typeof value === 'function')
+      el.addEventListener(key.slice(2).toLowerCase(), value);
     else if (value === true) el.setAttribute(key, '');
     else el.setAttribute(key, value);
   }
@@ -25,7 +26,7 @@ export const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** A labelled group of toggle buttons that behaves like a radio group. */
+/** a labelled group of toggle buttons that behaves like a radio group. */
 export function segmented({ label, options, value, onChange, name }) {
   const buttons = options.map((option) =>
     h(
@@ -53,7 +54,7 @@ export function segmented({ label, options, value, onChange, name }) {
 }
 
 /**
- * A yes/no question in the game's own style. window.confirm is avoided on
+ * a yes/no question in the game's own style. window.confirm is avoided on
  * purpose: in-app browsers (and some embedded views) silently swallow it.
  */
 export function ask(question, { yes, no }) {

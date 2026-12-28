@@ -1,6 +1,6 @@
-// The two commanders side by side, the player's own side on the left. Lines
+// the two commanders side by side, the player's own side on the left. lines
 // pop out of the speaker's portrait as a speech bubble and go away again
-// once the exchange is over. Used on the title screen, for the opening duel
+// once the exchange is over. used on the title screen, for the opening duel
 // and, smaller, for the commanders' banter during the battle.
 import { t } from '../../i18n/i18n.js';
 import { otherSide } from '../../core/rules.js';
@@ -19,14 +19,23 @@ const MIN_FONT = 10;
  * @param {boolean} [options.fit]      shrink the font of a line that would not
  *                                     fit the bubble (for a strip of fixed height)
  */
-export function createRivals({ left = 'blue', size = 'big', backdrop = null, sfx = null, names = true, fit = false } = {}) {
+export function createRivals({
+  left = 'blue',
+  size = 'big',
+  backdrop = null,
+  sfx = null,
+  names = true,
+  fit = false,
+} = {}) {
   const sides = [left, otherSide(left)];
-  const portraits = Object.fromEntries(sides.map((side) => [side, createPortrait(side, { className: 'rival-portrait' })]));
+  const portraits = Object.fromEntries(
+    sides.map((side) => [side, createPortrait(side, { className: 'rival-portrait' })]),
+  );
 
   const bubbleText = h('span', { class: 'bubble-text', 'aria-hidden': 'true' });
   const bubbleWho = h('span', { class: 'bubble-who' });
   const bubble = h('div', { class: 'bubble pixel', hidden: true }, bubbleWho, bubbleText);
-  // Screen readers get each line once, whole, instead of letter by letter.
+  // screen readers get each line once, whole, instead of letter by letter.
   const live = h('p', { class: 'visually-hidden', 'aria-live': 'polite' });
 
   const rival = (side, place) =>
@@ -50,7 +59,7 @@ export function createRivals({ left = 'blue', size = 'big', backdrop = null, sfx
   let typing = null;
   let run = 0;
 
-  /** Lays the whole line out first and steps the font down until it fits. */
+  /** lays the whole line out first and steps the font down until it fits. */
   function fitLine(text) {
     bubble.style.removeProperty('font-size');
     if (!fit) return;
@@ -80,7 +89,7 @@ export function createRivals({ left = 'blue', size = 'big', backdrop = null, sfx
     for (const side of sides) portraits[side].setWho(side);
   }
 
-  /** Shows one line ({ side, crew, text }); resolves once it is fully typed. */
+  /** shows one line ({ side, crew, text }); resolves once it is fully typed. */
   function say(line) {
     finishTyping();
     for (const side of sides) portraits[side].setWho(side);
@@ -125,7 +134,7 @@ export function createRivals({ left = 'blue', size = 'big', backdrop = null, sfx
     hide,
 
     /**
-     * Plays an exchange line by line, then tucks the bubble away. A newer
+     * plays an exchange line by line, then tucks the bubble away. a newer
      * exchange cuts an older one short, so banter never lags behind the game.
      */
     async play(lines) {
@@ -140,7 +149,7 @@ export function createRivals({ left = 'blue', size = 'big', backdrop = null, sfx
       el.classList.remove('is-active');
     },
 
-    /** Completes the line being typed. Returns false if nothing was typing. */
+    /** completes the line being typed. returns false if nothing was typing. */
     skip: finishTyping,
 
     dispose() {

@@ -1,4 +1,4 @@
-// A tiny pixel canvas made of colour strings. Sprites are drawn with simple
+// a tiny pixel canvas made of colour strings. sprites are drawn with simple
 // shapes and then outlined, which keeps the art editable as code instead of
 // long hand-typed pixel grids.
 
@@ -21,7 +21,7 @@ export function createPixmap(w, h) {
       for (let j = 0; j < rh; j++) for (let i = 0; i < rw; i++) pm.set(x + i, y + j, c);
       return pm;
     },
-    /** Filled ellipse, tested at pixel centres so odd and even sizes both look right. */
+    /** filled ellipse, tested at pixel centres so odd and even sizes both look right. */
     ellipse(cx, cy, rx, ry, c) {
       for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
         for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
@@ -57,7 +57,7 @@ export function createPixmap(w, h) {
       }
       return pm;
     },
-    /** Filled polygon from [x, y] points (even-odd rule at pixel centres). */
+    /** filled polygon from [x, y] points (even-odd rule at pixel centres). */
     poly(points, c) {
       const ys = points.map((p) => p[1]);
       for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
@@ -67,7 +67,7 @@ export function createPixmap(w, h) {
       }
       return pm;
     },
-    /** Draws an outline around everything that is already painted. */
+    /** draws an outline around everything that is already painted. */
     outline(c) {
       const copy = px.slice();
       const filled = (x, y) => inside(x, y) && copy[y * w + x] !== null;
@@ -102,7 +102,7 @@ function pointInPolygon(x, y, points) {
   return inside;
 }
 
-/** Quarter turn clockwise, used for vertical ships on the grid. */
+/** quarter turn clockwise, used for vertical ships on the grid. */
 export function rotate(pm) {
   const out = createPixmap(pm.h, pm.w);
   for (let y = 0; y < pm.h; y++) {
@@ -120,7 +120,7 @@ function rgba(hex) {
   return rgbCache.get(hex);
 }
 
-/** Renders to a canvas at 1:1; CSS scales it up with image-rendering: pixelated. */
+/** renders to a canvas at 1:1; CSS scales it up with image-rendering: pixelated. */
 export function toCanvas(pm, canvas = document.createElement('canvas')) {
   canvas.width = pm.w;
   canvas.height = pm.h;

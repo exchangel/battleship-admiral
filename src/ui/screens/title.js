@@ -40,7 +40,12 @@ export default function titleScreen(root, app, { room } = {}) {
   const form = h(
     'form',
     { class: 'panel title-form', onSubmit: submit },
-    h('label', { class: 'field', for: 'captain-name' }, h('span', { class: 'field-label' }, t('title.nameLabel')), nameInput),
+    h(
+      'label',
+      { class: 'field', for: 'captain-name' },
+      h('span', { class: 'field-label' }, t('title.nameLabel')),
+      nameInput,
+    ),
     error,
     segmented({
       label: t('common.language'),
@@ -71,8 +76,13 @@ export default function titleScreen(root, app, { room } = {}) {
       'section',
       { class: 'screen title-screen' },
       h('div', { class: 'title-art', 'aria-hidden': 'true' }, rivals.el),
-      h('h1', { class: 'logo' }, t('app.title'), t('app.localTitle') && h('span', { class: 'logo-sub' }, t('app.localTitle'))),
-      h('p', { class: 'tagline pixel' }, t('app.tagline')),
+      h(
+        'h1',
+        { class: 'game-title' },
+        t('app.title'),
+        t('app.localTitle') && h('span', { class: 'game-sub' }, t('app.localTitle')),
+      ),
+      h('p', { class: 'tagline' }, t('app.tagline')),
       form,
     ),
   );

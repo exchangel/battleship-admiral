@@ -1,9 +1,9 @@
-// Turkish. Spanish and Italian cries (Mamma mia, ¡Madre de Dios!) and
-// Ottoman ones (Bismillah, Haydi bre) stay as they are; the rest of the line
+// turkish. spanish and italian cries (mamma mia, ¡madre de dios!) and
+// ottoman ones (bismillah, haydi bre) stay as they are; the rest of the line
 // carries the meaning, so nothing needs a translation in brackets.
 export default {
   app: {
-    // the name stays English everywhere; localTitle is shown small underneath
+    // the name stays english everywhere; localTitle is shown small underneath
     title: 'Battleship Admiral',
     localTitle: 'Amiral Battı',
     tagline: 'Preveze Seferi · 1538',
@@ -163,7 +163,7 @@ export default {
     },
   },
 
-  // Event lines from the speaker's point of view. A plain string is said by the
+  // event lines from the speaker's point of view. a plain string is said by the
   // commander; { crew: true, text } by a sailor of the same side.
   lines: {
     blue: {
@@ -199,7 +199,7 @@ export default {
         'Ha ha! Gülle israf ediyorlar. Şarlken’in hazinesi bitecek!',
         'Doria, gözlüğünü Cenova’da mı unuttun?',
       ],
-      // Said big, in capitals, in the middle of the screen: our flagship is
+      // said big, in capitals, in the middle of the screen: our flagship is
       // gone, or only one ship is left.
       flagshipLost: [
         'Burc-u Zafer battı! Allah kahretsin!',
@@ -291,10 +291,10 @@ export default {
     },
   },
 
-  // Opening exchanges, one line each; one is picked before each battle.
-  // Several lean on real history: Oruç lost an arm at Bougie (1512) and took
-  // Algiers anyway, Doria served France before Charles V, Charles took Tunis
-  // in 1535, and the Holy League of 1538 joined the Pope, Venice and Spain.
+  // opening exchanges, one line each; one is picked before each battle.
+  // several lean on real history: oruç lost an arm at bougie (1512) and took
+  // algiers anyway, doria served france before charles V, charles took tunis
+  // in 1535, and the holy league of 1538 joined the pope, venice and spain.
   duels: [
     [
       { by: 'blue', text: 'Doria! Fenerlerini söndürüp gece kaçan sen değil miydin?' },
@@ -338,13 +338,13 @@ export default {
     ],
   ],
 
-  // Lines for special captains (see data/profiles.js), by roast id and moment:
+  // lines for special captains (see data/profiles.js), by roast id and moment:
   // intro, hit, miss, sink, gotSunk, win, lose. {name} is the player's name.
-  // A plain string is said by Barbaros, { by: 'red', text } by Doria.
+  // a plain string is said by barbaros, { by: 'red', text } by doria.
   roasts: {
-    // Yozgatlı Kızılbaş Fadime, a sailor from landlocked Yozgat (old Bozok)
-    // who brought a pot of arabaşı soup on board. "Kızılbaş" means red-head,
-    // after the red caps, which Doria takes as a sign she is on his side.
+    // yozgatlı kızılbaş fadime, a sailor from landlocked yozgat (old bozok)
+    // who brought a pot of arabaşı soup on board. "kızılbaş" means red-head,
+    // after the red caps, which doria takes as a sign she is on his side.
     fadime: {
       intro: [
         'Bu kim? Yozgatlı Kızılbaş Fadime mi? Bozok’ta deniz mi var da gemici oldun kızım?',

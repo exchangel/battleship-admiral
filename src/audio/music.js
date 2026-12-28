@@ -1,23 +1,23 @@
-// Short original tunes, one style per side: when a side sinks a ship or wins,
-// its own music plays. Everything is synthesised and kept quiet and soft
+// short original tunes, one style per side: when a side sinks a ship or wins,
+// its own music plays. everything is synthesised and kept quiet and soft
 // (no square waves, gentle attacks) so it never grates.
 //
-// Ottoman pieces use makam intervals that fall between the piano keys, given
+// ottoman pieces use makam intervals that fall between the piano keys, given
 // here in cents above the tonic (rounded from the 53-comma system):
-//   Hüseyni: 0, 165 (segah), 294, 498, 702, 867, 996, 1200
-//   Hicaz:   0, 114, 384, 498, 702, 792, 996, 1200
-// Habsburg pieces lean on the Andalusian cadence (Am – G – F – E) on a
+//   hüseyni: 0, 165 (segah), 294, 498, 702, 867, 996, 1200
+//   hicaz:   0, 114, 384, 498, 702, 792, 996, 1200
+// habsburg pieces lean on the andalusian cadence (am – G – F – E) on a
 // plucked guitar, and a small brass fanfare for the win.
 //
-// Each moment has more than one tune and one is picked at random. Besides the
+// each moment has more than one tune and one is picked at random. besides the
 // pieces written for the game there are traditional ones, all out of
 // copyright, cut down to a few bars. Several are younger than 1538; nobody
 // minds.
-//   Ottoman: the Plevne March (1877), Ceddin Deden, the Hücum March,
-//            "Üsküdar'a Gider İken" and the sailors' song "Bir Fırtına Tuttu Bizi".
-//   Spanish: the romanesca of "Guárdame las vacas", La Folía (and Marais'
-//            Folies d'Espagne), Gaspar Sanz's Canarios and Españoletas, and
-//            the Marcha Real.
+//   ottoman: the plevne march (1877), ceddin deden, the hücum march,
+//            "üsküdar'a gider iken" and the sailors' song "bir fırtına tuttu bizi".
+//   spanish: the romanesca of "Guárdame las vacas", la Folía (and marais'
+//            folies d'espagne), gaspar sanz's canarios and Españoletas, and
+//            the marcha real.
 
 const cents = (base, c) => base * 2 ** (c / 1200);
 const midi = (n) => 440 * 2 ** ((n - 69) / 12);
@@ -25,9 +25,9 @@ const midi = (n) => 440 * 2 ** ((n - 69) / 12);
 const STEPS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
 /**
- * Reads a tune written as note names with lengths in units, e.g. 'Bb4/2 F4 r D5/3'
+ * reads a tune written as note names with lengths in units, e.g. 'Bb4/2 F4 r D5/3'
  * (B flat for two units, F for one, a one-unit rest, D for three).
- * Returns [midiNote | null, units] pairs.
+ * returns [midiNote | null, units] pairs.
  */
 export function notes(text) {
   return text
@@ -43,7 +43,7 @@ export function notes(text) {
     });
 }
 
-/** A breathy ney: sine plus a little triangle, slow attack and vibrato. */
+/** a breathy ney: sine plus a little triangle, slow attack and vibrato. */
 function ney(a, out, { freq, at, dur, vol = 0.07 }) {
   const osc = a.createOscillator();
   const body = a.createOscillator();
@@ -93,7 +93,7 @@ function breath(a, out, { at, dur, vol, freq }) {
   src.stop(at + dur + 0.05);
 }
 
-/** Frame drum: "düm" is the low stroke in the middle, "tek" the dry rim. */
+/** frame drum: "düm" is the low stroke in the middle, "tek" the dry rim. */
 function drum(a, out, { at, low, vol = 0.09 }) {
   const osc = a.createOscillator();
   const gain = a.createGain();
@@ -108,7 +108,7 @@ function drum(a, out, { at, low, vol = 0.09 }) {
   osc.stop(at + 0.3);
 }
 
-/** A nylon-string pluck: bright attack that darkens quickly. */
+/** a nylon-string pluck: bright attack that darkens quickly. */
 function pluck(a, out, { freq, at, dur = 0.9, vol = 0.06 }) {
   const osc = a.createOscillator();
   const filter = a.createBiquadFilter();
@@ -126,7 +126,7 @@ function pluck(a, out, { freq, at, dur = 0.9, vol = 0.06 }) {
   osc.stop(at + dur + 0.05);
 }
 
-/** Soft brass: a filtered sawtooth that opens up a little as it sounds. */
+/** soft brass: a filtered sawtooth that opens up a little as it sounds. */
 function brass(a, out, { freq, at, dur, vol = 0.045 }) {
   const osc = a.createOscillator();
   const filter = a.createBiquadFilter();
@@ -175,7 +175,7 @@ function makamTune(a, out, start, { tonic, beat, phrase, rhythm }) {
 }
 
 const PIECES = {
-  // Hüseyni run that tumbles down to the tonic: a quick "there she goes".
+  // hüseyni run that tumbles down to the tonic: a quick "there she goes".
   huseyniRun(a, out, at) {
     return makamTune(a, out, at, {
       tonic: 294,
@@ -193,7 +193,7 @@ const PIECES = {
     });
   },
 
-  // A proud Hicaz phrase, rising and coming home, with the drum underneath.
+  // a proud hicaz phrase, rising and coming home, with the drum underneath.
   hicazPiece(a, out, at) {
     return makamTune(a, out, at, {
       tonic: 294,
@@ -216,15 +216,44 @@ const PIECES = {
         [0, 6],
       ],
       rhythm: [
-        'D', 0, 'T', 0, 'D', 'D', 'T', 0,
-        'D', 0, 'T', 0, 'D', 'D', 'T', 0,
-        'D', 0, 'T', 0, 'D', 'D', 'T', 0,
-        'D', 0, 'T', 'T', 'D', 0, 0, 0, 'D',
+        'D',
+        0,
+        'T',
+        0,
+        'D',
+        'D',
+        'T',
+        0,
+        'D',
+        0,
+        'T',
+        0,
+        'D',
+        'D',
+        'T',
+        0,
+        'D',
+        0,
+        'T',
+        0,
+        'D',
+        'D',
+        'T',
+        0,
+        'D',
+        0,
+        'T',
+        'T',
+        'D',
+        0,
+        0,
+        0,
+        'D',
       ],
     });
   },
 
-  // Andalusian cadence, strummed: Am – G – F – E.
+  // andalusian cadence, strummed: am – G – F – E.
   andalusianCadence(a, out, at) {
     const chords = [
       [57, 64, 69, 72, 76],
@@ -236,7 +265,7 @@ const PIECES = {
     return 2.2;
   },
 
-  // A short fanfare, answered by the guitar landing on E.
+  // a short fanfare, answered by the guitar landing on E.
   fanfare(a, out, at) {
     const fanfare = [
       [67, 0, 0.18],
@@ -262,32 +291,30 @@ const PIECES = {
     return 5;
   },
 
-  // Plevne March, the opening line and a quick fall to the tonic.
+  // plevne march, the opening line and a quick fall to the tonic.
   plevneShort(a, out, at) {
     return march(a, out, at, { beat: 0.13, tune: `${PLEVNE_OPENING} A4 G4 F4 E4/4` });
   },
 
-  // Plevne March, both lines of the opening tune.
+  // plevne march, both lines of the opening tune.
   plevneMarch(a, out, at) {
     return march(a, out, at, { beat: 0.15, tune: `${PLEVNE_OPENING} ${PLEVNE_ANSWER}` });
   },
 
-  // Ceddin Deden, the first lines of the verse.
+  // ceddin deden, the first lines of the verse.
   ceddinDeden(a, out, at) {
     return march(a, out, at, {
       beat: 0.15,
-      tune:
-        'B4 B4 B4 B4 B4 C5 B4 A4 G4 B4 A4/2 A4/2 A4 B4 G4 B4 A4/4 ' +
-        'A4 G4 B4 A4 G4 F#4 E4 F#4 G4 A4 F#4 D4 E4/4',
+      tune: 'B4 B4 B4 B4 B4 C5 B4 A4 G4 B4 A4/2 A4/2 A4 B4 G4 B4 A4/4 ' + 'A4 G4 B4 A4 G4 F#4 E4 F#4 G4 A4 F#4 D4 E4/4',
     });
   },
 
-  // Ceddin Deden, just the line that comes home to E.
+  // ceddin deden, just the line that comes home to E.
   ceddinShort(a, out, at) {
     return march(a, out, at, { beat: 0.13, tune: 'A4 G4 B4 A4 G4 F#4 E4 F#4 G4 A4 F#4 D4 E4/4' });
   },
 
-  // The Hücum (charge) March: the opening bars and the closing line.
+  // the hücum (charge) march: the opening bars and the closing line.
   hucumMarsi(a, out, at) {
     return march(a, out, at, {
       beat: 0.12,
@@ -298,7 +325,7 @@ const PIECES = {
     });
   },
 
-  // "Üsküdar'a Gider İken": the first line and the way it ends.
+  // "üsküdar'a gider iken": the first line and the way it ends.
   uskudar(a, out, at) {
     return makamTune(a, out, at, {
       tonic: 1,
@@ -308,17 +335,19 @@ const PIECES = {
     });
   },
 
-  // "Bir Fırtına Tuttu Bizi", the sailors' song in Hicaz: a storm caught us.
+  // "bir fırtına tuttu bizi", the sailors' song in hicaz: a storm caught us.
   firtina(a, out, at) {
     return makamTune(a, out, at, {
       tonic: 1,
       beat: 0.12,
-      phrase: centsPhrase('G#4 A4 B4/2 B4/2 B4 D5 C5 B4 D5 C5 B4 A4 G#4/2 G#4 G#4 A4 G#4 F4 E4 F4 E4/2 F4 G#4 E4 F4 E4/4'),
+      phrase: centsPhrase(
+        'G#4 A4 B4/2 B4/2 B4 D5 C5 B4 D5 C5 B4 A4 G#4/2 G#4 G#4 A4 G#4 F4 E4 F4 E4/2 F4 G#4 E4 F4 E4/4',
+      ),
       rhythm: ['D', 0, 0, 'T', 'D', 0, 'T', 0, 'D', 0, 0, 'T', 'D', 0, 'T', 0, 'D', 0, 0, 'T', 'D', 0, 'T', 0, 'D'],
     });
   },
 
-  // "Guárdame las vacas": F – C – Dm – A – Dm, the top voice stepping down.
+  // "Guárdame las vacas": F – C – dm – a – dm, the top voice stepping down.
   romanesca(a, out, at) {
     const chords = [
       [53, 60, 65, 69],
@@ -328,11 +357,13 @@ const PIECES = {
       [50, 57, 62],
     ];
     chords.forEach((chord, i) => strum(a, out, chord, at + i * 0.34, { dur: i === 4 ? 1.6 : 0.55 }));
-    [69, 67, 65, 64, 62].forEach((n, i) => pluck(a, out, { freq: midi(n + 12), at: at + i * 0.34 + 0.08, vol: 0.05, dur: 0.5 }));
+    [69, 67, 65, 64, 62].forEach((n, i) =>
+      pluck(a, out, { freq: midi(n + 12), at: at + i * 0.34 + 0.08, vol: 0.05, dur: 0.5 }),
+    );
     return 2.8;
   },
 
-  // La Folía: Dm – A – Dm – C – F – C – Dm – A – Dm, guitar with soft brass on top.
+  // la Folía: dm – a – dm – C – F – C – dm – a – dm, guitar with soft brass on top.
   folia(a, out, at) {
     const chords = [
       [50, 57, 62, 65],
@@ -355,7 +386,7 @@ const PIECES = {
     return 9 * step + 1.5;
   },
 
-  // Marcha Real: the first half, as a brass call over the guitar.
+  // marcha real: the first half, as a brass call over the guitar.
   marchaReal(a, out, at) {
     return spanishTune(a, out, at, {
       beat: 0.17,
@@ -366,7 +397,7 @@ const PIECES = {
     });
   },
 
-  // Marcha Real, the opening call only.
+  // marcha real, the opening call only.
   marchaShort(a, out, at) {
     return spanishTune(a, out, at, {
       beat: 0.15,
@@ -377,17 +408,21 @@ const PIECES = {
     });
   },
 
-  // Gaspar Sanz, Canarios: the quick dance tune on the guitar.
+  // gaspar sanz, canarios: the quick dance tune on the guitar.
   canarios(a, out, at) {
     return spanishTune(a, out, at, {
       beat: 0.13,
       tune: 'D5 E5 F#5 E5 F#5 G5 F#5 G5 F#5/3 E5 D5 C#5 B4 C#5 D5 E5 D5 C#5 D5/4',
-      chords: [[50, 57, 62, 66], [45, 52, 57, 61, 64], [50, 57, 62, 66]],
+      chords: [
+        [50, 57, 62, 66],
+        [45, 52, 57, 61, 64],
+        [50, 57, 62, 66],
+      ],
       bar: 6,
     });
   },
 
-  // Gaspar Sanz, Españoletas: the opening phrase, landing on A.
+  // gaspar sanz, Españoletas: the opening phrase, landing on a.
   espanoletas(a, out, at) {
     const am = [45, 52, 57, 60, 64];
     return spanishTune(a, out, at, {
@@ -400,7 +435,7 @@ const PIECES = {
     });
   },
 
-  // Marin Marais, Les Folies d'Espagne: the sarabande theme in E minor.
+  // marin marais, les folies d'espagne: the sarabande theme in E minor.
   foliesMarais(a, out, at) {
     const em = [40, 47, 52, 55, 59];
     const b = [47, 54, 59, 63];
@@ -420,16 +455,16 @@ const PIECES = {
 const BB_MAJOR = [46, 53, 58, 62];
 const F_MAJOR = [41, 48, 53, 57, 60];
 
-// Plevne March in Kürdi on E (E F G A B C D E), one unit per eighth.
+// plevne march in kürdi on E (E F G a B C D E), one unit per eighth.
 const PLEVNE_OPENING = 'A4 B4 C5 B4 A4/2 E5/2 D5 C5 B4 A4 G4/2';
 const PLEVNE_ANSWER = 'A4 B4 C5 B4 B4 A4 G4 A4 G4 F4 E4 E4/4';
 
-/** Turns a note string into the [cents above 1 Hz, units] pairs makamTune takes (with tonic 1). */
+/** turns a note string into the [cents above 1 hz, units] pairs makamTune takes (with tonic 1). */
 function centsPhrase(tune) {
   return notes(tune).map(([n, units]) => [n === null ? null : 1200 * Math.log2(midi(n)), units]);
 }
 
-/** A march: the ney on the tune, soft brass an octave down, the drum on every beat. */
+/** a march: the ney on the tune, soft brass an octave down, the drum on every beat. */
 function march(a, out, start, { beat, tune }) {
   let t = start;
   for (const [n, len] of notes(tune)) {
@@ -445,7 +480,7 @@ function march(a, out, start, { beat, tune }) {
 }
 
 /**
- * The Spanish side: the tune plucked on the guitar (or on soft brass with the
+ * the spanish side: the tune plucked on the guitar (or on soft brass with the
  * guitar doubling it), and a chord strummed at the start of every bar.
  */
 function spanishTune(a, out, start, { beat, tune, chords, bar, brassLead = false }) {
@@ -465,7 +500,7 @@ function spanishTune(a, out, start, { beat, tune, chords, bar, brassLead = false
   return t - start + 0.4;
 }
 
-// Which pieces can play for which moment.
+// which pieces can play for which moment.
 const TUNES = {
   ottomanSink: ['plevneShort', 'huseyniRun', 'ceddinShort', 'uskudar', 'firtina'],
   ottomanWin: ['plevneMarch', 'hicazPiece', 'ceddinDeden', 'hucumMarsi'],
@@ -474,9 +509,8 @@ const TUNES = {
 };
 
 export const TUNE_NAMES = Object.freeze(Object.keys(TUNES));
-export const PIECE_NAMES = Object.freeze(Object.keys(PIECES));
 
-/** Schedules one of the tunes for a moment (or a piece by name); returns its length in seconds. */
+/** schedules one of the tunes for a moment (or a piece by name); returns its length in seconds. */
 export function playTune(a, out, name, { random = Math.random, delay = 0 } = {}) {
   const options = TUNES[name] || [name];
   const piece = options[Math.floor(random() * options.length)];

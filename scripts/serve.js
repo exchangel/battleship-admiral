@@ -1,4 +1,4 @@
-// Tiny static server for local development. ES modules don't load over file://,
+// tiny static server for local development. ES modules don't load over file://,
 // so the game needs to be served from somewhere, and this avoids a dependency.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';

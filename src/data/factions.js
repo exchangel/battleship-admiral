@@ -1,4 +1,4 @@
-// Proper names of the ships. They stay the same in every language; ship
+// proper names of the ships. they stay the same in every language; ship
 // types and their meanings are translated in the locale files.
 import { t } from '../i18n/i18n.js';
 
@@ -21,7 +21,7 @@ const SHIP_NAMES = {
 
 export const shipName = (side, slot) => SHIP_NAMES[side][slot];
 
-/** "Burc-u Zafer" plus its type, e.g. for toasts and screen readers. */
+/** "burc-u zafer" plus its type, e.g. for toasts and screen readers. */
 export const shipTitle = (side, slot) => `${SHIP_NAMES[side][slot]} (${t(`ships.${side}.${slot}.type`)})`;
 
 export const commanderShort = (side) => t(`sides.${side}.short`);

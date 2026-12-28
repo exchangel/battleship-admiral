@@ -38,7 +38,9 @@ function matchWith(players) {
 test('the spyglass shows enemy ships only to its owner', () => {
   const spy = profileEffects(matchWith({ blue: { name: 'a', profile: { spyglass: true } }, red: { name: 'b' } }));
   assert.equal(spy.spyCells().size, 17);
-  const enemyHasIt = profileEffects(matchWith({ blue: { name: 'a' }, red: { name: 'b', profile: { spyglass: true } } }));
+  const enemyHasIt = profileEffects(
+    matchWith({ blue: { name: 'a' }, red: { name: 'b', profile: { spyglass: true } } }),
+  );
   assert.equal(enemyHasIt.spyCells(), null);
 });
 
@@ -46,7 +48,11 @@ test('roast lines get the player name and the right speaker', () => {
   LOCALES.en.roasts.test = { intro: ['{name}, I remember you!', { by: 'red', text: 'Ciao {name}' }] };
   setLanguage('en');
   try {
-    const lines = roastLines(matchWith({ blue: { name: 'Levent', profile: { roast: 'test' } }, red: { name: 'b' } }), 'blue', 'intro');
+    const lines = roastLines(
+      matchWith({ blue: { name: 'Levent', profile: { roast: 'test' } }, red: { name: 'b' } }),
+      'blue',
+      'intro',
+    );
     assert.deepEqual(lines, [
       { side: 'blue', crew: false, text: 'Levent, I remember you!' },
       { side: 'red', crew: false, text: 'Ciao Levent' },

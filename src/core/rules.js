@@ -1,7 +1,7 @@
 export const SIZE = 10;
 
-// Ship slots are faction-neutral; data/factions.js gives each slot its
-// period name for the Ottoman and the Habsburg side.
+// ship slots are faction-neutral; data/factions.js gives each slot its
+// period name for the ottoman and the habsburg side.
 export const FLEET = Object.freeze([
   Object.freeze({ id: 'flagship', size: 5 }),
   Object.freeze({ id: 'heavy', size: 4 }),
@@ -14,5 +14,5 @@ export const SIDES = Object.freeze(['blue', 'red']);
 
 export const otherSide = (side) => (side === 'blue' ? 'red' : 'blue');
 
-// A run of misses this long makes the commanders comment on it.
+// a run of misses this long makes the commanders comment on it.
 export const MISS_STREAK_ALERT = 4;

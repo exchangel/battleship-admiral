@@ -1,4 +1,4 @@
-// Short particle bursts drawn on a small low-res canvas over the grid:
+// short particle bursts drawn on a small low-res canvas over the grid:
 // a splash for misses, fire and smoke for hits, a bigger blast for sinkings.
 import { C } from '../art/palette.js';
 import { h, reducedMotion } from './dom.js';
@@ -8,7 +8,14 @@ const RES = 36; // 3x3 cells at 12px per cell, like the ship sprites
 const KINDS = {
   splash: { count: 14, colors: [C.foam, C.white, C.seaLight], speed: 0.9, lift: 1.6, life: 650, ring: C.foam },
   hit: { count: 20, colors: [C.fire, C.fireLight, C.smoke, C.red], speed: 1.3, lift: 1, life: 750, flash: C.fireLight },
-  sunk: { count: 34, colors: [C.fire, C.fireLight, C.smokeDark, C.smoke, C.woodDark], speed: 1.6, lift: 1.2, life: 1100, flash: C.white },
+  sunk: {
+    count: 34,
+    colors: [C.fire, C.fireLight, C.smokeDark, C.smoke, C.woodDark],
+    speed: 1.6,
+    lift: 1.2,
+    life: 1100,
+    flash: C.white,
+  },
 };
 
 export function burst(layer, x, y, kind = 'hit') {

@@ -1,4 +1,4 @@
-// App shell: settings, screen switching, the top bar and toasts.
+// app shell: settings, screen switching, the top bar and toasts.
 import { detectLanguage, getLanguage, setLanguage, t } from '../i18n/i18n.js';
 import { loadSettings, saveSettings } from '../storage/save.js';
 import { createSfx } from '../audio/sfx.js';
@@ -17,6 +17,9 @@ const SPEAKER_ON =
   '<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M2 6h3l4-3v10l-4-3H2zM11 5h1v6h-1zM13 3h1v10h-1z"/></svg>';
 const SPEAKER_OFF =
   '<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M2 6h3l4-3v10l-4-3H2zM11 6h1v1h1v1h1V7h-1V6h1v1h-1v1h1v1h-1v1h-1V9h-1v1h-1V9h1V8h-1z"/></svg>';
+
+const MARK =
+  '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 40H58L49 55H15Z"/><path d="M19 40V28H42V40M30 28V9M30 14H46"/></svg>';
 
 export function createApp({ root, topbar, toasts }) {
   const settings = {
@@ -68,7 +71,7 @@ export function createApp({ root, topbar, toasts }) {
       if (current) app.go(current.name, current.params);
     },
 
-    /** Colours the interface in the player's side for the current match. */
+    /** colours the interface in the player's side for the current match. */
     setSide(side) {
       if (side) document.body.dataset.side = side;
       else delete document.body.dataset.side;
@@ -92,7 +95,9 @@ export function createApp({ root, topbar, toasts }) {
       onClick: () => app.update({ sound: !settings.sound }),
     });
     sound.innerHTML = settings.sound ? SPEAKER_ON : SPEAKER_OFF;
-    topbar.replaceChildren(h('span', { class: 'topbar-title pixel' }, current?.name === 'title' ? '' : t('app.title')), sound);
+    const logo = h('span', { class: 'logo' });
+    logo.innerHTML = `${MARK} battleship admiral`;
+    topbar.replaceChildren(logo, sound, h('span', { class: 'version' }, 'ba 1.0'));
   }
 
   document.title = `${t('app.title')} · ${t('app.tagline')}`;

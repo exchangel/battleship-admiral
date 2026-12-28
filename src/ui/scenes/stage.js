@@ -1,4 +1,4 @@
-// Runs a cut scene on a low-res canvas. A scene is
+// runs a cut scene on a low-res canvas. a scene is
 //   { draw(ctx, t), cues?: [{ at: seconds, run() }], length?: seconds }
 // and keeps animating (waves, flags) after `length`, which only marks when
 // the interesting part is over.
@@ -20,7 +20,7 @@ export function createStage({ label = '' } = {}) {
   return {
     el: canvas,
 
-    /** Plays a scene; resolves when its `length` has passed. */
+    /** plays a scene; resolves when its `length` has passed. */
     play(scene) {
       cancelAnimationFrame(frame);
       const cues = [...(scene.cues || [])].sort((a, b) => a.at - b.at);
@@ -30,7 +30,7 @@ export function createStage({ label = '' } = {}) {
       return new Promise((resolve) => {
         let done = false;
         const tick = (now) => {
-          // With reduced motion the scene jumps straight to its final frame.
+          // with reduced motion the scene jumps straight to its final frame.
           const t = still ? (scene.length ?? 0) + 0.01 : (now - start) / 1000;
           while (cues.length && cues[0].at <= t) cues.shift().run();
           scene.draw(ctx, t);

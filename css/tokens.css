@@ -4,8 +4,9 @@
   font-weight: 400 700;
   font-display: swap;
   src: url('../fonts/pixelify-sans-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
-    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -14,25 +15,16 @@
   font-weight: 400 700;
   font-display: swap;
   src: url('../fonts/pixelify-sans-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* the game's own colours. the page around it comes from theme.css. */
 :root {
   --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-
-  /* Neutral charcoal until the lots are drawn; after that the surfaces take
-     a faint tint of the player's side. Never pure black: easier on the eyes. */
-  --bg: #17171b;
-  --bg-raised: #1e1e23;
-  --panel: #25252b;
-  --panel-strong: #2e2e36;
-  --line: #3e3e48;
-  --glow: rgba(227, 181, 79, 0.06);
-  --text: #ece6d8;
-  --muted: #b3afa6;
-  --ink: #151223;
+  --outline: #151223;
+  --night: #17171b;
   --emblem: none;
 
   --blue: #3c76c2;
@@ -42,27 +34,20 @@
   --red-dark: #842d30;
   --red-light: #e8857c;
   --gold: #e3b54f;
-  --gold-dark: #a77d2c;
 
   --water: #1f4a78;
-  --water-deep: #173a60;
   --water-line: rgba(216, 232, 242, 0.1);
   --foam: #d8e8f2;
   --fire: #f08a3c;
 
-  /* The player's colour for this match; brass before a side is drawn. */
-  --side: #a8823c;
-  --side-dark: #6f5424;
-  --side-light: #e3c37a;
+  /* the player's colour for this match, green before the lots are drawn */
+  --side: #2c6b4a;
+  --side-dark: #1e4a33;
+  --side-light: #8fd0a8;
   --foe: var(--red);
-  --foe-dark: var(--red-dark);
-  --foe-light: var(--red-light);
 
-  --radius: 4px;
-  --step: 3px;
   --gap: 12px;
   --tap: 44px;
-  --shadow: 0 var(--step) 0 rgba(0, 0, 0, 0.35);
   --speed: 1;
 }
 
@@ -71,41 +56,31 @@
   --side-dark: var(--blue-dark);
   --side-light: var(--blue-light);
   --foe: var(--red);
-  --foe-dark: var(--red-dark);
-  --foe-light: var(--red-light);
 }
-
 [data-side='red'] {
   --side: var(--red);
   --side-dark: var(--red-dark);
   --side-light: var(--red-light);
   --foe: var(--blue);
-  --foe-dark: var(--blue-dark);
-  --foe-light: var(--blue-light);
 }
 
-/* Page surfaces follow the player's side only; boards and portraits that
-   carry their own data-side keep these. */
+/* the page takes a pastel of the side, and its emblem in a corner */
 body[data-side='blue'] {
-  --bg: #131a24;
-  --bg-raised: #18212d;
-  --panel: #1d2735;
-  --panel-strong: #243041;
-  --line: #34445a;
-  --glow: rgba(141, 182, 232, 0.07);
-  /* the crescent of the Ottoman fleet */
+  --pastel: light-dark(#bcd3ee, #27405f);
+  /* the crescent of the ottoman fleet */
   --emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cmask id='m'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ccircle cx='19.5' cy='14.5' r='9.5' fill='%23000'/%3E%3C/mask%3E%3Ccircle cx='15' cy='16' r='12' fill='%238db6e8' mask='url(%23m)'/%3E%3Cpath fill='%238db6e8' d='M24 12.5l1 2.6 2.8.1-2.2 1.7.8 2.7-2.4-1.6-2.3 1.6.8-2.7-2.2-1.7 2.8-.1z'/%3E%3C/svg%3E");
 }
-
 body[data-side='red'] {
-  --bg: #1c1516;
-  --bg-raised: #231a1b;
-  --panel: #2b1f21;
-  --panel-strong: #352628;
-  --line: #50373a;
-  --glow: rgba(232, 133, 124, 0.06);
-  /* the ragged cross of Burgundy */
+  --pastel: light-dark(#f1c4be, #5c2f2d);
+  /* the ragged cross of burgundy */
   --emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23e8857c'%3E%3Cpath stroke='%23e8857c' stroke-width='3.2' d='M5 5L27 27M27 5L5 27'/%3E%3Crect x='6.6' y='9.8' width='2.6' height='2.6'/%3E%3Crect x='19.6' y='6.6' width='2.6' height='2.6'/%3E%3Crect x='11.1' y='14.3' width='2.6' height='2.6'/%3E%3Crect x='15.1' y='11.1' width='2.6' height='2.6'/%3E%3Crect x='15.1' y='18.3' width='2.6' height='2.6'/%3E%3Crect x='11.1' y='15.1' width='2.6' height='2.6'/%3E%3Crect x='19.6' y='22.8' width='2.6' height='2.6'/%3E%3Crect x='6.6' y='19.6' width='2.6' height='2.6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* a phone on its side has no height to give away */
+@media (max-height: 500px) {
+  :root {
+    --top: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

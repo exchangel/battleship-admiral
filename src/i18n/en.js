@@ -1,9 +1,9 @@
-// English. Short cries stay in their own language (Bismillah, Haydi bre,
-// Mamma mia, ¡Madre de Dios!); the rest of the line carries the meaning, so
+// english. short cries stay in their own language (bismillah, haydi bre,
+// mamma mia, ¡madre de dios!); the rest of the line carries the meaning, so
 // nothing needs a translation in brackets.
 export default {
   app: {
-    // the name stays English everywhere; localTitle is shown small underneath
+    // the name stays english everywhere; localTitle is shown small underneath
     title: 'Battleship Admiral',
     localTitle: '',
     tagline: 'The Preveza Campaign · 1538',
@@ -163,7 +163,7 @@ export default {
     },
   },
 
-  // Event lines from the speaker's point of view. A plain string is said by the
+  // event lines from the speaker's point of view. a plain string is said by the
   // commander; { crew: true, text } by a sailor of the same side.
   lines: {
     blue: {
@@ -199,7 +199,7 @@ export default {
         'Ha ha! They waste their shot. The Emperor’s treasury will run dry!',
         'Doria, did you leave your spectacles in Genoa?',
       ],
-      // Said big, in capitals, in the middle of the screen: our flagship is
+      // said big, in capitals, in the middle of the screen: our flagship is
       // gone, or only one ship is left.
       flagshipLost: [
         'They sank the Burc-u Zafer! Curse them!',
@@ -291,7 +291,7 @@ export default {
     },
   },
 
-  // Opening exchanges, one line each; one is picked before each battle.
+  // opening exchanges, one line each; one is picked before each battle.
   duels: [
     [
       { by: 'blue', text: 'Doria! Weren’t you the one who put out his lanterns and slipped away at night?' },
@@ -335,19 +335,22 @@ export default {
     ],
   ],
 
-  // Lines for special captains (see data/profiles.js), by roast id and moment:
+  // lines for special captains (see data/profiles.js), by roast id and moment:
   // intro, hit, miss, sink, gotSunk, win, lose. {name} is the player's name.
-  // A plain string is said by Barbaros, { by: 'red', text } by Doria.
+  // a plain string is said by barbaros, { by: 'red', text } by doria.
   roasts: {
-    // Yozgatlı Kızılbaş Fadime, a sailor from landlocked Yozgat (old Bozok)
-    // who brought a pot of arabaşı soup on board. "Kızılbaş" means red-head,
-    // after the red caps, which Doria takes as a sign she is on his side.
+    // yozgatlı kızılbaş fadime, a sailor from landlocked yozgat (old bozok)
+    // who brought a pot of arabaşı soup on board. "kızılbaş" means red-head,
+    // after the red caps, which doria takes as a sign she is on his side.
     fadime: {
       intro: [
         'Who is this? Yozgatlı Kızılbaş Fadime? There is no sea in Bozok, girl, how did you become a sailor?',
         { by: 'red', text: 'A Kızılbaş? A red head belongs on our side, Fadime! Red is our colour!' },
         'Fadime, you loaded a whole pot of arabaşı soup and left no room for the shot!',
-        { by: 'red', text: 'Mamma mia! How many days did you walk from Yozgat, Fadime? Did you cry when you saw the sea?' },
+        {
+          by: 'red',
+          text: 'Mamma mia! How many days did you walk from Yozgat, Fadime? Did you cry when you saw the sea?',
+        },
       ],
       hit: [
         'Vay! Fadime hits! It STUCK to their side like arabaşı dough!',
@@ -355,7 +358,10 @@ export default {
       ],
       miss: [
         'Fadime, girl, that is the SEA, not a field in Yozgat!',
-        { by: 'red', text: 'Ha ha! Fadime is throwing arabaşı dough instead of shot, and it all went cold in the sea!' },
+        {
+          by: 'red',
+          text: 'Ha ha! Fadime is throwing arabaşı dough instead of shot, and it all went cold in the sea!',
+        },
         'Üf, Fadime! There isn’t even a lake in Bozok, how would you know the sea!',
       ],
       sink: [
@@ -368,7 +374,10 @@ export default {
       ],
       win: [
         'Well done, Yozgatlı Kızılbaş Fadime! ARABAŞI for everyone tonight!',
-        { by: 'red', text: 'Mamma mia… Beaten by a girl from Yozgat who had never seen the sea. Don’t tell the Emperor!' },
+        {
+          by: 'red',
+          text: 'Mamma mia… Beaten by a girl from Yozgat who had never seen the sea. Don’t tell the Emperor!',
+        },
       ],
       lose: [
         'Üf, Fadime… Go home to Bozok, have your arabaşı and leave the sea to us.',

@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LOCALES, detectLanguage, format, setLanguage, t, upper } from '../src/i18n/i18n.js';
 
-// Collects "path" -> type for every leaf, so locales can be compared by shape.
-// Arrays of lines may differ in length between languages, so they only have to exist.
+// collects "path" -> type for every leaf, so locales can be compared by shape.
+// arrays of lines may differ in length between languages, so they only have to exist.
 function shape(node, path = '', out = {}) {
   if (Array.isArray(node)) {
     out[path] = 'list';
@@ -22,7 +22,7 @@ for (const [code, locale] of Object.entries(LOCALES)) {
     assert.deepEqual(Object.keys(shape(locale)).sort(), Object.keys(reference).sort());
   });
 
-  // The English name needs no subtitle in English.
+  // the english name needs no subtitle in english.
   const mayBeBlank = new Set(['app.localTitle']);
 
   test(`${code} has no empty texts or line lists`, () => {
@@ -63,7 +63,13 @@ test('turkish upper case keeps the dotted İ', () => {
 
 test('spoken lines carry no bracketed translations', () => {
   const texts = (node) =>
-    typeof node === 'string' ? [node] : Array.isArray(node) ? node.flatMap(texts) : node?.text ? [node.text] : Object.values(node || {}).flatMap(texts);
+    typeof node === 'string'
+      ? [node]
+      : Array.isArray(node)
+        ? node.flatMap(texts)
+        : node?.text
+          ? [node.text]
+          : Object.values(node || {}).flatMap(texts);
   for (const [code, locale] of Object.entries(LOCALES)) {
     for (const text of texts([locale.lines, locale.duels])) assert.doesNotMatch(text, /\(/, `${code}: ${text}`);
   }

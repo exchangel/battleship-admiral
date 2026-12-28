@@ -1,4 +1,4 @@
-// The two commanders trade insults before the fleets deploy.
+// the two commanders trade insults before the fleets deploy.
 import { t } from '../../i18n/i18n.js';
 import { h } from '../dom.js';
 import { createRivals } from '../components/rivals.js';

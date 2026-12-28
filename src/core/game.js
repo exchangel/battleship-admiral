@@ -1,5 +1,5 @@
-// The match itself: placement -> battle -> over.
-// Functions mutate the game object they are given and return what happened,
+// the match itself: placement -> battle -> over.
+// functions mutate the game object they are given and return what happened,
 // so the UI can animate the outcome and the network layer can replay it.
 import { FLEET, SIDES, otherSide } from './rules.js';
 import {
@@ -45,7 +45,7 @@ export function placeFleet(game, side, ships) {
 
 export const isTurnOf = (game, side) => game.phase === 'battle' && game.turn === side;
 
-/** Throws if the action is malformed or not allowed right now. */
+/** throws if the action is malformed or not allowed right now. */
 export function validateAction(game, side, action) {
   if (!isTurnOf(game, side)) throw new Error(`Not ${side}'s turn`);
   const { x, y } = action || {};
@@ -67,8 +67,8 @@ export function validateAction(game, side, action) {
 }
 
 /**
- * Applies a move for `side`. A side that hits anything keeps the turn.
- * Returns { side, action, shots, intel, sunk, keepsTurn, winner, missStreak }.
+ * applies a move for `side`. a side that hits anything keeps the turn.
+ * returns { side, action, shots, intel, sunk, keepsTurn, winner, missStreak }.
  */
 export function applyAction(game, side, action) {
   validateAction(game, side, action);
@@ -117,8 +117,8 @@ export function applyAction(game, side, action) {
 }
 
 /**
- * What `attacker` knows about the enemy waters: 'unknown' | 'miss' | 'hit' | 'sunk'
- * per cell. Hits on ships that went down are reported as 'sunk'.
+ * what `attacker` knows about the enemy waters: 'unknown' | 'miss' | 'hit' | 'sunk'
+ * per cell. hits on ships that went down are reported as 'sunk'.
  */
 export function targetView(game, attacker) {
   const board = game.boards[otherSide(attacker)];
@@ -133,7 +133,7 @@ export function targetView(game, attacker) {
   });
 }
 
-/** Status of every ship of `side`, in fleet order. */
+/** status of every ship of `side`, in fleet order. */
 export function fleetStatus(game, side) {
   const board = game.boards[side];
   return FLEET.map((slot) => {
@@ -142,7 +142,7 @@ export function fleetStatus(game, side) {
   });
 }
 
-/** Sizes of the enemy ships still afloat. Sunk ships are announced, so this is fair game. */
+/** sizes of the enemy ships still afloat. sunk ships are announced, so this is fair game. */
 export const remainingSizes = (game, attacker) =>
   fleetStatus(game, otherSide(attacker))
     .filter((s) => !s.sunk)

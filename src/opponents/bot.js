@@ -6,7 +6,7 @@ import { defaultRng } from '../core/random.js';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * The computer player. `delay` gives it a human-ish pause so each shot can be
+ * the computer player. `delay` gives it a human-ish pause so each shot can be
  * followed on screen; tests pass 0.
  */
 export function createBotOpponent({ difficulty = 'normal', rng = defaultRng, delay = 1100 } = {}) {

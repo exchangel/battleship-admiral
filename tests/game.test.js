@@ -1,13 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  applyAction,
-  createGame,
-  fleetStatus,
-  placeFleet,
-  remainingSizes,
-  targetView,
-} from '../src/core/game.js';
+import { applyAction, createGame, fleetStatus, placeFleet, remainingSizes, targetView } from '../src/core/game.js';
 import { shipCells } from '../src/core/board.js';
 
 const fleet = () => [

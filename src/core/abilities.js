@@ -1,8 +1,8 @@
-// Special-mode shots. Both sides get the same three; only the names differ
-// (Humbara/Mortero etc. live in the locale files). Each one is used once per match.
+// special-mode shots. both sides get the same three; only the names differ
+// (humbara/mortero etc. live in the locale files). each one is used once per match.
 //
-// Every ability targets a center cell (x, y) plus a direction where it matters.
-// Centers are clamped so the whole pattern always stays on the grid.
+// every ability targets a center cell (x, y) plus a direction where it matters.
+// centers are clamped so the whole pattern always stays on the grid.
 import { SIZE } from './rules.js';
 import { cellIndex, shipCells, Shot } from './board.js';
 
@@ -39,7 +39,7 @@ const ABILITIES = {
     cells(x, y, dir) {
       return Array.from({ length: SIZE }, (_, i) => (dir === 'h' ? { x: i, y } : { x, y: i }));
     },
-    /** Counts ship cells on the line that haven't been hit yet. */
+    /** counts ship cells on the line that haven't been hit yet. */
     scan(board, x, y, dir) {
       const onLine = (c) => (dir === 'h' ? c.y === y : c.x === x);
       let count = 0;
@@ -61,5 +61,5 @@ export function getAbility(id) {
   return ability;
 }
 
-/** Cells an ability would cover; also used by the UI to preview the pattern. */
+/** cells an ability would cover; also used by the UI to preview the pattern. */
 export const abilityCells = (id, x, y, dir = 'h') => getAbility(id).cells(x, y, dir);

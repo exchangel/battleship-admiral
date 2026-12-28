@@ -1,4 +1,4 @@
-/* The sea chart: coordinates on top and left, a 10x10 water grid with
+/* the sea chart: coordinates on top and left, a 10x10 water grid with
    ships underneath the cells and effects on top. */
 
 .board {
@@ -14,9 +14,9 @@
 .board-cols,
 .board-rows {
   display: grid;
-  font-family: var(--font-pixel);
+  font-family: var(--text);
   font-size: 0.8rem;
-  color: var(--muted);
+  color: var(--ink-soft);
   text-align: center;
 }
 
@@ -45,7 +45,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--ink);
+  color: var(--outline);
   background: var(--gold);
   border-radius: 2px;
 }
@@ -58,13 +58,9 @@
   grid-template-columns: repeat(10, 1fr);
   grid-template-rows: repeat(10, 1fr);
   aspect-ratio: 1;
-  background:
-    repeating-linear-gradient(170deg, transparent 0 14px, rgba(255, 255, 255, 0.025) 14px 16px),
-    var(--water);
-  border: 3px solid var(--ink);
-  box-shadow:
-    0 0 0 2px var(--line),
-    var(--shadow);
+  background: repeating-linear-gradient(170deg, transparent 0 14px, rgba(255, 255, 255, 0.025) 14px 16px), var(--water);
+  border: 3px solid var(--outline);
+  box-shadow: 0 0 0 2px var(--ink);
   touch-action: manipulation;
 }
 
@@ -73,15 +69,11 @@
 }
 
 .board[data-side='blue'] .water {
-  box-shadow:
-    0 0 0 2px var(--blue-dark),
-    var(--shadow);
+  box-shadow: 0 0 0 2px var(--blue-dark);
 }
 
 .board[data-side='red'] .water {
-  box-shadow:
-    0 0 0 2px var(--red-dark),
-    var(--shadow);
+  box-shadow: 0 0 0 2px var(--red-dark);
 }
 
 .row {
@@ -144,7 +136,7 @@ button.cell:focus-visible {
   width: 12%;
   height: 72%;
   background: var(--fire);
-  box-shadow: 0 0 0 1px var(--ink);
+  box-shadow: 0 0 0 1px var(--outline);
   transform: rotate(45deg);
 }
 

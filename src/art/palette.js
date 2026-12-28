@@ -1,5 +1,5 @@
-// One palette for every sprite and scene, so the whole game shares a look.
-// Muted on purpose: an 8-bit feel without the harsh C64 contrast.
+// one palette for every sprite and scene, so the whole game shares a look.
+// muted on purpose: an 8-bit feel without the harsh C64 contrast.
 export const C = Object.freeze({
   ink: '#151223',
   night: '#0f1a2e',

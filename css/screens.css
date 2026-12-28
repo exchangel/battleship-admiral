@@ -10,10 +10,9 @@
 
 .stage-frame {
   padding: 4px;
-  background: var(--ink);
-  border: 3px solid var(--line);
+  background: var(--outline);
+  border: var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
 }
 
 .stage {
@@ -41,27 +40,23 @@
   min-height: clamp(220px, 44vw, 380px);
 }
 
-.logo {
+.game-title {
   font-size: clamp(2.4rem, 10vw, 3.6rem);
-  color: var(--text);
-  text-shadow:
-    0 3px 0 var(--side-dark),
-    0 6px 0 var(--ink);
+  font-family: var(--font-pixel);
+  text-transform: none;
 }
 
-.logo-sub {
+.game-sub {
   display: block;
   margin-top: 8px;
   font-size: clamp(0.95rem, 3.4vw, 1.2rem);
-  color: var(--muted);
+  color: var(--ink-soft);
   text-shadow: none;
   letter-spacing: 0.08em;
 }
 
 .tagline {
-  color: var(--gold);
-  font-size: 1.1rem;
-  margin-top: -6px;
+  margin: 0;
 }
 
 .title-form {
@@ -83,13 +78,13 @@
 }
 
 .room-code {
-  font-family: var(--font-pixel);
+  font-family: var(--text);
   font-size: 2.4rem;
   letter-spacing: 0.25em;
   text-align: center;
   padding: 8px;
-  background: var(--bg-raised);
-  border: 3px dashed var(--gold-dark);
+  background: var(--surface);
+  border: 3px dashed var(--ink);
   border-radius: var(--radius);
   user-select: all;
 }
@@ -116,13 +111,12 @@
 .draw-result {
   font-size: 1.35rem;
   text-align: center;
-  color: var(--side-light);
   min-height: 1.4em;
 }
 
 .draw-first {
   text-align: center;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 /* ---- placement ---------------------------------------------------------- */
@@ -183,7 +177,7 @@
   }
 
   .placement-side .ship-name {
-    font-size: 0.9rem;
+    font-size: 13px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -198,7 +192,7 @@
 
 /* ---- battle ------------------------------------------------------------- */
 
-/* The battle fills the screen exactly. Nothing scrolls or drifts under a
+/* the battle fills the screen exactly. nothing scrolls or drifts under a
    thumb; the charts shrink to whatever height is left. */
 html[data-screen='battle'],
 html[data-screen='battle'] body {
@@ -232,6 +226,8 @@ html[data-screen='battle'] .app {
 }
 
 .battle-top .turn-banner {
+  min-width: 0;
+  overflow-wrap: anywhere;
   flex: 1;
   min-width: 0;
 }
@@ -246,9 +242,8 @@ html[data-screen='battle'] .app {
   text-align: center;
   color: #fff;
   background: var(--side);
-  border: 3px solid var(--ink);
+  border: 3px solid var(--outline);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
 }
 
@@ -266,7 +261,7 @@ html[data-screen='battle'] .app {
   }
 }
 
-/* a flex row, not a grid: Safari on the iPad let grid rows grow with the
+/* a flex row, not a grid: safari on the iPad let grid rows grow with the
    chart inside, and the chart was then measured bigger than the screen */
 .battle-layout {
   flex: 1;
@@ -286,8 +281,8 @@ html[data-screen='battle'] .app {
 
 /* the chart is as big as the space allows (always square), with the fleet
    chips right under it; the pair sits in the middle of whatever is left.
-   The size is measured in battle.js: container units went stale in some
-   Safari versions when the toolbar came and went. */
+   the size is measured in battle.js: container units went stale in some
+   safari versions when the toolbar came and went. */
 .board-wrap {
   position: relative;
   flex: 1;
@@ -349,8 +344,8 @@ html[data-screen='battle'] .app {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
-  color: var(--muted);
+  font-size: 13px;
+  color: var(--ink-soft);
 }
 
 .badge {
@@ -365,18 +360,16 @@ html[data-screen='battle'] .app {
 .tab {
   flex: 1;
   min-height: var(--tap);
-  font-family: var(--font-pixel);
-  font-size: 1rem;
-  background: var(--panel);
-  border: 3px solid var(--line);
-  color: var(--muted);
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .tab[aria-selected='true'] {
-  color: var(--text);
-  border-color: var(--gold);
-  background: var(--panel-strong);
+  background: var(--pastel);
 }
 
 .ability-bar {
@@ -384,8 +377,8 @@ html[data-screen='battle'] .app {
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  background: var(--panel);
-  border: 3px solid var(--line);
+  background: var(--surface);
+  border: var(--border);
   border-radius: var(--radius);
 }
 
@@ -403,15 +396,14 @@ html[data-screen='battle'] .app {
 }
 
 .btn-ability small {
-  font-family: var(--font-body);
+  font-family: var(--text);
   font-weight: 400;
-  font-size: 0.78rem;
-  color: var(--muted);
+  font-size: 12px;
+  color: var(--ink-soft);
 }
 
 .btn-ability[aria-pressed='true'] {
-  border-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 18%, var(--panel-strong));
+  background: var(--pastel);
 }
 
 .btn-ability.is-used {
@@ -427,8 +419,6 @@ html[data-screen='battle'] .app {
 
 .ability-hint {
   flex: 1;
-  color: var(--gold);
-  font-family: var(--font-pixel);
 }
 
 .ability-bar {
@@ -458,17 +448,13 @@ html[data-screen='battle'] .app {
 
   .btn-ability {
     align-items: center;
-    min-height: 40px;
+    min-height: var(--tap);
     padding: 6px 4px;
-    font-size: 0.9rem;
-  }
-
-  .tab {
-    min-height: 40px;
+    font-size: 13px;
   }
 }
 
-/* A phone on its side has no height to spare: the banner, the commanders
+/* a phone on its side has no height to spare: the banner, the commanders
    and the special shots go in a column on the left, one chart on the right. */
 @media (max-height: 500px) and (orientation: landscape) {
   .battle-screen {
@@ -511,7 +497,7 @@ html[data-screen='battle'] .app {
   .btn-ability {
     align-items: center;
     padding: 4px;
-    font-size: 0.85rem;
+    font-size: 12px;
   }
 
   .turn-banner {
@@ -541,15 +527,13 @@ html[data-screen='battle'] .app {
 .outro-title {
   font-size: clamp(2.4rem, 9vw, 3.4rem);
   text-align: center;
-  color: var(--gold);
-  text-shadow: 0 4px 0 var(--ink);
 }
 
 .outro-screen[data-result='lost'] .outro-title {
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .outro-stats {
   text-align: center;
-  color: var(--muted);
+  color: var(--ink-soft);
 }

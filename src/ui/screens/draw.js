@@ -1,4 +1,4 @@
-// Drawing lots: which side the player sails for, and who fires first.
+// drawing lots: which side the player sails for, and who fires first.
 import { t } from '../../i18n/i18n.js';
 import { h, wait } from '../dom.js';
 import { createStage } from '../scenes/stage.js';
@@ -20,7 +20,7 @@ export default function drawScreen(root, app) {
   };
   next.addEventListener('click', proceed);
 
-  // The interface stays neutral until the flag has landed.
+  // the interface stays neutral until the flag has landed.
   app.setSide(null);
   root.append(
     h(

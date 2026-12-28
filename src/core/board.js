@@ -1,5 +1,5 @@
-// A board is one side's fleet plus the shots the other side has fired at it.
-// It is plain data on purpose: saves and network messages are just JSON.
+// a board is one side's fleet plus the shots the other side has fired at it.
+// it is plain data on purpose: saves and network messages are just JSON.
 import { FLEET, SIZE } from './rules.js';
 import { defaultRng } from './random.js';
 
@@ -24,7 +24,7 @@ export function shipCells({ x, y, size, dir }) {
   return cells;
 }
 
-/** Can `ship` go where it says without leaving the grid or overlapping another ship? */
+/** can `ship` go where it says without leaving the grid or overlapping another ship? */
 export function canPlace(ships, ship) {
   const taken = new Set();
   for (const other of ships) {
@@ -32,6 +32,14 @@ export function canPlace(ships, ship) {
     for (const c of shipCells(other)) taken.add(cellIndex(c.x, c.y));
   }
   return shipCells(ship).every((c) => inBounds(c.x, c.y) && !taken.has(cellIndex(c.x, c.y)));
+}
+
+/** the same ship turned by 90 degrees, pushed back onto the chart if it would stick out. */
+export function turnShip(ship) {
+  const last = SIZE - ship.size;
+  return ship.dir === 'h'
+    ? { ...ship, dir: 'v', y: Math.min(ship.y, last) }
+    : { ...ship, dir: 'h', x: Math.min(ship.x, last) };
 }
 
 export function isCompleteFleet(ships) {
@@ -83,8 +91,8 @@ export function isDefeated(board) {
 export const isShot = (board, x, y) => board.shots[cellIndex(x, y)] !== null;
 
 /**
- * Fires one shot at (x, y) and records it on the board.
- * Returns { x, y, result: 'miss' | 'hit' | 'sunk', shipId }.
+ * fires one shot at (x, y) and records it on the board.
+ * returns { x, y, result: 'miss' | 'hit' | 'sunk', shipId }.
  */
 export function fireAt(board, x, y) {
   if (!inBounds(x, y)) throw new RangeError(`Shot out of bounds: ${x},${y}`);

@@ -7,11 +7,12 @@ const app = createApp({
   toasts: document.getElementById('toasts'),
 });
 
-// Links shared from the lobby look like ?room=ABCDE
+// links shared from the lobby look like ?room=ABCDE
 const room = new URLSearchParams(location.search).get('room');
 const online = loadOnline();
 
-if (room && online?.code === room.toUpperCase() && app.settings.name) {
+// a reload goes back into the running match. the host has no room in the address.
+if (online && (!room || online.code === room.toUpperCase()) && app.settings.name) {
   app.go('lobby', { tab: 'friend', resume: online });
 } else {
   app.go('title', { room });

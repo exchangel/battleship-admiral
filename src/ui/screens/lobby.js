@@ -3,7 +3,7 @@ import { h, segmented } from '../dom.js';
 import { startBotMatch } from '../flow.js';
 import { createFriendPanel } from './lobby-friend.js';
 
-/** Normal or special rules, as two big radio cards. */
+/** normal or special rules, as two big radio cards. */
 export function modePicker(app, { disabled = false } = {}) {
   const cards = ['normal', 'special'].map((mode) => {
     const input = h('input', {
@@ -54,7 +54,10 @@ export default function lobbyScreen(root, app, params = {}) {
           type: 'button',
           onClick: () => {
             app.sfx.play('select');
-            startBotMatch(app, { difficulty: app.settings.difficulty || 'normal', special: Boolean(app.settings.special) });
+            startBotMatch(app, {
+              difficulty: app.settings.difficulty || 'normal',
+              special: Boolean(app.settings.special),
+            });
           },
         },
         t('lobby.start'),

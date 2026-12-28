@@ -1,5 +1,5 @@
-// A 10x10 sea chart with coordinates, ship sprites, shot marks and effects.
-// Used for both our own waters and the enemy's.
+// a 10x10 sea chart with coordinates, ship sprites, shot marks and effects.
+// used for both our own waters and the enemy's.
 import { SIZE } from '../../core/rules.js';
 import { drawShipTop } from '../../art/ships.js';
 import { toCanvas } from '../../art/pixmap.js';
@@ -54,8 +54,16 @@ export function createBoard({ side, interactive = false, label, onCell, onHover,
   const el = h(
     'div',
     { class: 'board', dataset: { side } },
-    h('div', { class: 'board-cols', 'aria-hidden': 'true' }, [...COLS].map((c) => h('span', null, c))),
-    h('div', { class: 'board-rows', 'aria-hidden': 'true' }, Array.from({ length: SIZE }, (_, i) => h('span', null, i + 1))),
+    h(
+      'div',
+      { class: 'board-cols', 'aria-hidden': 'true' },
+      [...COLS].map((c) => h('span', null, c)),
+    ),
+    h(
+      'div',
+      { class: 'board-rows', 'aria-hidden': 'true' },
+      Array.from({ length: SIZE }, (_, i) => h('span', null, i + 1)),
+    ),
     water,
   );
 
@@ -82,7 +90,7 @@ export function createBoard({ side, interactive = false, label, onCell, onHover,
   });
 
   if (interactive) {
-    // Arrow keys move around the chart, Enter/Space act on the cell (native button).
+    // arrow keys move around the chart, enter/space act on the cell (native button).
     water.addEventListener('keydown', (e) => {
       const moves = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
       if (!moves[e.key]) return;
@@ -102,7 +110,7 @@ export function createBoard({ side, interactive = false, label, onCell, onHover,
     /**
      * marks: per cell null | 'miss' | 'hit' | 'sunk'
      * ships: [{ id, size, x, y, dir, sunk }] to draw
-     * spy:   Set of cell indexes to hint at (the spyglass)
+     * spy:   set of cell indexes to hint at (the spyglass)
      */
     render({ marks = [], ships = [], spy = null, own = false, disabled = false } = {}) {
       const keep = new Set();
@@ -146,7 +154,11 @@ export function createBoard({ side, interactive = false, label, onCell, onHover,
         cell.classList.toggle('sunk', mark === 'sunk');
         cell.classList.toggle('spy', Boolean(spy && spy.has(i) && !mark));
         const coord = coordName(i % SIZE, Math.floor(i / SIZE));
-        const state = mark ? { miss: 'cellMiss', hit: 'cellHit', sunk: 'cellSunk' }[mark] : own && occupied.has(i) ? 'cellShip' : 'cellUnknown';
+        const state = mark
+          ? { miss: 'cellMiss', hit: 'cellHit', sunk: 'cellSunk' }[mark]
+          : own && occupied.has(i)
+            ? 'cellShip'
+            : 'cellUnknown';
         cell.setAttribute('aria-label', t(`battle.${state}`, { coord }));
         if (interactive) cell.disabled = disabled || Boolean(mark);
       });
@@ -169,7 +181,7 @@ export function createBoard({ side, interactive = false, label, onCell, onHover,
       if (kind !== 'splash') shake(el);
     },
 
-    /** Small coloured tag on a row or column header, used for scouting reports. */
+    /** small coloured tag on a row or column header, used for scouting reports. */
     tagLine(dir, index, text) {
       const headers = el.querySelector(dir === 'h' ? '.board-rows' : '.board-cols').children;
       headers[index].dataset.tag = text;
@@ -179,7 +191,7 @@ export function createBoard({ side, interactive = false, label, onCell, onHover,
       cells[focusIndex].focus();
     },
 
-    /** Cell under a screen point; used for dragging ships during placement. */
+    /** cell under a screen point; used for dragging ships during placement. */
     cellAtPoint(clientX, clientY) {
       const target = document.elementFromPoint(clientX, clientY);
       return target && water.contains(target) ? cellAt(target) : null;

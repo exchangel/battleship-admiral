@@ -1,6 +1,6 @@
 // 8-bit sound effects synthesised with WebAudio, so there are no audio files.
-// The AudioContext is created lazily because browsers only allow it after a
-// user gesture. Everything goes through one quiet bus with a compressor, so
+// the AudioContext is created lazily because browsers only allow it after a
+// user gesture. everything goes through one quiet bus with a compressor, so
 // stacked sounds (a 3x3 mortar, say) never get loud.
 import { playTune, TUNE_NAMES } from './music.js';
 
@@ -85,7 +85,7 @@ export function createSfx(isEnabled) {
       for (let i = 0; i < 4; i++) tone({ type: 'sine', freq: 260 + i * 70, dur: 0.05, vol: 0.035, delay: i * 0.11 });
     },
     // a flagship lost: a deep boom, the ship's bell ringing alarm, and a
-    // long falling horn. Big, but low and round rather than shrill.
+    // long falling horn. big, but low and round rather than shrill.
     alarm: () => {
       noise({ dur: 1.1, vol: 0.2, cutoff: 240 });
       tone({ type: 'sine', freq: 70, to: 30, dur: 1, vol: 0.24 });

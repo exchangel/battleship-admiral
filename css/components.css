@@ -1,43 +1,42 @@
 /* ---- top bar ------------------------------------------------------------ */
 
-.topbar {
+.top {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 20;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  border-bottom: 2px solid var(--line);
-  backdrop-filter: blur(6px);
 }
 
-.topbar-title {
-  font-size: 1rem;
-  color: var(--muted);
+.top {
+  gap: 4px;
+}
+
+.top .icon-btn {
+  margin-left: auto;
+}
+
+.top .version {
+  margin-left: 0;
+}
+
+@media (max-width: 360px) {
+  .top .logo {
+    font-size: 17px;
+  }
 }
 
 .icon-btn {
   display: grid;
   place-items: center;
   width: var(--tap);
-  height: 40px;
+  height: calc(var(--tap) - 4px);
   padding: 0;
-  background: var(--panel);
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
+  background: none;
+  border: 0;
   cursor: pointer;
 }
 
 .icon-btn svg {
-  width: 20px;
-  height: 20px;
-}
-
-.icon-btn[aria-pressed='false'] {
-  color: var(--muted);
+  width: 22px;
+  height: 22px;
 }
 
 /* ---- panels and fields -------------------------------------------------- */
@@ -46,11 +45,8 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 18px;
-  background: var(--panel);
-  border: 3px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  padding: 16px;
+  background: var(--pastel);
 }
 
 .stack {
@@ -70,115 +66,47 @@
 }
 
 .field-label {
-  font-family: var(--font-pixel);
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
   padding: 0;
-}
-
-.input {
-  width: 100%;
-  min-height: 52px;
-  padding: 10px 14px;
-  font-family: var(--font-pixel);
-  font-size: 1.25rem;
-  background: var(--bg-raised);
-  border: 3px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.input:focus {
-  border-color: var(--gold);
-  outline: none;
+  font-size: 13px;
 }
 
 .form-error {
   min-height: 1.2em;
-  color: var(--red-light);
-  font-size: 0.95rem;
+  color: var(--warn);
+  font-size: 13px;
 }
 
 .form-error:empty {
   display: none;
 }
 
-.muted {
-  color: var(--muted);
-}
-
 /* ---- buttons ------------------------------------------------------------ */
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: var(--tap);
-  padding: 8px 16px;
-  font-family: var(--font-pixel);
-  font-size: 1.05rem;
-  font-weight: 700;
-  background: var(--panel-strong);
-  border: 3px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: 0 var(--step) 0 var(--ink);
-  cursor: pointer;
-  transition:
-    transform 0.06s,
-    box-shadow 0.06s,
-    background 0.15s;
-}
-
-.btn:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--side) 22%, var(--panel-strong));
-}
-
-.btn:active:not(:disabled) {
-  transform: translateY(var(--step));
-  box-shadow: 0 0 0 var(--ink);
-}
-
-.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+  border-color: var(--ink);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .btn-primary {
+  border-color: var(--side);
   background: var(--side);
-  border-color: var(--side-dark);
   color: #fff;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--side);
-  filter: brightness(1.1);
 }
 
 .btn-big {
   width: 100%;
-  min-height: 56px;
-  font-size: 1.3rem;
+  min-height: 54px;
+  font-size: 16px;
 }
 
 .btn-small {
-  min-height: 36px;
   padding: 4px 12px;
-  font-size: 0.9rem;
+  font-size: 13px;
 }
 
 .btn-ghost {
   background: transparent;
-  box-shadow: none;
-  border-color: transparent;
-  color: var(--muted);
-}
-
-.btn-ghost:hover:not(:disabled) {
-  background: var(--panel);
-  color: var(--text);
 }
 
 .row-actions {
@@ -195,30 +123,30 @@
 
 .segmented {
   display: flex;
-  padding: 3px;
-  gap: 3px;
-  background: var(--bg-raised);
-  border: 3px solid var(--line);
+  background: var(--surface);
+  border: var(--border);
   border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .segment {
   flex: 1;
-  min-height: 40px;
-  padding: 6px 10px;
-  font-family: var(--font-pixel);
-  font-size: 1rem;
+  min-height: var(--tap);
+  padding: 6px 8px;
   background: transparent;
   border: 0;
-  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  color: var(--muted);
+}
+
+.segment + .segment {
+  border-left: var(--border);
 }
 
 .segment[aria-checked='true'] {
   background: var(--side);
   color: #fff;
-  box-shadow: inset 0 -3px 0 var(--side-dark);
 }
 
 /* ---- rule cards --------------------------------------------------------- */
@@ -235,8 +163,8 @@
   flex-direction: column;
   gap: 4px;
   padding: 12px 14px 12px 44px;
-  background: var(--bg-raised);
-  border: 3px solid var(--line);
+  background: var(--surface);
+  border: var(--border);
   border-radius: var(--radius);
   cursor: pointer;
 }
@@ -251,8 +179,8 @@
 }
 
 .mode-card:has(input:checked) {
-  border-color: var(--side);
-  background: color-mix(in srgb, var(--side) 14%, var(--bg-raised));
+  border-width: 3px;
+  padding: 10.5px 12.5px 10.5px 42.5px;
 }
 
 .mode-card:has(input:focus-visible) {
@@ -261,12 +189,12 @@
 }
 
 .mode-title {
-  font-size: 1.1rem;
+  font: 600 18px/1.2 var(--head);
 }
 
 .mode-desc {
-  font-size: 0.9rem;
-  color: var(--muted);
+  font-size: 13px;
+  color: var(--ink-soft);
 }
 
 /* ---- portraits ----------------------------------------------------------- */
@@ -289,15 +217,13 @@
   min-height: clamp(250px, 52vw, 430px);
   padding: 14px;
   overflow: hidden;
-  border: 3px solid var(--ink);
+  border: 3px solid var(--outline);
   border-radius: var(--radius);
-  box-shadow:
-    0 0 0 3px var(--line),
-    var(--shadow);
+  box-shadow: 0 0 0 1px var(--outline);
   background: linear-gradient(
     100deg,
-    color-mix(in srgb, var(--left-c) 30%, var(--bg)) 0 50%,
-    color-mix(in srgb, var(--right-c) 30%, var(--bg)) 50% 100%
+    color-mix(in srgb, var(--left-c) 30%, var(--night)) 0 50%,
+    color-mix(in srgb, var(--right-c) 30%, var(--night)) 50% 100%
   );
 }
 
@@ -351,12 +277,10 @@
 
 .rival-frame {
   padding: 4px;
-  background: color-mix(in srgb, var(--side) 45%, var(--ink));
-  border: 3px solid var(--ink);
+  background: color-mix(in srgb, var(--side) 45%, var(--outline));
+  border: 3px solid var(--outline);
   border-radius: 2px;
-  box-shadow:
-    0 0 0 3px var(--side),
-    var(--shadow);
+  box-shadow: 0 0 0 3px var(--side);
   transition:
     transform calc(0.2s * var(--speed)),
     filter calc(0.2s * var(--speed));
@@ -369,10 +293,10 @@
 
 .rival-name {
   max-width: calc(var(--rival) + 40px);
-  font-size: 0.85rem;
+  font-size: 12px;
   text-align: center;
   color: var(--side-light);
-  text-shadow: 0 2px 0 var(--ink);
+  text-shadow: 0 2px 0 var(--outline);
 }
 
 /* the one talking steps forward, the other one waits in the shade */
@@ -405,9 +329,9 @@
   max-width: min(82%, 540px);
   margin-bottom: 18px;
   padding: 10px 14px 12px;
-  color: var(--ink);
+  color: var(--outline);
   background: #f3ead3;
-  border: 3px solid var(--ink);
+  border: 3px solid var(--outline);
   border-radius: 6px;
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
   font-weight: 500;
@@ -426,7 +350,7 @@
   left: calc(var(--tail) - 12px);
   width: 18px;
   height: 15px;
-  background: var(--ink);
+  background: var(--outline);
   clip-path: polygon(0 0, 100% 0, 100% 33%, 66% 33%, 66% 66%, 33% 66%, 33% 100%, 0 100%);
 }
 
@@ -517,7 +441,20 @@
   right: auto;
   width: 15px;
   height: 18px;
-  clip-path: polygon(100% 0, 100% 100%, 66% 100%, 66% 83%, 33% 83%, 33% 66%, 0 66%, 0 33%, 33% 33%, 33% 17%, 66% 17%, 66% 0);
+  clip-path: polygon(
+    100% 0,
+    100% 100%,
+    66% 100%,
+    66% 83%,
+    33% 83%,
+    33% 66%,
+    0 66%,
+    0 33%,
+    33% 33%,
+    33% 17%,
+    66% 17%,
+    66% 0
+  );
   transform: none;
 }
 
@@ -549,7 +486,7 @@
 }
 
 /* during battle the pair is a strip of fixed height above the charts: the
-   bubble comes and goes between them, nothing else moves. A long line gets a
+   bubble comes and goes between them, nothing else moves. a long line gets a
    smaller font (see rivals.js) instead of a taller strip. */
 .rivals-strip {
   --rival: 60px;
@@ -586,7 +523,7 @@
 
   .rivals-strip .bubble {
     padding: 4px 8px 6px;
-    font-size: 0.85rem;
+    font-size: 12px;
     line-height: 1.25;
   }
 
@@ -628,13 +565,12 @@
   gap: 20px;
   max-width: min(94vw, 780px);
   padding: 18px 22px;
-  background: color-mix(in srgb, var(--side) 38%, var(--bg));
-  border: 4px solid var(--ink);
+  background: color-mix(in srgb, var(--side) 38%, var(--night));
+  border: 4px solid var(--outline);
   border-radius: var(--radius);
   box-shadow:
     0 0 0 4px var(--side),
-    0 0 48px color-mix(in srgb, var(--side) 70%, transparent),
-    var(--shadow);
+    0 0 48px color-mix(in srgb, var(--side) 70%, transparent);
   animation:
     alarm-slam calc(0.4s * var(--speed)) cubic-bezier(0.2, 1.4, 0.4, 1),
     alarm-flash calc(0.45s * var(--speed) + 0.01s) steps(2) 5;
@@ -643,8 +579,8 @@
 .alarm-frame {
   flex: none;
   padding: 4px;
-  background: color-mix(in srgb, var(--side) 45%, var(--ink));
-  border: 3px solid var(--ink);
+  background: color-mix(in srgb, var(--side) 45%, var(--outline));
+  border: 3px solid var(--outline);
   box-shadow: 0 0 0 3px var(--side);
 }
 
@@ -663,7 +599,7 @@
 .alarm-who {
   font-size: 1rem;
   color: var(--side-light);
-  text-shadow: 0 2px 0 var(--ink);
+  text-shadow: 0 2px 0 var(--outline);
 }
 
 .alarm-text {
@@ -672,7 +608,7 @@
   color: #fff;
   overflow-wrap: anywhere;
   text-shadow:
-    0 3px 0 var(--ink),
+    0 3px 0 var(--outline),
     0 0 18px var(--side);
 }
 
@@ -702,8 +638,7 @@
   50% {
     box-shadow:
       0 0 0 4px #fff,
-      0 0 64px var(--side),
-      var(--shadow);
+      0 0 64px var(--side);
   }
 }
 
@@ -742,11 +677,10 @@ body.quake .app {
 .ask {
   width: min(92vw, 420px);
   padding: 20px;
-  color: var(--text);
-  background: var(--panel);
-  border: 3px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
 }
 
 .ask::backdrop {
@@ -778,13 +712,12 @@ body.quake .app {
 
 .toast {
   padding: 10px 16px;
-  font-family: var(--font-pixel);
+  font-family: var(--text);
   font-size: 1rem;
   text-align: center;
-  background: var(--panel-strong);
-  border: 3px solid var(--line);
+  background: var(--surface);
+  border: var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
   animation: toast-in calc(0.2s * var(--speed)) ease-out;
   transition: opacity 0.35s;
 }
@@ -798,7 +731,7 @@ body.quake .app {
 }
 
 .toast-warn {
-  border-color: var(--gold-dark);
+  border-color: var(--ink);
 }
 
 .toast-out {
@@ -831,8 +764,8 @@ body.quake .app {
   width: 100%;
   padding: 6px 10px;
   text-align: left;
-  background: var(--bg-raised);
-  border: 3px solid var(--line);
+  background: var(--surface);
+  border: var(--border);
   border-radius: var(--radius);
 }
 
@@ -841,8 +774,7 @@ button.ship-item {
 }
 
 button.ship-item[aria-pressed='true'] {
-  border-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 12%, var(--bg-raised));
+  background: var(--pastel);
 }
 
 .ship-item.is-placed .ship-side {
@@ -851,7 +783,6 @@ button.ship-item[aria-pressed='true'] {
 
 .ship-item.is-placed .ship-name::after {
   content: ' ✓';
-  color: var(--gold);
 }
 
 /* fixed height so short and long ships line up; width follows the sprite */
@@ -869,19 +800,19 @@ button.ship-item[aria-pressed='true'] {
 }
 
 .ship-name {
-  font-family: var(--font-pixel);
+  font-family: var(--text);
   font-size: 1.02rem;
 }
 
 .ship-type {
-  font-size: 0.85rem;
-  color: var(--muted);
+  font-size: 12px;
+  color: var(--ink-soft);
 }
 
 .ship-gloss {
   font-size: 0.8rem;
   font-style: italic;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .ship-size {
@@ -897,11 +828,11 @@ button.ship-item[aria-pressed='true'] {
 }
 
 .fleet-list[data-side='blue'] .ship-size i {
-  background: var(--blue-light);
+  background: var(--blue);
 }
 
 .fleet-list[data-side='red'] .ship-size i {
-  background: var(--red-light);
+  background: var(--red);
 }
 
 .fleet-list.compact {
@@ -923,7 +854,7 @@ button.ship-item[aria-pressed='true'] {
 }
 
 .fleet-list.compact .ship-name {
-  font-size: 0.85rem;
+  font-size: 12px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

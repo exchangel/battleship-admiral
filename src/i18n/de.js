@@ -1,9 +1,9 @@
-// German. Short cries stay in their own language (Bismillah, Haydi bre,
-// Mamma mia, ¡Madre de Dios!); the rest of the line carries the meaning, so
+// german. short cries stay in their own language (bismillah, haydi bre,
+// mamma mia, ¡madre de dios!); the rest of the line carries the meaning, so
 // nothing needs a translation in brackets.
 export default {
   app: {
-    // the name stays English everywhere; localTitle is shown small underneath
+    // the name stays english everywhere; localTitle is shown small underneath
     title: 'Battleship Admiral',
     localTitle: 'Schiffe versenken',
     tagline: 'Der Feldzug von Preveza · 1538',
@@ -154,16 +154,22 @@ export default {
     blue: {
       barrage: { name: 'Humbara', desc: 'Mörsergranate der Bombardiere: trifft ein 3×3-Feld.' },
       chain: { name: 'Zincirli Gülle', desc: 'Kettenkugel, die Masten fällt: 3 Felder in einer Reihe.' },
-      scout: { name: 'Casus Kayığı', desc: 'Spähboot: verrät, wie viele Schiffsteile in einer Zeile oder Spalte liegen.' },
+      scout: {
+        name: 'Casus Kayığı',
+        desc: 'Spähboot: verrät, wie viele Schiffsteile in einer Zeile oder Spalte liegen.',
+      },
     },
     red: {
       barrage: { name: 'Mortero', desc: 'Mörser: trifft ein 3×3-Feld.' },
       chain: { name: 'Palanqueta', desc: 'Stangenkugel: 3 Felder in einer Reihe.' },
-      scout: { name: 'Escampavía', desc: 'Spähboot: verrät, wie viele Schiffsteile in einer Zeile oder Spalte liegen.' },
+      scout: {
+        name: 'Escampavía',
+        desc: 'Spähboot: verrät, wie viele Schiffsteile in einer Zeile oder Spalte liegen.',
+      },
     },
   },
 
-  // Event lines from the speaker's point of view. A plain string is said by the
+  // event lines from the speaker's point of view. a plain string is said by the
   // commander; { crew: true, text } by a sailor of the same side.
   lines: {
     blue: {
@@ -199,7 +205,7 @@ export default {
         'Ha ha! Sie verschwenden ihre Kugeln. Die Schatzkammer des Kaisers wird leer!',
         'Doria, hast du deine Brille in Genua vergessen?',
       ],
-      // Said big, in capitals, in the middle of the screen: our flagship is
+      // said big, in capitals, in the middle of the screen: our flagship is
       // gone, or only one ship is left.
       flagshipLost: [
         'Die Burc-u Zafer ist versenkt! Verflucht sollen sie sein!',
@@ -291,7 +297,7 @@ export default {
     },
   },
 
-  // Opening exchanges, one line each; one is picked before each battle.
+  // opening exchanges, one line each; one is picked before each battle.
   duels: [
     [
       { by: 'blue', text: 'Doria! Warst nicht du es, der die Laternen löschte und nachts davonschlich?' },
@@ -335,19 +341,22 @@ export default {
     ],
   ],
 
-  // Lines for special captains (see data/profiles.js), by roast id and moment:
+  // lines for special captains (see data/profiles.js), by roast id and moment:
   // intro, hit, miss, sink, gotSunk, win, lose. {name} is the player's name.
-  // A plain string is said by Barbaros, { by: 'red', text } by Doria.
+  // a plain string is said by barbaros, { by: 'red', text } by doria.
   roasts: {
-    // Yozgatlı Kızılbaş Fadime, a sailor from landlocked Yozgat (old Bozok)
-    // who brought a pot of arabaşı soup on board. "Kızılbaş" means red-head,
-    // after the red caps, which Doria takes as a sign she is on his side.
+    // yozgatlı kızılbaş fadime, a sailor from landlocked yozgat (old bozok)
+    // who brought a pot of arabaşı soup on board. "kızılbaş" means red-head,
+    // after the red caps, which doria takes as a sign she is on his side.
     fadime: {
       intro: [
         'Wer ist das? Yozgatlı Kızılbaş Fadime? In Bozok gibt es kein Meer, Mädchen, wie bist du Seefahrerin geworden?',
         { by: 'red', text: 'Eine Kızılbaş? Ein Rotkopf gehört auf unsere Seite, Fadime! Rot ist unsere Farbe!' },
         'Fadime, du hast einen ganzen Topf Arabaşı-Suppe geladen, für die Kugeln ist kein Platz mehr!',
-        { by: 'red', text: 'Mamma mia! Wie viele Tage bist du von Yozgat hergelaufen, Fadime? Hast du beim Anblick des Meeres geweint?' },
+        {
+          by: 'red',
+          text: 'Mamma mia! Wie viele Tage bist du von Yozgat hergelaufen, Fadime? Hast du beim Anblick des Meeres geweint?',
+        },
       ],
       hit: [
         'Vay! Fadime trifft! Das KLEBT an der Bordwand wie Arabaşı-Teig!',
@@ -364,11 +373,17 @@ export default {
       ],
       gotSunk: [
         'Eyvah, Fadime! Dein Schiff ist weg, und der Arabaşı-Topf gleich mit!',
-        { by: 'red', text: 'Hah! Schwimm zurück nach Yozgat, Fadime. Ach nein, dort gibt es kein Meer, du musst laufen!' },
+        {
+          by: 'red',
+          text: 'Hah! Schwimm zurück nach Yozgat, Fadime. Ach nein, dort gibt es kein Meer, du musst laufen!',
+        },
       ],
       win: [
         'Bravo, Yozgatlı Kızılbaş Fadime! Heute Abend ARABAŞI für alle!',
-        { by: 'red', text: 'Mamma mia… Geschlagen von einer aus Yozgat, die nie das Meer gesehen hat. Sagt es nicht dem Kaiser!' },
+        {
+          by: 'red',
+          text: 'Mamma mia… Geschlagen von einer aus Yozgat, die nie das Meer gesehen hat. Sagt es nicht dem Kaiser!',
+        },
       ],
       lose: [
         'Üf, Fadime… Geh heim nach Bozok, iss deine Arabaşı und lass uns das Meer.',

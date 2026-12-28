@@ -1,4 +1,4 @@
-// The big moment: a side loses its flagship or is down to its last ship. The
+// the big moment: a side loses its flagship or is down to its last ship. the
 // commander who took the loss fills the middle of the screen and shouts it in
 // capitals, so nobody can miss that the battle has turned.
 import { t, upper } from '../../i18n/i18n.js';
@@ -11,7 +11,12 @@ export function createAlarm({ sfx = null } = {}) {
   const portrait = createPortrait('blue', { className: 'alarm-portrait' });
   const who = h('span', { class: 'alarm-who pixel' });
   const text = h('p', { class: 'alarm-text pixel' });
-  const card = h('div', { class: 'alarm-card' }, h('div', { class: 'alarm-frame' }, portrait.el), h('div', { class: 'alarm-words' }, who, text));
+  const card = h(
+    'div',
+    { class: 'alarm-card' },
+    h('div', { class: 'alarm-frame' }, portrait.el),
+    h('div', { class: 'alarm-words' }, who, text),
+  );
   const el = h('div', { class: 'alarm', hidden: true, role: 'alert' }, card);
 
   let close = null;
@@ -20,7 +25,7 @@ export function createAlarm({ sfx = null } = {}) {
   return {
     el,
 
-    /** Shows a line ({ side, crew, text }); resolves when it is gone again. */
+    /** shows a line ({ side, crew, text }); resolves when it is gone again. */
     show(line) {
       close?.();
       portrait.setWho(line.crew ? `${line.side}Crew` : line.side);

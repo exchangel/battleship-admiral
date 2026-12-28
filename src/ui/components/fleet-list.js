@@ -1,4 +1,4 @@
-// The list of ships with their side-view sprites: a dock to pick from during
+// the list of ships with their side-view sprites: a dock to pick from during
 // placement and a damage report during battle.
 import { FLEET } from '../../core/rules.js';
 import { drawShipSide } from '../../art/ships.js';
@@ -26,10 +26,18 @@ export function createFleetList({ side, selectable = false, compact = false, onS
           !compact && h('span', { class: 'ship-type' }, t(`ships.${side}.${slot.id}.type`)),
           !compact && h('span', { class: 'ship-gloss' }, `“${t(`ships.${side}.${slot.id}.gloss`)}”`),
         ),
-        h('span', { class: 'ship-size', 'aria-hidden': 'true' }, Array.from({ length: slot.size }, () => h('i'))),
+        h(
+          'span',
+          { class: 'ship-size', 'aria-hidden': 'true' },
+          Array.from({ length: slot.size }, () => h('i')),
+        ),
       ];
       const item = selectable
-        ? h('button', { type: 'button', class: 'ship-item', 'aria-pressed': 'false', onClick: () => onSelect?.(slot.id) }, body)
+        ? h(
+            'button',
+            { type: 'button', class: 'ship-item', 'aria-pressed': 'false', onClick: () => onSelect?.(slot.id) },
+            body,
+          )
         : h('div', { class: 'ship-item', title: compact ? shipName(side, slot.id) : null }, body);
       items.set(slot.id, item);
       return h('li', null, item);

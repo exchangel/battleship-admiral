@@ -1,17 +1,27 @@
-// Runs one match from the point of view of this device: our side places and
+// runs one match from the point of view of this device: our side places and
 // fires through the UI, the other side is an "opponent" (bot or remote peer)
 // that only needs to provide a fleet and its next action.
 //
-// Opponent interface:
-//   getFleet(): Promise<ships>          the other side's deployment
-//   nextAction(game, side): Promise<a>  the other side's next move
+// opponent interface:
+//   getFleet(): promise<ships>          the other side's deployment
+//   nextAction(game, side): promise<a>  the other side's next move
 //   sendFleet?(ships), sendAction?(a)   tell the other side about ours
 //   dispose?()
 import { applyAction, createGame, fleetStatus, isTurnOf, placeFleet, validateAction } from '../core/game.js';
 import { otherSide } from '../core/rules.js';
 
 export class Match {
-  constructor({ mode, mySide, players, opponent, game, difficulty = 'normal', special = false, firstTurn = 'blue', seed }) {
+  constructor({
+    mode,
+    mySide,
+    players,
+    opponent,
+    game,
+    difficulty = 'normal',
+    special = false,
+    firstTurn = 'blue',
+    seed,
+  }) {
     this.mode = mode;
     this.mySide = mySide;
     this.enemySide = otherSide(mySide);
@@ -54,12 +64,12 @@ export class Match {
     this.emit('change');
   }
 
-  /** Called once the battle screen is up; lets the other side move first if it should. */
+  /** called once the battle screen is up; lets the other side move first if it should. */
   start() {
     if (this.game.phase === 'battle' && !this.isMyTurn) this.runEnemy();
   }
 
-  /** Our move. Returns the outcome, or null if it isn't our turn. */
+  /** our move. returns the outcome, or null if it isn't our turn. */
   act(action) {
     if (!this.isMyTurn) return null;
     try {
@@ -85,7 +95,7 @@ export class Match {
         try {
           outcome = applyAction(this.game, this.enemySide, action);
         } catch (error) {
-          // A remote peer out of sync is the only way to get here.
+          // a remote peer out of sync is the only way to get here.
           this.emit('error', error);
           break;
         }
@@ -97,7 +107,7 @@ export class Match {
     return this.enemyLoop;
   }
 
-  /** Shots fired and landed by `side`, for the end screen. */
+  /** shots fired and landed by `side`, for the end screen. */
   stats(side) {
     const shots = this.game.boards[otherSide(side)].shots;
     const fired = shots.filter((s) => s !== null).length;

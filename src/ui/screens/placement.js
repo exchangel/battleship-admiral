@@ -1,7 +1,7 @@
-// Deploying the fleet: pick a ship, tap where it goes; tap a placed ship to
-// turn it, drag it to move it. R or the Rotate button turns the selection.
+// deploying the fleet: pick a ship, tap where it goes; tap a placed ship to
+// turn it, drag it to move it. R or the rotate button turns the selection.
 import { FLEET, SIZE } from '../../core/rules.js';
-import { canPlace, randomFleet, shipAt, shipCells } from '../../core/board.js';
+import { canPlace, randomFleet, shipAt, shipCells, turnShip } from '../../core/board.js';
 import { t } from '../../i18n/i18n.js';
 import { h } from '../dom.js';
 import { createBoard } from '../components/board.js';
@@ -65,7 +65,11 @@ export default function placementScreen(root, app) {
     },
   });
 
-  const readyBtn = h('button', { class: 'btn btn-primary btn-big', type: 'button', onClick: ready }, t('placement.ready'));
+  const readyBtn = h(
+    'button',
+    { class: 'btn btn-primary btn-big', type: 'button', onClick: ready },
+    t('placement.ready'),
+  );
   const rotateBtn = h('button', { class: 'btn', type: 'button', onClick: rotate });
   const status = h('p', { class: 'muted', 'aria-live': 'polite' });
 
@@ -101,7 +105,7 @@ export default function placementScreen(root, app) {
 
   function turnPlaced(id) {
     const ship = ships.get(id);
-    const turned = { ...ship, dir: ship.dir === 'h' ? 'v' : 'h' };
+    const turned = turnShip(ship);
     if (canPlace(placedList(), turned)) {
       ships.set(id, turned);
       dir = turned.dir;
@@ -147,7 +151,7 @@ export default function placementScreen(root, app) {
     if (match.game.phase === 'battle') app.go('battle');
   }
 
-  // Dragging works with mouse, pen and touch alike.
+  // dragging works with mouse, pen and touch alike.
   function onPointerDown(e) {
     const pos = board.cellAtPoint(e.clientX, e.clientY);
     const ship = pos && shipAt({ ships: placedList() }, pos.x, pos.y);
@@ -194,6 +198,12 @@ export default function placementScreen(root, app) {
     render();
   }
 
+  // the browser took the finger over, for a system gesture for example
+  function onPointerCancel() {
+    drag = null;
+    render();
+  }
+
   function onKey(e) {
     if ((e.key === 'r' || e.key === 'R') && !e.target.closest?.('input')) {
       e.preventDefault();
@@ -215,19 +225,28 @@ export default function placementScreen(root, app) {
     dock.update({ selected, placed: new Set(ships.keys()) });
     rotateBtn.textContent = `${t('placement.rotate')} (${t(`placement.${dir === 'h' ? 'horizontal' : 'vertical'}`)})`;
     readyBtn.disabled = ships.size !== FLEET.length || deploying;
-    status.textContent = deploying && !match.game.ready[match.enemySide] ? t('placement.waiting', { name: match.nameOf(match.enemySide) }) : '';
+    status.textContent =
+      deploying && !match.game.ready[match.enemySide]
+        ? t('placement.waiting', { name: match.nameOf(match.enemySide) })
+        : '';
   }
 
   board.water.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', onPointerCancel);
   document.addEventListener('keydown', onKey);
 
   root.append(
     h(
       'section',
       { class: 'screen placement-screen' },
-      h('header', { class: 'screen-head' }, h('h1', { class: 'screen-title' }, t('placement.heading')), h('p', { class: 'muted' }, t('placement.hint'))),
+      h(
+        'header',
+        { class: 'screen-head' },
+        h('h1', { class: 'screen-title' }, t('placement.heading')),
+        h('p', { class: 'muted' }, t('placement.hint')),
+      ),
       h(
         'div',
         { class: 'placement-layout' },
@@ -256,6 +275,7 @@ export default function placementScreen(root, app) {
     board.water.removeEventListener('pointerdown', onPointerDown);
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('pointercancel', onPointerCancel);
     document.removeEventListener('keydown', onKey);
   };
 }

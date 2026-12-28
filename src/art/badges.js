@@ -1,4 +1,4 @@
-// Tiny 9x9 badges shown next to some captains' names.
+// tiny 9x9 badges shown next to some captains' names.
 import { createPixmap } from './pixmap.js';
 import { C } from './palette.js';
 
@@ -20,8 +20,6 @@ const PAINTERS = {
     p.set(4, 4, C.fireLight);
   },
 };
-
-export const BADGES = Object.freeze(Object.keys(PAINTERS));
 
 export function drawBadge(name) {
   const icon = createPixmap(9, 9);

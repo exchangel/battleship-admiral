@@ -1,4 +1,4 @@
-// Seedable RNG so tests (and the bot) can be made reproducible.
+// seedable RNG so tests (and the bot) can be made reproducible.
 // mulberry32: small, fast and good enough for a board game.
 export function createRng(seed = Date.now()) {
   let a = seed >>> 0;

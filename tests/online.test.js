@@ -8,7 +8,7 @@ import { randomFleet } from '../src/core/board.js';
 import { remainingSizes, targetView } from '../src/core/game.js';
 import { createRng } from '../src/core/random.js';
 
-// Two in-memory links wired to each other, delivering asynchronously like a real connection.
+// two in-memory links wired to each other, delivering asynchronously like a real connection.
 function linkPair() {
   const make = () => {
     const handlers = { message: new Set(), status: new Set() };
@@ -43,7 +43,10 @@ test('parse accepts well formed messages only', () => {
   assert.equal(parse({ type: 'hello', name: 'x' }), null, 'missing version');
   assert.equal(parse(message(Msg.HELLO, { name: '' })), null);
   assert.equal(parse(message(Msg.ACTION, { round: 1, action: { type: 'fire', x: 10, y: 0 } })), null);
-  assert.equal(parse(message(Msg.ACTION, { round: 1, action: { type: 'ability', id: 'nuke', x: 1, y: 1, dir: 'h' } })), null);
+  assert.equal(
+    parse(message(Msg.ACTION, { round: 1, action: { type: 'ability', id: 'nuke', x: 1, y: 1, dir: 'h' } })),
+    null,
+  );
   assert.ok(parse(message(Msg.ACTION, { round: 1, action: { type: 'ability', id: 'chain', x: 1, y: 1, dir: 'v' } })));
   assert.equal(parse(message(Msg.FLEET, { round: 1, ships: [] })), null);
   assert.ok(parse(message(Msg.FLEET, { round: 1, ships: randomFleet(createRng(3)) })));
@@ -79,7 +82,14 @@ test('two browsers play a full match and end up with the same game', async () =>
   const matches = {};
   const make = (session, key) =>
     session.on('start', (s) => {
-      matches[key] = new Match({ mode: 'online', mySide: s.mySide, special: s.special, firstTurn: s.firstTurn, players: {}, opponent: session.opponent() });
+      matches[key] = new Match({
+        mode: 'online',
+        mySide: s.mySide,
+        special: s.special,
+        firstTurn: s.firstTurn,
+        players: {},
+        opponent: session.opponent(),
+      });
     });
   make(host, 'host');
   make(guest, 'guest');

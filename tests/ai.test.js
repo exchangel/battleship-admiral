@@ -43,8 +43,8 @@ test('hard bot finishes a wounded ship before hunting', () => {
   assert.ok([at(2, 1), at(2, 4)].includes(at(move.x, move.y)));
 });
 
-// Plays full games bot vs bot to make sure every difficulty only makes legal
-// moves and actually finishes. Average length gives a rough sanity check too.
+// plays full games bot vs bot to make sure every difficulty only makes legal
+// moves and actually finishes. average length gives a rough sanity check too.
 function playOut(difficulty, seed, special) {
   const rng = createRng(seed);
   const game = createGame({ special, firstTurn: 'blue' });

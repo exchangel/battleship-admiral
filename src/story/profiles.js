@@ -1,4 +1,4 @@
-// Special captains: looks a name up in data/profiles.js and turns its powers
+// special captains: looks a name up in data/profiles.js and turns its powers
 // into hooks the battle screen can use.
 import { PROFILES } from '../data/profiles.js';
 import { cellIndex, shipCells } from '../core/board.js';
@@ -23,8 +23,8 @@ export async function lookupProfile(name, table = PROFILES) {
 }
 
 /**
- * Roast lines for `side`'s player at `moment`, with the name filled in.
- * A plain string is said by Barbaros; { by: 'red', text } by Doria.
+ * roast lines for `side`'s player at `moment`, with the name filled in.
+ * a plain string is said by barbaros; { by: 'red', text } by doria.
  */
 export function roastLines(match, side, moment) {
   const player = match.players[side];
@@ -46,14 +46,14 @@ export function profileEffects(match) {
   };
 
   return {
-    /** The spyglass: cells of enemy ships, for this player's eyes only. */
+    /** the spyglass: cells of enemy ships, for this player's eyes only. */
     spyCells() {
       if (!mine?.spyglass) return null;
       const board = match.game.boards[match.enemySide];
       return new Set(board.ships.flatMap((s) => shipCells(s).map((c) => cellIndex(c.x, c.y))));
     },
 
-    /** Swaps in a roast now and then; both players see these. */
+    /** swaps in a roast now and then; both players see these. */
     extraLine(outcome, rng) {
       const actor = outcome.side;
       const hit = outcome.shots.some((s) => s.result !== 'miss');
@@ -63,10 +63,13 @@ export function profileEffects(match) {
       return null;
     },
 
-    /** Extra lines for the opening and the ending, one per roasted player at most. */
+    /** extra lines for the opening and the ending, one per roasted player at most. */
     intro() {
       const rng = storyRng(match.game, 'duel');
-      return ['blue', 'red'].map((side) => roastLines(match, side, 'intro')).filter((l) => l.length).map((l) => rng.pick(l));
+      return ['blue', 'red']
+        .map((side) => roastLines(match, side, 'intro'))
+        .filter((l) => l.length)
+        .map((l) => rng.pick(l));
     },
     ending(winner) {
       const rng = storyRng(match.game, 'ending');

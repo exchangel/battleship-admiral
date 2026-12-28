@@ -1,5 +1,5 @@
-// Ship sprites, side view (fleet list, scenes) and top-down (the grid).
-// Hulls are built from a few parameters per ship so a new vessel is one line
+// ship sprites, side view (fleet list, scenes) and top-down (the grid).
+// hulls are built from a few parameters per ship so a new vessel is one line
 // in SHIP_ART rather than a new drawing.
 import { createPixmap, rotate } from './pixmap.js';
 import { C, SIDE_COLORS } from './palette.js';
@@ -21,7 +21,7 @@ const SHIP_ART = {
   },
 };
 
-export const SIDE_VIEW_HEIGHT = 32;
+const SIDE_VIEW_HEIGHT = 32;
 const WATERLINE = 24;
 export const SIDE_VIEW_WATERLINE = WATERLINE;
 
@@ -57,7 +57,7 @@ function squareSail(p, mx, top, height, width, side, cross) {
   p.rect(mx - width, top + height - 1, width * 2 + 1, 1, C.sailShade);
   p.line(mx - width - 1, top - 1, mx + width + 1, top - 1, C.woodDark);
   if (cross) {
-    // the ragged cross of Burgundy
+    // the ragged cross of burgundy
     p.line(mx - 2, top + 1, mx + 2, top + height - 2, SIDE_COLORS[side].main);
     p.line(mx + 2, top + 1, mx - 2, top + height - 2, SIDE_COLORS[side].main);
   }
@@ -165,7 +165,7 @@ const HULLS = { galley: drawGalley, galleass: drawGalleass, galleon: drawGalleon
 
 const sideWidth = (size) => 8 + size * 9;
 
-/** Side view, bow facing right. */
+/** side view, bow facing right. */
 export function drawShipSide(side, slot, size) {
   const art = SHIP_ART[side][slot];
   const w = sideWidth(size);
@@ -174,9 +174,9 @@ export function drawShipSide(side, slot, size) {
   return p.outline(C.ink);
 }
 
-export const TOP_CELL = 12;
+const TOP_CELL = 12;
 
-/** Top-down view for the grid: `size` cells long, bow to the right (or down if vertical). */
+/** top-down view for the grid: `size` cells long, bow to the right (or down if vertical). */
 export function drawShipTop(side, slot, size, dir = 'h') {
   const art = SHIP_ART[side][slot];
   const w = size * TOP_CELL;

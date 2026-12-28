@@ -186,7 +186,7 @@ export default function battleScreen(root, app) {
       )
     : null;
 
-  // ---- actions ---------------------------------------------------------
+  // actions
 
   function fire(x, y) {
     if (!match.isMyTurn || ended) return;
@@ -218,7 +218,7 @@ export default function battleScreen(root, app) {
     tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.view === next)));
   }
 
-  // ---- drawing -----------------------------------------------------------
+  // drawing
 
   const marksFor = (attacker) => targetView(game, attacker).map((c) => (c === 'unknown' ? null : c));
 
@@ -267,7 +267,7 @@ export default function battleScreen(root, app) {
     }
   }
 
-  // ---- outcomes ----------------------------------------------------------
+  // outcomes
 
   async function animate(outcome) {
     const attackerIsMe = outcome.side === me;

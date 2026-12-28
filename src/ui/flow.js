@@ -29,7 +29,7 @@ export const drawLots = (special) => ({
   seed: defaultRng.int(2 ** 31),
 });
 
-// ---- against the computer ---------------------------------------------------
+// against the computer
 
 function persistBotMatch(match) {
   match.on('change', () => {
@@ -79,7 +79,7 @@ export function resumeBotMatch(app, snapshot) {
   app.go(screenFor(match));
 }
 
-// ---- online -------------------------------------------------------------------
+// online
 
 async function onlinePlayers(session, mySide) {
   const [mine, theirs] = await Promise.all([lookupProfile(session.myName), lookupProfile(session.theirName)]);
@@ -201,7 +201,7 @@ export function endOnline(app) {
   app.online = null;
 }
 
-// ---- shared -----------------------------------------------------------------
+// shared
 
 export function rematch(app) {
   const old = app.match;

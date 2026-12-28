@@ -22,7 +22,7 @@
   aspect-ratio: 16 / 9;
 }
 
-/* ---- title -------------------------------------------------------------- */
+/* title */
 
 .title-screen {
   align-items: center;
@@ -64,7 +64,7 @@
   text-align: left;
 }
 
-/* ---- lobby -------------------------------------------------------------- */
+/* lobby */
 
 .lobby-screen {
   max-width: 640px;
@@ -99,7 +99,7 @@
   letter-spacing: 0.2em;
 }
 
-/* ---- draw & intro ------------------------------------------------------- */
+/* draw & intro */
 
 .draw-screen,
 .intro-screen,
@@ -119,7 +119,7 @@
   color: var(--ink-soft);
 }
 
-/* ---- placement ---------------------------------------------------------- */
+/* placement */
 
 .placement-layout {
   display: grid;
@@ -190,7 +190,7 @@
   }
 }
 
-/* ---- battle ------------------------------------------------------------- */
+/* battle */
 
 /* the battle fills the screen exactly. nothing scrolls or drifts under a
    thumb; the charts shrink to whatever height is left. */
@@ -522,7 +522,7 @@ html[data-screen='battle'] .app {
   }
 }
 
-/* ---- outro -------------------------------------------------------------- */
+/* outro */
 
 .outro-title {
   font-size: clamp(2.4rem, 9vw, 3.4rem);

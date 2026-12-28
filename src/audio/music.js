@@ -161,7 +161,7 @@ function noise(a) {
   return noiseCache;
 }
 
-// ---- the tunes ----------------------------------------------------------------
+// the tunes
 
 /** [cents, beats] pairs played on the ney over a düm-tek pattern. */
 function makamTune(a, out, start, { tonic, beat, phrase, rhythm }) {

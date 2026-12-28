@@ -40,10 +40,10 @@
   --foam: #d8e8f2;
   --fire: #f08a3c;
 
-  /* the player's colour for this match, green before the lots are drawn */
-  --side: #2c6b4a;
-  --side-dark: #1e4a33;
-  --side-light: #8fd0a8;
+  /* the player's colour for this match, teal before the lots are drawn */
+  --side: #006c6d;
+  --side-dark: #0a4445;
+  --side-light: #72d1d2;
   --foe: var(--red);
 
   --gap: 12px;
